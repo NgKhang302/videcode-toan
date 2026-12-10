@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đề 1 · MAD101 — Toán Rời Rạc (100 Câu)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <nav class="exam-nav">
+    <div class="exam-nav-inner">
+      <div class="exam-tabs-group" id="examTabsGroup">
+        <button type="button" class="exam-tab active" data-exam="de1">📘 Đề 1 (1–100)</button>
+        <button type="button" class="exam-tab" data-exam="de2">📗 Đề 2 (101–200)</button>
+        <button type="button" class="exam-tab" data-exam="de3">📙 Đề 3 (201–300)</button>
+        <button type="button" class="exam-tab" data-exam="de4">📕 Đề 4 (chờ nạp)</button>
+        <button type="button" class="exam-tab" data-exam="de5">📓 Đề 5 (chờ nạp)</button>
+        <button type="button" class="exam-tab" data-exam="de6">📔 Đề 6 (chờ nạp)</button>
+        <button type="button" class="exam-tab" data-exam="de7">📒 Đề 7 (chờ nạp)</button>
+        <button type="button" class="exam-tab" data-exam="de8">📘 Đề 8 (chờ nạp)</button>
+        <button type="button" class="exam-tab" data-exam="pt2">📝 PT2 (134 câu)</button>
+        <button type="button" class="exam-tab" data-exam="pt3">📝 PT3 (75 câu)</button>
+      </div>
+      <div class="nav-right-group">
+        <div class="mode-switch" role="group" aria-label="Chế độ làm bài">
+          <button type="button" class="mode-btn active" id="modeStudyBtn">📖 Ôn tập</button>
+          <button type="button" class="mode-btn" id="modeExamBtn">🎯 Thi thật</button>
+        </div>
+        <button type="button" class="theme-btn" id="themeToggleBtn">🌙 Tối</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Sticky Control Bar -->
+  <div class="toolbar">
+    <div class="toolbar-inner">
+      <div class="toolbar-left">
+        <span class="badge-title" id="examBadgeTitle">Đề 1 · MAD101 (100 câu)</span>
+        <span class="progress-pill" id="progressPill">Đã chọn: 0 / 100</span>
+        <span class="timer-pill" id="timerPill">⏱ 00:00</span>
+        <span class="score-pill" id="scorePill"></span>
+      </div>
+      <div class="toolbar-actions">
+        <button class="btn btn-note-toggle" id="toggleExamNoteBtn" type="button">📒 Ghi chú đề</button>
+        <button class="btn" id="toggleAllTransBtn" type="button">🌐 Hiện tất cả dịch đề</button>
+        <button class="btn" id="toggleAllAnsBtn" type="button">👁️ Hiện tất cả đáp án</button>
+        <button class="btn btn-primary" id="gradeBtn" type="button">✅ Nộp bài &amp; Chấm điểm</button>
+        <button class="btn btn-danger" id="resetBtn" type="button">🔄 Làm lại</button>
+      </div>
+    </div>
+    <div class="top-progress-track">
+      <div class="top-progress-fill" id="topProgressFill"></div>
+    </div>
+  </div>
+
+  <!-- Filter & View Mode Bar -->
+  <div class="filter-bar">
+    <div class="filter-group" id="filterGroup">
+      <button class="filter-btn active" data-filter="all" id="filterAllBtn" type="button">Tất cả (100)</button>
+      <button class="filter-btn" data-filter="flagged" id="filterFlaggedBtn" type="button">🚩 Đã đánh dấu (0)</button>
+      <button class="filter-btn" data-filter="unanswered" type="button">Chưa làm</button>
+      <button class="filter-btn" data-filter="wrong" type="button">Câu làm sai</button>
+    </div>
+    <div class="view-mode-group">
+      <button type="button" class="view-mode-btn active" id="viewSingleBtn">📄 Từng câu</button>
+      <button type="button" class="view-mode-btn" id="viewListBtn">📜 Xem tất cả</button>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <div class="app-layout" id="appLayout">
+    <main class="sheet">
+      <div class="edition-header">
+        <span>MAD101 · Discrete Mathematics</span>
+        <span id="editionSubtitle">Đề 1 · Tổng hợp 100 Câu Thực Chiến (Câu 1 – 100)</span>
+      </div>
+
+      <div class="result-banner" id="resultBanner">
+        <div>
+          <div id="resultBannerTitle" style="font-size:13px; font-weight:700; opacity:0.85;">KẾT QUẢ BÀI LÀM — ĐỀ 1 (100 CÂU)</div>
+          <div class="result-score" id="resultScoreText">0 / 100 (0%)</div>
+        </div>
+        <div id="resultDetailText" style="font-size:13.8px;"></div>
+      </div>
+
+      <div id="quizContainer"></div>
+
+      <div class="single-pager" id="singlePager">
+        <button type="button" class="pager-btn" id="pagerPrevBtn">⬅ Câu trước</button>
+        <div class="pager-status" id="pagerStatusText"></div>
+        <button type="button" class="pager-btn next-btn" id="pagerNextBtn">Câu tiếp theo ➡</button>
+      </div>
+
+      <div class="end-footer" id="endFooter">
+        Đề 1 · MAD101 — Hoàn tất 100 câu hỏi. Hãy kiểm tra kỹ trước khi nộp bài.
+      </div>
+    </main>
+
+    <!-- Sticky Right Sidebar: Question Map + Blank Per-Exam Notepad -->
+    <aside class="q-nav-panel" id="qNavPanel">
+      <div class="side-tabs">
+        <button type="button" class="side-tab-btn active" data-side-tab="map" id="sideTabBtnMap">📋 Bản đồ (<span id="navCountBadge">100</span>)</button>
+        <button type="button" class="side-tab-btn" data-side-tab="note" id="sideTabBtnNote">📒 Ghi chú đề</button>
+      </div>
+
+      <div class="side-tab-pane active" id="sideTabMap">
+        <div class="q-nav-scroll">
+          <div class="q-nav-grid" id="qNavGrid"></div>
+        </div>
+        <div class="q-nav-legend">
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--bg-subtle); border:1px solid var(--border-strong);"></span>Chưa làm</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--accent);"></span>Đã chọn</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#10b981;"></span>Đúng</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#ef4444;"></span>Sai</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#f59e0b;"></span>Đánh dấu</span>
+        </div>
+      </div>
+
+      <div class="side-tab-pane" id="sideTabNote">
+        <div class="exam-note-box">
+          <div class="exam-note-head">
+            <span id="examNoteTitle">✏️ Ghi chú riêng cho Đề 1</span>
+            <span class="cheat-saved-badge" id="examNoteSaved">✓ Đã lưu</span>
+          </div>
+          <textarea class="exam-note-textarea" id="examNoteTextarea" placeholder="Ghi chép tự do công thức, mẹo nhớ hoặc tổng hợp riêng của bạn cho đề này..."></textarea>
+          <div class="exam-note-footer">
+            <span id="examNoteCount">0 ký tự</span>
+            <button type="button" class="cheat-edit-btn" id="clearExamNoteBtn" title="Xóa trắng ghi chú của đề này">🗑️ Xóa ghi chú</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Floating Mobile Nav & Scroll Top -->
+  <div class="fab-group">
+    <button type="button" class="fab-btn fab-nav-toggle" id="fabNavBtn" title="Mở Bản đồ câu hỏi">📋</button>
+    <button type="button" class="fab-btn" id="fabTopBtn" title="Lên đầu trang">↑</button>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="questions_de2.js"></script>
+  <script src="questions_de3.js"></script>
+  <script src="questions_de4.js"></script>
+  <script src="questions_de5.js"></script>
+  <script src="questions_de6.js"></script>
+  <script src="questions_de7.js"></script>
+  <script src="questions_de8.js"></script>
+  <script src="questions_pt2.js"></script>
+  <script src="questions_pt3.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
