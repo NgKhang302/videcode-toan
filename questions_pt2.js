@@ -5,7 +5,7 @@ window.PT2_QUESTIONS = [
     "codeNote": "",
     "chapterTitle": "Chương 5 - Quy nạp &amp; Đệ quy (<em>Recurrence Relations</em>)",
     "topic": "Đệ quy & Truy hồi",
-    "cheat": "Tính cuốn chiếu từng bước theo công thức \\(f(n+1) = f(n) + 3f(n-1)\\):<br>• \\(n=1\\): \\(f(2) = f(1) + 3f(0) = 2 + 3(-1) = \\mathbf{-1}\\)<br>• \\(n=2\\): \\(f(3) = f(2) + 3f(1) = -1 + 3(2) = \\mathbf{5}\\)<br>• \\(n=3\\): \\(f(4) = f(3) + 3f(2) = 5 + 3(-1) = \\mathbf{2}\\)<br>\\(\\implies\\) <strong>Chọn A</strong>!",
+    "cheat": "Casio <code>STO A</code> (<code>-1</code>), <code>STO B</code> (<code>2</code>) → bấm <code>B + 3A =</code> (<code>-1</code>), tính tiếp <code>-1+3(2)=5</code> → <code>5+3(-1)=</code> <strong>2</strong>.<br>\\(\\implies\\) <strong>Chọn A</strong>!",
     "q": "<p>Find <span class='kw' data-k='1'>\\(f(4)\\)</span> if<br>\\(f(0) = -1, f(1) = 2\\), and<br>\\(f(n+1) = f(n) + 3f(n-1)\\) for \\(n = 1, 2, 3, \\dots\\)</p>",
     "viQ": "<p>Tìm \\(f(4)\\) biết \\(f(0)=-1, f(1)=2\\) và \\(f(n+1)=f(n)+3f(n-1)\\) với <span class='kw' data-k='1'>n ≥ 1</span>.</p>",
     "options": {
@@ -218,7 +218,7 @@ window.PT2_QUESTIONS = [
     "codeNote": "",
     "chapterTitle": "Chương 5 - Quy nạp &amp; Đệ quy (<em>Recurrence Relations</em>)",
     "topic": "Đệ quy & Truy hồi",
-    "cheat": "Thay tuần tự từ \\(n=3125\\) xuống \\(f(5)=1\\):<br>• \\(f(3125) = f(3125/25) + 3125/5 = f(125) + 625\\)<br>• \\(f(125) = f(125/25) + 125/5 = f(5) + 25 = 1 + 25 = 26\\)<br>• \\(f(3125) = 26 + 625 = \\mathbf{651}\\) \\(\\implies\\) <strong>Chọn E</strong>!",
+    "cheat": "Casio 1 dòng: <code>1 + 125÷5 + 3125÷5 =</code> → <strong>651</strong>.<br>\\(\\implies\\) <strong>Chọn E</strong>!",
     "q": "<p>Suppose that \\(f(n) = f(n/25) + n/5\\) when \\(n\\) is a positive integer, and \\(f(5) = 1\\).<br>Find <span class='kw' data-k='1'>\\(f(3125)\\)</span>.</p>",
     "viQ": "<p>Cho \\(f(n) = f(n/25) + n/5\\) và \\(f(5) = 1\\). Tìm <span class='kw' data-k='1'>\\(f(3125)\\)</span>.</p>",
     "options": {
@@ -263,7 +263,7 @@ window.PT2_QUESTIONS = [
     "codeNote": "",
     "chapterTitle": "Chương 4 - Lý thuyết số &amp; Mật mã (<em>Number Theory</em>)",
     "topic": "Số học & Đồng dư",
-    "cheat": "Thay tuần tự vào \\(x_n = (5x_{n-1} + 4) \\bmod 7\\) từ \\(x_0 = 3\\):<br>• \\(x_1 = (5\\cdot 3 + 4) \\bmod 7 = 19 \\bmod 7 = 5\\)<br>• \\(x_2 = (5\\cdot 5 + 4) \\bmod 7 = 29 \\bmod 7 = 1\\)<br>• \\(x_3 = (5\\cdot 1 + 4) \\bmod 7 = 9 \\bmod 7 = 2\\)<br>• \\(x_4 = (5\\cdot 2 + 4) \\bmod 7 = 14 \\bmod 7 = \\mathbf{0}\\) \\(\\implies\\) <strong>Chọn E</strong>!",
+    "cheat": "Casio lặp <code>÷R 7</code>: <code>(5×3+4)÷R7</code>→<code>5</code>; <code>(5×5+4)÷R7</code>→<code>1</code>; <code>(5×1+4)÷R7</code>→<code>2</code>; <code>(5×2+4)÷R7</code>→<strong>0</strong>.<br>\\(\\implies\\) <strong>Chọn E</strong>!",
     "q": "<p>A sequence of <span class='kw' data-k='1'>pseudorandom numbers</span> is generated as follows:<br>\\(x_0 = 3\\)<br>\\(x_n = (5x_{n-1} + 4) \\bmod 7\\) for \\(n > 0\\).<br>Find <span class='kw' data-k='1'>\\(x_4\\)</span>.</p>",
     "viQ": "<p>Cho dãy số giả ngẫu nhiên \\(x_0=3\\), \\(x_n = (5x_{n-1}+4)\\bmod 7\\). Tìm <span class='kw' data-k='1'>\\(x_4\\)</span>.</p>",
     "options": {
@@ -306,7 +306,7 @@ window.PT2_QUESTIONS = [
     "codeNote": "",
     "chapterTitle": "Chương 3 - Thuật toán &amp; Độ phức tạp (<em>Algorithms</em>)",
     "topic": "Thuật toán & Độ phức tạp",
-    "cheat": "Vì \\(x \\log x\\) tăng nhanh hơn \\(x^1\\) nhưng chậm hơn \\(x^2\\) (với mọi \\(\\varepsilon > 0\\), \\(\\log x = O(x^\\varepsilon)\\)), nên số nguyên nhỏ nhất là \\(n = 2\\).<br>\\(\\implies\\) <strong>Chọn A</strong>!",
+    "cheat": "Mẹo 1 số cố định <code>X = 1000</code> (<code>CALC</code>):<br>• Nhập nguyên đề <code>X log(X) + X + log(X)</code> → <code>CALC</code> <code>1000 =</code> → ra <strong>4003</strong> (nằm giữa <code>1000¹</code> và <code>1000² = 10⁶</code>) ⇒ <strong>n = 2</strong>.<br>\\(\\implies\\) <strong>Chọn A</strong>!",
     "q": "<p>Find the <span class='kw' data-k='1'>smallest integer n</span> such that the following function is \\(O(x^n)\\):<br>\\(\\lfloor x \\log x \\rfloor + \\lfloor x + \\log x \\rfloor\\)</p>",
     "viQ": "<p>Tìm <span class='kw' data-k='1'>số nguyên n nhỏ nhất</span> sao cho hàm \\(\\lfloor x \\log x \\rfloor + \\lfloor x + \\log x \\rfloor\\) thuộc \\(O(x^n)\\).</p>",
     "options": {
@@ -318,8 +318,8 @@ window.PT2_QUESTIONS = [
     },
     "viOptions": {},
     "answer": "A",
-    "coreHtml": "<ul class=\"sol-list\">\n<li>Vì \\(x \\log x\\) tăng nhanh hơn \\(x^1\\) nhưng chậm hơn \\(x^2\\) (với mọi \\(\\varepsilon > 0\\), \\(\\log x = O(x^\\varepsilon)\\)), nên số nguyên nhỏ nhất là \\(n = 2\\).</li>\n</ul>",
-    "stepsHtml": "<ul class=\"sol-list\">\n<li><strong>Phân tích từng bước:</strong> Vì \\(x \\log x\\) tăng nhanh hơn \\(x^1\\) nhưng chậm hơn \\(x^2\\) (với mọi \\(\\varepsilon > 0\\), \\(\\log x = O(x^\\varepsilon)\\)), nên số nguyên nhỏ nhất là \\(n = 2\\).</li>\n<li><strong>Kết luận:</strong> Đáp án đúng là <strong>A</strong> (2).</li>\n<li><strong>Thao tác Casio fx-580VN X (So sánh bậc Big-O bằng <code>CALC</code>):</strong><br>– Nhập tỷ số <code>f(X) ÷ g(X)</code> rồi bấm <code>CALC</code> với <code>X = 1000</code>, <code>X = 10000</code>.<br>– Nếu tỷ số tiến về hằng số hoặc 0 thì \\(f = O(g)\\); nếu tăng vọt ra vô cùng thì \\(f \\notin O(g)\\).</li>\n</ul>",
+    "coreHtml": "<ul class=\"sol-list\">\n<li><strong>Quy tắc mốc <code>X = 1000</code> (chọn mốc nhỏ nhất ≥ kết quả):</strong> <code>n=0</code>: 1 · <code>n=1</code>: 1,000 (10³) · <code>n=2</code>: 10⁶ · <code>n=3</code>: 10⁹ · <code>n=4</code>: 10¹².</li>\n</ul>",
+    "stepsHtml": "<ul class=\"sol-list\">\n<li><strong>Bước 1 (Bấm Casio <code>CALC</code> với <code>X = 1000</code>):</strong> Nhập nguyên đề <code>X log(X) + X + log(X)</code> → <code>CALC 1000 =</code> → ra <strong>4003</strong>.</li>\n<li><strong>Bước 2 (So với bảng mốc của 1000):</strong> 4003 lớn hơn <code>1,000</code> (n=1), nhỏ hơn <code>10⁶</code> (n=2) ⇒ chọn <strong>n = 2</strong>.</li>\n<li><strong>Kết luận:</strong> <strong>Chọn A (2)</strong>.</li>\n</ul>",
     "trapsHtml": ""
   },
   {
@@ -328,7 +328,7 @@ window.PT2_QUESTIONS = [
     "codeNote": "",
     "chapterTitle": "Chương 3 - Thuật toán &amp; Độ phức tạp (<em>Algorithms</em>)",
     "topic": "Thuật toán & Độ phức tạp",
-    "cheat": "Đổi 34 xu bằng thuật toán tham lam (ưu tiên đồng lớn trước: 25, 10, 1):<br>• Chọn đồng 25 xu: \\(34 \\div 25 = 1\\) đồng (còn \\(34 - 25 = 9\\) xu).<br>• Đồng 10 xu: \\(9 < 10\\) nên 0 đồng.<br>• Đồng 1 xu: \\(9 \\div 1 = 9\\) đồng.<br>Tổng = \\(1 + 9 = \\mathbf{10}\\) đồng \\(\\implies\\) <strong>Chọn D</strong>!",
+    "cheat": "Casio: <code>34 ÷R 25 =</code> (<code>Q=1, R=9</code>) → bấm <code>1 + 9 =</code> <strong>10</strong>.<br>\\(\\implies\\) <strong>Chọn D</strong>!",
     "q": "<p>Use the <span class='kw' data-k='1'>Greedy Change-Making algorithm</span> to make a change for 34 cents using quarters (25 cents), dimes (10 cents) and pennies (1 cent). What is the <span class='kw' data-k='1'>total number of coins</span> used?</p>",
     "viQ": "<p>Dùng <span class='kw' data-k='1'>thuật toán tham lam</span> đổi 34 xu bằng đồng 25, 10 và 1 xu. Tổng số đồng xu là bao nhiêu?</p>",
     "options": {
@@ -371,7 +371,7 @@ window.PT2_QUESTIONS = [
     "codeNote": "",
     "chapterTitle": "Chương 3 - Thuật toán &amp; Độ phức tạp (<em>Algorithms</em>)",
     "topic": "Thuật toán & Độ phức tạp",
-    "cheat": "Đổi 87 xu (ưu tiên 25 → 10 → 5 → 1):<br>• \\(87 = 3\\times 25 + 12\\) (3 đồng 25 xu)<br>• \\(12 = 1\\times 10 + 2\\) (1 đồng 10 xu)<br>• \\(2 = 2\\times 1\\) (2 đồng 1 xu)<br>Tổng = \\(3 + 1 + 2 = \\mathbf{6}\\) \\(\\implies\\) <strong>Chọn E</strong>!",
+    "cheat": "Casio: <code>87 ÷R 25</code> (<code>Q=3, R=12</code>) → <code>12 ÷R 10</code> (<code>Q=1, R=2</code>) → <code>3 + 1 + 2 =</code> <strong>6</strong>.<br>\\(\\implies\\) <strong>Chọn E</strong>!",
     "q": "<p>What is the <span class='kw' data-k='1'>total number of coins</span> when using the Greedy Change-Making algorithm to make a change for 87 cents using quarters (25 cents), dimes (10 cents), nickels (5 cents) and pennies (1 cent)?</p>",
     "viQ": "<p>Tổng số đồng xu khi đổi <span class='kw' data-k='1'>87 xu</span> bằng thuật toán tham lam (các mệnh giá 25, 10, 5, 1 xu) là bao nhiêu?</p>",
     "options": {
@@ -415,7 +415,7 @@ window.PT2_QUESTIONS = [
     "codeNote": "",
     "chapterTitle": "Chương 3 - Thuật toán &amp; Độ phức tạp (<em>Algorithms</em>)",
     "topic": "Thuật toán & Độ phức tạp",
-    "cheat": "Đổi 96 xu (ưu tiên 25 → 10 → 5 → 1):<br>• \\(96 = 3\\times 25 + 21\\) (3 đồng 25 xu)<br>• \\(21 = 2\\times 10 + 1\\) (2 đồng 10 xu)<br>• \\(1 = 1\\times 1\\) (1 đồng 1 xu)<br>Tổng = \\(3 + 2 + 1 = \\mathbf{6}\\) \\(\\implies\\) <strong>Chọn A</strong>!",
+    "cheat": "Casio: <code>96 ÷R 25</code> (<code>Q=3, R=21</code>) → <code>21 ÷R 10</code> (<code>Q=2, R=1</code>) → <code>3 + 2 + 1 =</code> <strong>6</strong>.<br>\\(\\implies\\) <strong>Chọn A</strong>!",
     "q": "<p>A person wants to make a change for <span class='kw' data-k='1'>96 cents</span> using quarters (25 cents), dimes (10 cents), nickels (5 cents) and pennies (1 cent). Find the <span class='kw' data-k='1'>least number of coins</span>.</p>",
     "viQ": "<p>Đổi <span class='kw' data-k='1'>96 xu</span> bằng các đồng 25, 10, 5, 1 xu. Số đồng xu ít nhất là bao nhiêu?</p>",
     "options": {
@@ -500,7 +500,7 @@ window.PT2_QUESTIONS = [
     "codeNote": "",
     "chapterTitle": "Chương 3 - Thuật toán &amp; Độ phức tạp (<em>Algorithms</em>)",
     "topic": "Thuật toán & Độ phức tạp",
-    "cheat": "Vì \\(g(x) = 2x\\log x = 2f(x)\\), hai hàm cùng bậc nên cả (i) và (ii) đều đúng.<br>\\(\\implies\\) <strong>Chọn B</strong>!",
+    "cheat": "Casio <code>CALC</code>: nhập <code>(X log(X)) ÷ (X log(X²))</code>, thử <code>X=1000</code> → ra đúng <strong>0.5</strong> (hằng số) ⇒ cả hai cùng bậc!<br>\\(\\implies\\) <strong>Chọn B</strong>!",
     "q": "<p>Let \\(f(x) = x \\log(x)\\) and \\(g(x) = x \\log(x^2)\\).<br>Choose the <span class='kw' data-k='1'>correct statements</span>:<br>(i) \\(f(x) = O(g(x))\\)<br>(ii) \\(g(x) = O(f(x))\\)</p>",
     "viQ": "<p>Cho \\(f(x)=x\\log x\\) và \\(g(x)=x\\log(x^2)\\). Chọn các phát biểu <span class='kw' data-k='1'>đúng</span>:</p>",
     "options": {
@@ -521,7 +521,7 @@ window.PT2_QUESTIONS = [
     "codeNote": "",
     "chapterTitle": "Chương 3 - Thuật toán &amp; Độ phức tạp (<em>Algorithms</em>)",
     "topic": "Thuật toán & Độ phức tạp",
-    "cheat": "\\((f(n))^3 = O((\\log n)^3)\\), \\((g(n)+2)h(n) = O(1)\\cdot O(n) = O(n)\\). Vì \\(n\\) trội hơn \\((\\log n)^3\\), tổng là \\(O(n)\\) (ii).<br>\\(\\implies\\) <strong>Chọn B</strong>!",
+    "cheat": "Quy tắc: Nhập <code>(Đề) ÷ (Đáp án)</code> rồi bấm <code>CALC</code> với <code>X=1000</code> và <code>X=100000</code>, số <strong>đứng yên (khác 0)</strong> là lụm!<br>• Thử (ii) <code>X</code>: <code>((log(X))³ + (1+2)X) ÷ X</code> → ra <strong>3.027</strong> và <strong>3.001</strong> (đứng yên ≈ 3).<br>\\(\\implies\\) <strong>Chọn B ((ii))</strong>!",
     "q": "<p>Suppose that \\(f(n)\\) is \\(O(\\log n)\\), \\(g(n)\\) is \\(O(1)\\) and \\(h(n)\\) is \\(O(n)\\).<br>Find the <span class='kw' data-k='1'>best big-O estimate</span> of \\((f(n))^3 + (g(n) + 2) \\cdot h(n)\\):<br>(i) \\(O(\\log n)\\)<br>(ii) \\(O(n)\\)<br>(iii) \\(O(n \\log n)\\)<br>(iv) \\(O(n^2)\\)<br>(v) \\(O(n^3 \\log n)\\)</p>",
     "viQ": "<p>Tìm đánh giá <span class='kw' data-k='1'>Big-O tốt nhất</span> của \\((f(n))^3 + (g(n)+2)\\cdot h(n)\\) với \\(f=O(\\log n), g=O(1), h=O(n)\\).</p>",
     "options": {
@@ -534,7 +534,7 @@ window.PT2_QUESTIONS = [
     "viOptions": {},
     "answer": "B",
     "coreHtml": "<ul class=\"sol-list\">\n<li>\\((f(n))^3 = O((\\log n)^3)\\), \\((g(n)+2)h(n) = O(1)\\cdot O(n) = O(n)\\). Vì \\(n\\) trội hơn \\((\\log n)^3\\), tổng là \\(O(n)\\) (ii).</li>\n</ul>",
-    "stepsHtml": "<ul class=\"sol-list\">\n<li><strong>Phân tích từng bước:</strong> \\((f(n))^3 = O((\\log n)^3)\\), \\((g(n)+2)h(n) = O(1)\\cdot O(n) = O(n)\\). Vì \\(n\\) trội hơn \\((\\log n)^3\\), tổng là \\(O(n)\\) (ii).</li>\n<li><strong>Kết luận:</strong> Đáp án đúng là <strong>B</strong> ((ii)).</li>\n<li><strong>Thao tác Casio fx-580VN X (So sánh bậc Big-O bằng <code>CALC</code>):</strong><br>– Nhập tỷ số <code>f(X) ÷ g(X)</code> rồi bấm <code>CALC</code> với <code>X = 1000</code>, <code>X = 10000</code>.<br>– Nếu tỷ số tiến về hằng số hoặc 0 thì \\(f = O(g)\\); nếu tăng vọt ra vô cùng thì \\(f \\notin O(g)\\).</li>\n</ul>",
+    "stepsHtml": "<ul class=\"sol-list\">\n<li><strong>Bước 1 (Bê nguyên đề, thay hàm mẫu):</strong><br>– Đề cho: <code>(f(n))³ + (g(n) + 2) · h(n)</code>.<br>– Thay <code>f = log(X)</code>, <code>g = 1</code>, <code>h = X</code> (giữ nguyên không rút gọn): <code>(log(X))³ + (1 + 2)X</code>.</li>\n<li><strong>Bước 2 (Lấy Đề ÷ Đáp án, bấm <code>CALC</code> trên Casio fx-580VN X):</strong><br>– Thử (i) <code>÷ log(X)</code>: <code>X=1000</code> → <code>1009</code>; <code>X=100000</code> → <code>60025</code> (tăng vọt ⇒ loại).<br>– Thử (ii) <code>÷ X</code>: nhập <code>((log(X))³ + (1+2)X) ÷ X</code> → <code>CALC</code> <code>1000 = =</code> ra <strong>3.027</strong>; <code>CALC</code> <code>100000 = =</code> ra <strong>3.001</strong> (đứng yên ≈ 3 ⇒ <strong>ĐÚNG</strong>!).<br>– Thử (iii) <code>÷ (X log(X))</code>: <code>1.009</code> → <code>0.600</code> (tụt về 0 ⇒ loại).</li>\n<li><strong>Kết luận:</strong> Đáp án giữ tỷ số không đổi là <strong>(ii) O(n)</strong> ⇒ <strong>Chọn B</strong>.</li>\n</ul>",
     "trapsHtml": ""
   },
   {
@@ -543,7 +543,7 @@ window.PT2_QUESTIONS = [
     "codeNote": "",
     "chapterTitle": "Chương 3 - Thuật toán &amp; Độ phức tạp (<em>Algorithms</em>)",
     "topic": "Thuật toán & Độ phức tạp",
-    "cheat": "\\(x^3\\) tăng nhanh hơn hẳn \\(x \\log x\\) nên \\(x^3 \\notin O(x \\log x)\\).<br>\\(\\implies\\) <strong>Chọn A</strong>!",
+    "cheat": "Casio <code>CALC</code>: nhập <code>(Đáp_án) ÷ (X log(X))</code> với <code>X=1000</code>: chỉ (ii) <code>X³</code> vọt lên <code>333,333</code> (ra ∞) ⇒ loại trừ!<br>\\(\\implies\\) <strong>Chọn A ((ii))</strong>!",
     "q": "<p>Which functions are <span class='kw' data-k='1'>NOT \\(O(x \\log x)\\)</span>?<br>(i) \\(x \\log(x^2)\\)<br>(ii) \\(x^3\\)<br>(iii) \\(x\\)<br>(iv) \\(x + 2\\)</p>",
     "viQ": "<p>Hàm nào <span class='kw' data-k='1'>KHÔNG</span> thuộc \\(O(x \\log x)\\)?</p>",
     "options": {
@@ -565,7 +565,7 @@ window.PT2_QUESTIONS = [
     "codeNote": "",
     "chapterTitle": "Chương 3 - Thuật toán &amp; Độ phức tạp (<em>Algorithms</em>)",
     "topic": "Thuật toán & Độ phức tạp",
-    "cheat": "Số hạng bậc cao nhất là \\(x^2 \\log x\\), cùng bậc \\(\\Theta\\) với \\(x^2 \\log(x^3) = 3x^2 \\log x\\) ⇒ (iii).<br>\\(\\implies\\) <strong>Chọn C</strong>!",
+    "cheat": "Casio <code>CALC</code>: nhập <code>(Đề) ÷ (Đáp_án)</code> với <code>X=1000, 100000</code>: chỉ (iii) <code>X²log(X³)</code> đứng yên ở <strong>0.333</strong>.<br>\\(\\implies\\) <strong>Chọn C ((iii))</strong>!",
     "q": "<p>Let \\(f(x) = x \\log(x^3) + x^2 \\log(x) - x \\log(x^2)\\).<br>Find a function \\(g(x)\\) that <span class='kw' data-k='1'>\\(f(x) = \\Theta(g(x))\\)</span>:<br>(i) \\(x \\log(x)\\)<br>(ii) \\(x \\log(x)\\)<br>(iii) \\(x^2 \\log(x^3)\\)<br>(iv) \\(x \\log(x)^2\\)</p>",
     "viQ": "<p>Tìm hàm \\(g(x)\\) sao cho <span class='kw' data-k='1'>\\(f(x) = \\Theta(g(x))\\)</span> với \\(f(x) = x\\log(x^3) + x^2\\log(x) - x\\log(x^2)\\).</p>",
     "options": {
@@ -587,7 +587,7 @@ window.PT2_QUESTIONS = [
     "codeNote": "",
     "chapterTitle": "Chương 3 - Thuật toán &amp; Độ phức tạp (<em>Algorithms</em>)",
     "topic": "Thuật toán & Độ phức tạp",
-    "cheat": "Khi \\(x \\to \\infty\\), \\(\\sqrt{x^8 + x^4 + x^2 + 1} \\sim x^4\\), nên \\(n = 4\\).<br>\\(\\implies\\) <strong>Chọn A</strong>!",
+    "cheat": "Mẹo 1 số cố định <code>X = 1000</code> (<code>CALC</code>):<br>• Nhập nguyên đề <code>√(X⁸ + X⁴ + X² + 1)</code> → <code>CALC</code> <code>1000 =</code> → ra <strong>1×10¹²</strong> (chính là <code>1000⁴</code>, lấy mũ <code>12 ÷ 3 = 4</code>) ⇒ <strong>n = 4</strong>.<br>\\(\\implies\\) <strong>Chọn A</strong>!",
     "q": "<p>Find the <span class='kw' data-k='1'>smallest integer n</span> such that the following function is \\(O(x^n)\\):<br>\\(f(x) = \\sqrt{x^8 + x^4 + x^2 + 1}\\)</p>",
     "viQ": "<p>Tìm <span class='kw' data-k='1'>số nguyên n nhỏ nhất</span> để \\(f(x) = \\sqrt{x^8 + x^4 + x^2 + 1}\\) là \\(O(x^n)\\).</p>",
     "options": {
@@ -599,8 +599,8 @@ window.PT2_QUESTIONS = [
     },
     "viOptions": {},
     "answer": "A",
-    "coreHtml": "<ul class=\"sol-list\">\n<li>Khi \\(x \\to \\infty\\), \\(\\sqrt{x^8 + x^4 + x^2 + 1} \\sim x^4\\), nên \\(n = 4\\).</li>\n</ul>",
-    "stepsHtml": "<ul class=\"sol-list\">\n<li><strong>Phân tích từng bước:</strong> Khi \\(x \\to \\infty\\), \\(\\sqrt{x^8 + x^4 + x^2 + 1} \\sim x^4\\), nên \\(n = 4\\).</li>\n<li><strong>Kết luận:</strong> Đáp án đúng là <strong>A</strong> (4).</li>\n<li><strong>Thao tác Casio fx-580VN X (So sánh bậc Big-O bằng <code>CALC</code>):</strong><br>– Nhập tỷ số <code>f(X) ÷ g(X)</code> rồi bấm <code>CALC</code> với <code>X = 1000</code>, <code>X = 10000</code>.<br>– Nếu tỷ số tiến về hằng số hoặc 0 thì \\(f = O(g)\\); nếu tăng vọt ra vô cùng thì \\(f \\notin O(g)\\).</li>\n</ul>",
+    "coreHtml": "<ul class=\"sol-list\">\n<li><strong>Quy tắc mốc <code>X = 1000</code> (chọn mốc nhỏ nhất ≥ kết quả):</strong> <code>n=0</code>: 1 · <code>n=1</code>: 1,000 (10³) · <code>n=2</code>: 10⁶ · <code>n=3</code>: 10⁹ · <code>n=4</code>: 10¹².</li>\n</ul>",
+    "stepsHtml": "<ul class=\"sol-list\">\n<li><strong>Bước 1 (Bấm Casio <code>CALC</code> với <code>X = 1000</code>):</strong> Nhập nguyên đề <code>√(X⁸ + X⁴ + X² + 1)</code> → <code>CALC 1000 =</code> → ra <strong>1×10¹²</strong>.</li>\n<li><strong>Bước 2 (So với bảng mốc của 1000):</strong> 1×10¹² bằng đúng mốc <code>10¹²</code> (n=4) ⇒ chọn <strong>n = 4</strong>.</li>\n<li><strong>Kết luận:</strong> <strong>Chọn A (4)</strong>.</li>\n</ul>",
     "trapsHtml": ""
   },
   {
@@ -609,7 +609,7 @@ window.PT2_QUESTIONS = [
     "codeNote": "",
     "chapterTitle": "Chương 3 - Thuật toán &amp; Độ phức tạp (<em>Algorithms</em>)",
     "topic": "Thuật toán & Độ phức tạp",
-    "cheat": "Số hạng trội nhất là \\(O(n)\\) ⇒ (ii).<br>\\(\\implies\\) <strong>Chọn B</strong>!",
+    "cheat": "Quy tắc: Nhập <code>(Đề) ÷ (Đáp án)</code> rồi bấm <code>CALC</code> với <code>X=1000</code> và <code>X=100000</code>, số <strong>đứng yên (khác 0)</strong> là lụm!<br>• Thử (ii) <code>X</code>: <code>((log(X))³ + (1+2)X) ÷ X</code> → ra <strong>3.027</strong> và <strong>3.001</strong> (đứng yên ≈ 3).<br>\\(\\implies\\) <strong>Chọn B ((ii))</strong>!",
     "q": "<p>Suppose that \\(f(n)\\) is \\(O(\\log n)\\), \\(g(n)\\) is \\(O(1)\\) and \\(h(n)\\) is \\(O(n)\\).<br>Find the <span class='kw' data-k='1'>best big-O estimate</span> of \\((f(n))^3 + (g(n) + 2) \\cdot h(n)\\):<br>(i) \\(O(\\log n)\\)<br>(ii) \\(O(n)\\)<br>(iii) \\(O(n \\log n)\\)<br>(iv) \\(O(n^2)\\)<br>(v) \\(O(n^3 \\log n)\\)</p>",
     "viQ": "<p>Tìm đánh giá <span class='kw' data-k='1'>Big-O tốt nhất</span> của \\((f(n))^3 + (g(n)+2)\\cdot h(n)\\).</p>",
     "options": {
@@ -622,7 +622,7 @@ window.PT2_QUESTIONS = [
     "viOptions": {},
     "answer": "B",
     "coreHtml": "<ul class=\"sol-list\">\n<li>Số hạng trội nhất là \\(O(n)\\) ⇒ (ii).</li>\n</ul>",
-    "stepsHtml": "<ul class=\"sol-list\">\n<li><strong>Phân tích từng bước:</strong> Số hạng trội nhất là \\(O(n)\\) ⇒ (ii).</li>\n<li><strong>Kết luận:</strong> Đáp án đúng là <strong>B</strong> ((ii)).</li>\n<li><strong>Thao tác Casio fx-580VN X (So sánh bậc Big-O bằng <code>CALC</code>):</strong><br>– Nhập tỷ số <code>f(X) ÷ g(X)</code> rồi bấm <code>CALC</code> với <code>X = 1000</code>, <code>X = 10000</code>.<br>– Nếu tỷ số tiến về hằng số hoặc 0 thì \\(f = O(g)\\); nếu tăng vọt ra vô cùng thì \\(f \\notin O(g)\\).</li>\n</ul>",
+    "stepsHtml": "<ul class=\"sol-list\">\n<li><strong>Bước 1 (Bê nguyên đề, thay hàm mẫu):</strong><br>– Đề cho: <code>(f(n))³ + (g(n) + 2) · h(n)</code>.<br>– Thay <code>f = log(X)</code>, <code>g = 1</code>, <code>h = X</code> (giữ nguyên không rút gọn): <code>(log(X))³ + (1 + 2)X</code>.</li>\n<li><strong>Bước 2 (Lấy Đề ÷ Đáp án, bấm <code>CALC</code> trên Casio fx-580VN X):</strong><br>– Thử (i) <code>÷ log(X)</code>: <code>X=1000</code> → <code>1009</code>; <code>X=100000</code> → <code>60025</code> (tăng vọt ⇒ loại).<br>– Thử (ii) <code>÷ X</code>: nhập <code>((log(X))³ + (1+2)X) ÷ X</code> → <code>CALC</code> <code>1000 = =</code> ra <strong>3.027</strong>; <code>CALC</code> <code>100000 = =</code> ra <strong>3.001</strong> (đứng yên ≈ 3 ⇒ <strong>ĐÚNG</strong>!).<br>– Thử (iii) <code>÷ (X log(X))</code>: <code>1.009</code> → <code>0.600</code> (tụt về 0 ⇒ loại).</li>\n<li><strong>Kết luận:</strong> Đáp án giữ tỷ số không đổi là <strong>(ii) O(n)</strong> ⇒ <strong>Chọn B</strong>.</li>\n</ul>",
     "trapsHtml": ""
   },
   {
@@ -631,7 +631,7 @@ window.PT2_QUESTIONS = [
     "codeNote": "",
     "chapterTitle": "Chương 3 - Thuật toán &amp; Độ phức tạp (<em>Algorithms</em>)",
     "topic": "Thuật toán & Độ phức tạp",
-    "cheat": "\\((\\log_2 x)^2\\) không bị chặn bởi hằng số (nên \\(n \\neq 0\\)), nhưng tăng chậm hơn \\(x^1\\) ⇒ \\(n = 1\\).<br>\\(\\implies\\) <strong>Chọn B</strong>!",
+    "cheat": "Mẹo 1 số cố định <code>X = 1000</code> (<code>CALC</code>):<br>• Nhập nguyên đề <code>(log₂(X))² + log₂(log(X))</code> → <code>CALC</code> <code>1000 =</code> → ra <strong>100.9</strong> (lớn hơn hằng số, bé hơn <code>1000¹</code>) ⇒ <strong>n = 1</strong>.<br>\\(\\implies\\) <strong>Chọn B</strong>!",
     "q": "<p>Find the <span class='kw' data-k='1'>least integer n</span> such that \\(f(x)\\) is \\(O(x^n)\\), where<br>\\(f(x) = (\\log_2 x)^2 + \\log_2(\\log_{10} x)\\).</p>",
     "viQ": "<p>Tìm <span class='kw' data-k='1'>số nguyên n nhỏ nhất</span> sao cho \\(f(x) = (\\log_2 x)^2 + \\log_2(\\log_{10} x)\\) thuộc \\(O(x^n)\\).</p>",
     "options": {
@@ -643,8 +643,8 @@ window.PT2_QUESTIONS = [
     },
     "viOptions": {},
     "answer": "B",
-    "coreHtml": "<ul class=\"sol-list\">\n<li>\\((\\log_2 x)^2\\) không bị chặn bởi hằng số (nên \\(n \\neq 0\\)), nhưng tăng chậm hơn \\(x^1\\) ⇒ \\(n = 1\\).</li>\n</ul>",
-    "stepsHtml": "<ul class=\"sol-list\">\n<li><strong>Phân tích từng bước:</strong> \\((\\log_2 x)^2\\) không bị chặn bởi hằng số (nên \\(n \\neq 0\\)), nhưng tăng chậm hơn \\(x^1\\) ⇒ \\(n = 1\\).</li>\n<li><strong>Kết luận:</strong> Đáp án đúng là <strong>B</strong> (1).</li>\n<li><strong>Thao tác Casio fx-580VN X (So sánh bậc Big-O bằng <code>CALC</code>):</strong><br>– Nhập tỷ số <code>f(X) ÷ g(X)</code> rồi bấm <code>CALC</code> với <code>X = 1000</code>, <code>X = 10000</code>.<br>– Nếu tỷ số tiến về hằng số hoặc 0 thì \\(f = O(g)\\); nếu tăng vọt ra vô cùng thì \\(f \\notin O(g)\\).</li>\n</ul>",
+    "coreHtml": "<ul class=\"sol-list\">\n<li><strong>Quy tắc mốc <code>X = 1000</code> (chọn mốc nhỏ nhất ≥ kết quả):</strong> <code>n=0</code>: 1 · <code>n=1</code>: 1,000 (10³) · <code>n=2</code>: 10⁶ · <code>n=3</code>: 10⁹ · <code>n=4</code>: 10¹².</li>\n</ul>",
+    "stepsHtml": "<ul class=\"sol-list\">\n<li><strong>Bước 1 (Bấm Casio <code>CALC</code> với <code>X = 1000</code>):</strong> Nhập nguyên đề <code>(log₂(X))² + log₂(log(X))</code> → <code>CALC 1000 =</code> → ra <strong>100.9</strong>.</li>\n<li><strong>Bước 2 (So với bảng mốc của 1000):</strong> 100.9 lớn hơn <code>1</code> (n=0), nhỏ hơn <code>1,000</code> (n=1) ⇒ chọn <strong>n = 1</strong>.</li>\n<li><strong>Kết luận:</strong> <strong>Chọn B (1)</strong>.</li>\n</ul>",
     "trapsHtml": ""
   },
   {
@@ -653,7 +653,7 @@ window.PT2_QUESTIONS = [
     "codeNote": "",
     "chapterTitle": "Chương 3 - Thuật toán &amp; Độ phức tạp (<em>Algorithms</em>)",
     "topic": "Thuật toán & Độ phức tạp",
-    "cheat": "\\(g(x) = 2f(x)\\) nên cả hai đều là Big-O của nhau.<br>\\(\\implies\\) <strong>Chọn B</strong>!",
+    "cheat": "Casio <code>CALC</code>: nhập <code>(X log(X)) ÷ (X log(X²))</code>, thử <code>X=1000</code> → ra đúng <strong>0.5</strong> (hằng số) ⇒ cả hai cùng bậc!<br>\\(\\implies\\) <strong>Chọn B</strong>!",
     "q": "<p>Let \\(f(x) = x \\log(x)\\) and \\(g(x) = x \\log(x^2)\\).<br>Choose the <span class='kw' data-k='1'>correct statements</span>:<br>(i) \\(f(x) = O(g(x))\\)<br>(ii) \\(g(x) = O(f(x))\\)</p>",
     "viQ": "<p>Cho \\(f(x)=x\\log x\\) và \\(g(x)=x\\log(x^2)\\). Chọn các phát biểu <span class='kw' data-k='1'>đúng</span>:</p>",
     "options": {
@@ -674,7 +674,7 @@ window.PT2_QUESTIONS = [
     "codeNote": "",
     "chapterTitle": "Chương 3 - Thuật toán &amp; Độ phức tạp (<em>Algorithms</em>)",
     "topic": "Thuật toán & Độ phức tạp",
-    "cheat": "\\(\\sqrt{9}=3\\). Vòng `while` 1 chạy 3 lần (\\(i=0,1,2\\)), mỗi lần 2 phép cộng ⇒ 6. Vòng `while` 2 (\\(j < 1.5\\)) chạy 2 lần (\\(j=0,1\\)), mỗi lần 2 phép cộng ⇒ 4. Tổng = 10.<br>\\(\\implies\\) <strong>Chọn A</strong>!",
+    "cheat": "Casio: <code>√9 = 3</code> (vòng 1 chạy 3 lần, vòng 2 chạy 2 lần, mỗi lần 2 phép `+`) → bấm <code>3×2 + 2×2 =</code> <strong>10</strong>.<br>\\(\\implies\\) <strong>Chọn A</strong>!",
     "q": "<p>Given the algorithm:<pre>procedure TT(n: integer)\n    sum := 0\n    i := 0\n    j := 0\n    while (i < √n)\n        sum := sum + 1\n        i := i + 1\n    while (j < √n/2)\n        j := j + 1\n        sum := sum + 1\n    Print(sum)</pre>If \\(n = 9\\), how many <span class='kw' data-k='1'>additions</span> are required?</p>",
     "viQ": "<p>Với \\(n = 9\\), thuật toán trên thực hiện bao nhiêu <span class='kw' data-k='1'>phép cộng</span>?</p>",
     "options": {
@@ -696,7 +696,7 @@ window.PT2_QUESTIONS = [
     "codeNote": "",
     "chapterTitle": "Chương 3 - Thuật toán &amp; Độ phức tạp (<em>Algorithms</em>)",
     "topic": "Thuật toán & Độ phức tạp",
-    "cheat": "\\(n = 5\\). Mỗi vòng `for` thực hiện 2 phép nhân (`p * c` và `a_i * p`) ⇒ \\(5 \\times 2 = 10\\) phép nhân.<br>\\(\\implies\\) <strong>Chọn D</strong>!",
+    "cheat": "Casio: 5 phần tử, mỗi vòng 2 phép `*` → bấm <code>5 × 2 =</code> <strong>10</strong>.<br>\\(\\implies\\) <strong>Chọn D</strong>!",
     "q": "<p>Given the algorithm:<pre>procedure la (c, a₁, a₂, ..., aₙ: integer)\n    p := 1\n    m := a₁\n    for i := 1 to n\n        p := p * c\n        m := m + aᵢ * p</pre>If the input consists of \\(c = 4\\) and \\([a_1, \\dots, a_n] = [3, 6, 7, 8, 3]\\), how many <span class='kw' data-k='1'>multiplications (*)</span> are used?</p>",
     "viQ": "<p>Với \\(c=4\\) và mảng 5 phần tử, thuật toán thực hiện bao nhiêu <span class='kw' data-k='1'>phép nhân (*)</span>?</p>",
     "options": {
@@ -892,7 +892,7 @@ window.PT2_QUESTIONS = [
     "codeNote": "",
     "chapterTitle": "Chương 4 - Lý thuyết số &amp; Mật mã (<em>Number Theory</em>)",
     "topic": "Số học & Đồng dư",
-    "cheat": "Thay tuần tự vào \\(x_n = (6x_{n-1} + 5) \\bmod 13\\) từ \\(x_0 = 4\\):<br>• \\(x_1 = (6\\cdot 4 + 5) \\bmod 13 = 29 \\bmod 13 = 3\\)<br>• \\(x_2 = (6\\cdot 3 + 5) \\bmod 13 = 23 \\bmod 13 = 10\\)<br>• \\(x_3 = (6\\cdot 10 + 5) \\bmod 13 = 65 \\bmod 13 = 0\\)<br>• \\(x_4 = (6\\cdot 0 + 5) \\bmod 13 = \\mathbf{5}\\) \\(\\implies\\) <strong>Chọn A</strong>!",
+    "cheat": "Casio lặp <code>÷R 13</code>: <code>29÷R13</code>→<code>3</code>; <code>23÷R13</code>→<code>10</code>; <code>65÷R13</code>→<code>0</code>; <code>5÷R13</code>→<strong>5</strong>.<br>\\(\\implies\\) <strong>Chọn A</strong>!",
     "q": "<p>A sequence of <span class='kw' data-k='1'>pseudorandom numbers</span> is generated as follows:<br>\\(x_0 = 4\\)<br>\\(x_n = (6x_{n-1} + 5) \\bmod 13\\) for \\(n > 0\\).<br>Find <span class='kw' data-k='1'>\\(x_4\\)</span>.</p>",
     "viQ": "<p>Cho \\(x_0=4\\), \\(x_n=(6x_{n-1}+5)\\bmod 13\\). Tìm <span class='kw' data-k='1'>\\(x_4\\)</span>.</p>",
     "options": {
@@ -980,7 +980,7 @@ window.PT2_QUESTIONS = [
     "codeNote": "",
     "chapterTitle": "Chương 4 - Lý thuyết số &amp; Mật mã (<em>Number Theory</em>)",
     "topic": "Số học & Đồng dư",
-    "cheat": "(i) \\(2a-b \\equiv 2b-b = b \\pmod m\\) (đúng). (ii) Tính chất nhân đồng dư (đúng).<br>\\(\\implies\\) <strong>Chọn A</strong>!",
+    "cheat": "Casio thử số: chọn <code>a=7, b=2, m=5, c=8, d=3</code> → bấm <code>÷R 5</code> kiểm tra cả (i) và (ii) đều ra số dư bằng nhau!<br>\\(\\implies\\) <strong>Chọn A</strong>!",
     "q": "<p>Which <span class='kw' data-k='1'>statements</span> are true?<br>(i) If \\(a \\equiv b \\pmod m\\) then \\(2a - b \\equiv b \\pmod m\\)<br>(ii) If \\(a \\equiv b \\pmod m\\) and \\(c \\equiv d \\pmod m\\) then \\(ac \\equiv bd \\pmod m\\)</p>",
     "viQ": "<p>Những <span class='kw' data-k='1'>phát biểu</span> nào sau đây đúng?</p>",
     "options": {
@@ -1045,7 +1045,7 @@ window.PT2_QUESTIONS = [
     "codeNote": "",
     "chapterTitle": "Chương 4 - Lý thuyết số &amp; Hệ cơ số (<em>Integer Representations</em>)",
     "topic": "Biểu diễn số & Hệ cơ số",
-    "cheat": "Đổi \\((122)_3 \\to \\text{hệ 10} \\to \\text{hệ 7}\\):<br>• Hệ 10: \\(1\\cdot 3^2 + 2\\cdot 3^1 + 2\\cdot 3^0 = 9 + 6 + 2 = 17\\)<br>• Hệ 7: \\(17 = 2\\times 7 + 3 \\implies (23)_7\\) \\(\\implies\\) <strong>Chọn E ((iii))</strong>!",
+    "cheat": "Casio: <code>1×3² + 2×3 + 2 =</code> (<code>17</code>) → bấm <code>17 ÷R 7 =</code> (<code>Q=2, R=3</code>) → <strong>(23)₇</strong>.<br>\\(\\implies\\) <strong>Chọn E ((iii))</strong>!",
     "q": "<p>Convert <span class='kw' data-k='1'>\\((122)_3\\) to base 7</span> expansion:<br>(i) \\((65)_7\\)<br>(ii) \\((233)_7\\)<br>(iii) \\((23)_7\\)<br>(iv) \\((17)_7\\)</p>",
     "viQ": "<p>Chuyển <span class='kw' data-k='1'>\\((122)_3\\) sang cơ số 7</span>.</p>",
     "options": {
@@ -1133,7 +1133,7 @@ window.PT2_QUESTIONS = [
     "codeNote": "",
     "chapterTitle": "Chương 4 - Lý thuyết số &amp; Hệ cơ số (<em>Integer Representations</em>)",
     "topic": "Biểu diễn số & Hệ cơ số",
-    "cheat": "Đổi \\((434)_5 \\to \\text{hệ 10} \\to \\text{hệ 3}\\):<br>• Hệ 10: \\(4\\cdot 5^2 + 3\\cdot 5 + 4 = 100 + 15 + 4 = 119\\)<br>• Chia 3 lấy dư liên tiếp đọc ngược: <strong>11102</strong> \\(\\implies\\) <strong>Chọn C</strong>!",
+    "cheat": "Casio: <code>4×5² + 3×5 + 4 =</code> (<code>119</code>) → bấm <code>÷R 3</code> liên tiếp đọc dư từ dưới lên → <strong>11102</strong>.<br>\\(\\implies\\) <strong>Chọn C</strong>!",
     "q": "<p>Find <span class='kw' data-k='1'>base 3 expansion</span> of \\((434)_5\\).</p>",
     "viQ": "<p>Tìm <span class='kw' data-k='1'>dạng cơ số 3</span> của \\((434)_5\\).</p>",
     "options": {
@@ -1155,7 +1155,7 @@ window.PT2_QUESTIONS = [
     "codeNote": "",
     "chapterTitle": "Chương 4 - Lý thuyết số &amp; Mật mã (<em>Number Theory</em>)",
     "topic": "Số học & Đồng dư",
-    "cheat": "1) \\(90 = 3\\cdot 24 + 18\\); 2) \\(24 = 1\\cdot 18 + 6\\); 3) \\(18 = 3\\cdot 6 + 0\\) ⇒ 3 phép chia.<br>\\(\\implies\\) <strong>Chọn A</strong>!",
+    "cheat": "Casio đếm số lần bấm <code>÷R</code>: <code>90÷R24</code> (R=18) → <code>24÷R18</code> (R=6) → <code>18÷R6</code> (R=0) ⇒ <strong>3 lần</strong>.<br>\\(\\implies\\) <strong>Chọn A</strong>!",
     "q": "<p>If <span class='kw' data-k='1'>Euclidean algorithm</span> is used to find the greatest common divisor of 90 and 24, how many <span class='kw' data-k='1'>divisions</span> are needed?</p>",
     "viQ": "<p>Dùng <span class='kw' data-k='1'>thuật toán Euclid</span> tìm \\(\\gcd(90, 24)\\) cần bao nhiêu phép chia?</p>",
     "options": {
@@ -1198,7 +1198,7 @@ window.PT2_QUESTIONS = [
     "codeNote": "",
     "chapterTitle": "Chương 5 - Quy nạp &amp; Đệ quy (<em>Mathematical Induction</em>)",
     "topic": "Quy nạp toán học",
-    "cheat": "Tổng đến \\(2k+1\\) bằng tổng đến \\(2k-1\\) (tức \\(k^2\\)) cộng thêm \\(2k+1\\) ⇒ (i).<br>\\(\\implies\\) <strong>Chọn A</strong>!",
+    "cheat": "Casio thử <code>k=3</code>: bấm <code>1+3+5+7 =</code> <strong>16</strong>; thử (i) <code>3² + (2×3+1) =</code> <strong>16</strong> (khớp!).<br>\\(\\implies\\) <strong>Chọn A ((i))</strong>!",
     "q": "<p>Given that \\(1 + 3 + \\dots + (2n - 1) = n^2\\) for all \\(n \\ge 1\\).<br>Which of the following equations is <span class='kw' data-k='1'>true</span>?<br>(i) \\(1 + 3 + \\dots + (2k + 1) = k^2 + (2k + 1)\\)<br>(ii) \\(1 + 3 + \\dots + (2k + 1) = k^2 + 2\\)<br>(iii) \\(1 + 3 + \\dots + (2k + 1) = 1 + 2 + \\dots + (2k - 1) + 2\\)<br>(iv) \\(1 + 3 + \\dots + (2k + 1) = (k-1)^2 + (2k + 1)\\)</p>",
     "viQ": "<p>Biết \\(1 + 3 + \\dots + (2n-1) = n^2\\). Phương trình nào sau đây <span class='kw' data-k='1'>đúng</span>?</p>",
     "options": {
@@ -1219,7 +1219,7 @@ window.PT2_QUESTIONS = [
     "codeNote": "",
     "chapterTitle": "Chương 5 - Quy nạp &amp; Đệ quy (<em>Mathematical Induction</em>)",
     "topic": "Quy nạp toán học",
-    "cheat": "Cộng thêm số hạng \\(2k+1\\) vào giả thiết quy nạp \\(k^2\\) ⇒ (i).<br>\\(\\implies\\) <strong>Chọn A</strong>!",
+    "cheat": "Casio thử <code>k=3</code>: bấm <code>1+3+5+7 =</code> <strong>16</strong>; thử (i) <code>3² + (2×3+1) =</code> <strong>16</strong> (khớp!).<br>\\(\\implies\\) <strong>Chọn A ((i))</strong>!",
     "q": "<p>Given that \\(1 + 3 + \\dots + (2n - 1) = n^2\\) for all \\(n \\ge 1\\).<br>Which of the following equations is <span class='kw' data-k='1'>true</span>?<br>(i) \\(1 + 3 + \\dots + (2k + 1) = k^2 + (2k + 1)\\)<br>(ii) \\(1 + 3 + \\dots + (2k + 1) = k^2 + 2\\)<br>(iii) \\(1 + 3 + \\dots + (2k + 1) = 1 + 2 + \\dots + (2k - 1) + 2\\)<br>(iv) \\(1 + 3 + \\dots + (2k + 1) = (k-1)^2 + (2k + 1)\\)</p>",
     "viQ": "<p>Biết \\(1 + 3 + \\dots + (2n-1) = n^2\\). Phương trình nào sau đây <span class='kw' data-k='1'>đúng</span>?</p>",
     "options": {
@@ -1326,7 +1326,7 @@ window.PT2_QUESTIONS = [
     "codeNote": "",
     "chapterTitle": "Chương 5 - Quy nạp &amp; Đệ quy (<em>Recurrence Relations</em>)",
     "topic": "Đệ quy & Truy hồi",
-    "cheat": "Bắt đầu từ \\(n=0\\) nên cần \\(a_0 = 10^0 = 1\\) và \\(a_n = 10 a_{n-1}\\) ⇒ (iv).<br>\\(\\implies\\) <strong>Chọn D</strong>!",
+    "cheat": "Casio thử <code>n=0</code>: bấm <code>10^0 =</code> <strong>1</strong> ⇒ loại ngay (i), (ii), (iii), chỉ còn <strong>(iv)</strong>.<br>\\(\\implies\\) <strong>Chọn D</strong>!",
     "q": "<p>Give a <span class='kw' data-k='1'>recursive definition</span> of the sequence \\(\\{a_n = 10^n\\}, n = 0, 1, 2, 3, \\dots\\):<br>(i) \\(a_0 = 0, a_n = 10a_{n-1}\\) for \\(n \\ge 1\\)<br>(ii) \\(a_1 = 1, a_n = 10a_{n-1}\\) for \\(n \\ge 2\\)<br>(iii) \\(a_1 = 10, a_n = 10a_{n-1}\\) for \\(n \\ge 2\\)<br>(iv) \\(a_0 = 1, a_n = 10a_{n-1}\\) for \\(n \\ge 1\\)</p>",
     "viQ": "<p>Tìm <span class='kw' data-k='1'>định nghĩa đệ quy</span> của dãy \\(a_n = 10^n\\) (\\(n \\ge 0\\)).</p>",
     "options": {
@@ -1412,7 +1412,7 @@ window.PT2_QUESTIONS = [
     "codeNote": "",
     "chapterTitle": "Chương 5 - Quy nạp &amp; Đệ quy (<em>Recurrence Relations</em>)",
     "topic": "Đệ quy & Truy hồi",
-    "cheat": "\\(AL(3)=3\\cdot 2\\cdot 1=6\\); \\(AL(4)=6\\cdot 3\\cdot 2=36\\); \\(AL(5)=36\\cdot 6\\cdot 3=648\\).<br>\\(\\implies\\) <strong>Chọn D</strong>!",
+    "cheat": "Casio nhân cuốn chiếu: <code>1×2×3 = 6</code> → <code>6×3×2 = 36</code> → <code>36×6×3 =</code> <strong>648</strong>.<br>\\(\\implies\\) <strong>Chọn D</strong>!",
     "q": "<p>Given the recursive algorithm:<pre>Procedure AL(n: integer)\nIf n=0 then AL(n):=1\nelse if n=1 then AL(n):=2\nelse if n=2 then AL(n):=3\nelse AL(n):=AL(n-1)*AL(n-2)*AL(n-3)</pre>Find the value of <span class='kw' data-k='1'>AL(5)</span>.</p>",
     "viQ": "<p>Tìm giá trị <span class='kw' data-k='1'>AL(5)</span> của thuật toán đệ quy trên.</p>",
     "options": {
@@ -1455,7 +1455,7 @@ window.PT2_QUESTIONS = [
     "codeNote": "",
     "chapterTitle": "Chương 5 - Quy nạp &amp; Đệ quy (<em>Recurrence Relations</em>)",
     "topic": "Đệ quy & Truy hồi",
-    "cheat": "\\(P(3,5) = 3 + 3 + 3 + 3 + P(3,1) = 12 + 1 = 13\\).<br>\\(\\implies\\) <strong>Chọn A</strong>!",
+    "cheat": "Casio 1 dòng (cộng `3` bốn lần rồi `+ 1`): <code>1 + 3 × (5 - 1) =</code> <strong>13</strong>.<br>\\(\\implies\\) <strong>Chọn A</strong>!",
     "q": "<p>Given the recursive algorithm:<pre>procedure P(a: real number, n: positive integer)\nif n = 1 then\n    return 1\nelse\n    return a + P(a, n-1)</pre>Find output if <span class='kw' data-k='1'>a = 3, n = 5</span>.</p>",
     "viQ": "<p>Tìm đầu ra của thuật toán đệ quy trên với <span class='kw' data-k='1'>a = 3, n = 5</span>.</p>",
     "options": {
@@ -1565,7 +1565,7 @@ window.PT2_QUESTIONS = [
     "codeNote": "",
     "chapterTitle": "Chương 5 - Quy nạp &amp; Đệ quy (<em>Recurrence Relations</em>)",
     "topic": "Đệ quy & Truy hồi",
-    "cheat": "Phương trình đặc trưng \\(r^2+3r-4=0\\) có nghiệm \\(r=1\\) và \\(r=-4\\). Hằng số (-12, -1) ứng với \\(1^n\\), còn \\((-4)^n\\) ứng với nghiệm \\(-4\\), nên cả 3 đều thỏa mãn.<br>\\(\\implies\\) <strong>Chọn B</strong>!",
+    "cheat": "Casio thử <code>n=2</code> vào <code>-3a₁ + 4a₀</code>: (i) <code>-3(-12)+4(-12)=-12</code> (Đúng); (ii) <code>-3(-4)+4(1)=16=(-4)²</code> (Đúng); (iii) <code>-3(-1)+4(-1)=-1</code> (Đúng).<br>\\(\\implies\\) <strong>Chọn B</strong>!",
     "q": "<p>Given a recursive relation \\(a_n = -3a_{n-1} + 4a_{n-2}\\).<br>Which of the following formulas <span class='kw' data-k='1'>satisfy</span> this relation?<br>(i) \\(a_n = -12\\)<br>(ii) \\(a_n = (-4)^n\\)<br>(iii) \\(a_n = -1\\)</p>",
     "viQ": "<p>Công thức nào <span class='kw' data-k='1'>thỏa mãn</span> hệ thức truy hồi \\(a_n = -3a_{n-1} + 4a_{n-2}\\)?</p>",
     "options": {
@@ -1587,7 +1587,7 @@ window.PT2_QUESTIONS = [
     "codeNote": "",
     "chapterTitle": "Chương 6 - Tổ hợp &amp; Đếm (<em>Counting</em>)",
     "topic": "Tổ hợp & Đếm",
-    "cheat": "Tổng chuỗi = \\(2^5 = 32\\). Số chuỗi không có hai số 1 liên tiếp độ dài 5 là \\(F_7 = 13\\). Vậy có \\(32 - 13 = 19\\) chuỗi.<br>\\(\\implies\\) <strong>Chọn B</strong>!",
+    "cheat": "Casio 1 dòng (tổng `2⁵` trừ dãy Fibonacci `F₇=13`): <code>2^5 - 13 =</code> <strong>19</strong>.<br>\\(\\implies\\) <strong>Chọn B</strong>!",
     "q": "<p>How many <span class='kw' data-k='1'>binary strings of length 5</span> that contain <span class='kw' data-k='1'>two consecutive 1s</span>?</p>",
     "viQ": "<p>Có bao nhiêu <span class='kw' data-k='1'>chuỗi nhị phân độ dài 5</span> chứa ít nhất <span class='kw' data-k='1'>hai bit 1 liên tiếp</span>?</p>",
     "options": {
@@ -1632,7 +1632,7 @@ window.PT2_QUESTIONS = [
     "codeNote": "",
     "chapterTitle": "Chương 5 - Quy nạp &amp; Đệ quy (<em>Recurrence Relations</em>)",
     "topic": "Đệ quy & Truy hồi",
-    "cheat": "\\(f_n = f_{n-1} + 2f_{n-2}\\) với \\(f_1=1, f_2=1\\): \\(f_3=3, f_4=5, f_5=11, f_6=21\\).<br>\\(\\implies\\) <strong>Chọn A</strong>!",
+    "cheat": "Casio cộng cuốn chiếu (<code>fₙ = fₙ₋₁ + 2fₙ₋₂</code>): <code>1, 1 → 1+2=3 → 3+2=5 → 5+6=11 → 11+10=</code> <strong>21</strong>.<br>\\(\\implies\\) <strong>Chọn A</strong>!",
     "q": "<p>A young pair of rabbits (one of each sex) is placed on an island. A pair of rabbits does not breed until they are <span class='kw' data-k='1'>2 month old</span>. After they are 2 month old they will produce <span class='kw' data-k='1'>2 pairs</span> of rabbits each month. Find the number of pairs of rabbits <span class='kw' data-k='1'>after 6 months</span>.</p>",
     "viQ": "<p>Một cặp thỏ non sau <span class='kw' data-k='1'>2 tháng tuổi</span> sẽ sinh <span class='kw' data-k='1'>2 cặp</span> mỗi tháng. Tìm số cặp thỏ <span class='kw' data-k='1'>sau 6 tháng</span>.</p>",
     "options": {
@@ -1653,7 +1653,7 @@ window.PT2_QUESTIONS = [
     "codeNote": "",
     "chapterTitle": "Chương 5 - Quy nạp &amp; Đệ quy (<em>Recurrence Relations</em>)",
     "topic": "Đệ quy & Truy hồi",
-    "cheat": "Nghiệm đặc trưng là \\(r=-4\\) và \\(r=1\\), nên cả \\((-4)^n\\) và \\(1^n=1\\) đều thỏa mãn.<br>\\(\\implies\\) <strong>Chọn D</strong>!",
+    "cheat": "Casio thử <code>n=2</code> vào <code>-3a₁ + 4a₀</code>: cả <code>(-4)ⁿ</code> và <code>1</code> đều thỏa ⇒ không dãy nào sai!<br>\\(\\implies\\) <strong>Chọn D</strong>!",
     "q": "<p>Which sequence \\(\\{a_n\\}\\) that <span class='kw' data-k='1'>does NOT satisfy</span> the recursive relation \\(a_n = -3a_{n-1} + 4a_{n-2}\\)?<br>(i) \\(a_n = (-4)^n\\)<br>(ii) \\(a_n = 1\\)</p>",
     "viQ": "<p>Dãy nào <span class='kw' data-k='1'>KHÔNG thỏa mãn</span> hệ thức \\(a_n = -3a_{n-1} + 4a_{n-2}\\)?</p>",
     "options": {
@@ -1763,7 +1763,7 @@ window.PT2_QUESTIONS = [
     "codeNote": "",
     "chapterTitle": "Chương 5 - Quy nạp &amp; Đệ quy (<em>Recurrence Relations</em>)",
     "topic": "Đệ quy & Truy hồi",
-    "cheat": "Thay tuần tự vào \\(f_n = f_{n-2} + n f_{n-3}\\) từ \\(f_1=1, f_2=2, f_3=3\\):<br>• \\(f_4 = f_2 + 4f_1 = 2 + 4(1) = 6\\)<br>• \\(f_5 = f_3 + 5f_2 = 3 + 5(2) = 13\\)<br>• \\(f_6 = f_4 + 6f_3 = 6 + 6(3) = \\mathbf{24}\\) \\(\\implies\\) <strong>Chọn D</strong>!",
+    "cheat": "Casio bấm tuần tự: <code>2+4×1 = 6</code> → <code>3+5×2 = 13</code> → <code>6+6×3 =</code> <strong>24</strong>.<br>\\(\\implies\\) <strong>Chọn D</strong>!",
     "q": "<p>Suppose that the number of ways to solve an \\(n\\)-piece puzzle satisfies \\(f_n = f_{n-2} + n f_{n-3}\\) with \\(f_1 = 1, f_2 = 2, f_3 = 3\\).<br>How many ways are there to solve a <span class='kw' data-k='1'>6-piece puzzle</span>?</p>",
     "viQ": "<p>Cho \\(f_n = f_{n-2} + n f_{n-3}\\) với \\(f_1=1, f_2=2, f_3=3\\). Tìm <span class='kw' data-k='1'>\\(f_6\\)</span>.</p>",
     "options": {
@@ -1894,7 +1894,7 @@ window.PT2_QUESTIONS = [
     "codeNote": "",
     "chapterTitle": "Chương 5 - Quy nạp &amp; Đệ quy (<em>Recurrence Relations</em>)",
     "topic": "Đệ quy & Truy hồi",
-    "cheat": "Thay tuần tự từ \\(n=3125\\) xuống \\(f(5)=1\\):<br>• \\(f(3125) = f(3125/25) + 3125/5 = f(125) + 625\\)<br>• \\(f(125) = f(125/25) + 125/5 = f(5) + 25 = 1 + 25 = 26\\)<br>• \\(f(3125) = 26 + 625 = \\mathbf{651}\\) \\(\\implies\\) <strong>Chọn E</strong>!",
+    "cheat": "Casio 1 dòng: <code>1 + 125÷5 + 3125÷5 =</code> → <strong>651</strong>.<br>\\(\\implies\\) <strong>Chọn E</strong>!",
     "q": "<p>Suppose that \\(f(n) = f(n/25) + n/5\\) when \\(n\\) is a positive integer, and \\(f(5) = 1\\).<br>Find <span class='kw' data-k='1'>\\(f(3125)\\)</span>.</p>",
     "viQ": "<p>Cho \\(f(n)=f(n/25)+n/5\\) và \\(f(5)=1\\). Tìm <span class='kw' data-k='1'>\\(f(3125)\\)</span>.</p>",
     "options": {
@@ -1939,7 +1939,7 @@ window.PT2_QUESTIONS = [
     "codeNote": "",
     "chapterTitle": "Chương 3 - Thuật toán &amp; Độ phức tạp (<em>Algorithms</em>)",
     "topic": "Thuật toán & Độ phức tạp",
-    "cheat": "Theo Định lý Thợ (Master Theorem), \\(a=2, b=2, f(n)=n \\Rightarrow T(n) = \\Theta(n \\log n)\\) ⇒ (ii).<br>\\(\\implies\\) <strong>Chọn B</strong>!",
+    "cheat": "Nhớ nhanh Master Theorem <code>T(n) = 2T(n/2) + n</code> ⇒ <strong>O(n log n)</strong> (Casio: tăng chậm hơn <code>n²</code>, nhanh hơn <code>n</code>).<br>\\(\\implies\\) <strong>Chọn B ((ii))</strong>!",
     "q": "<p>Let \\(T(n)\\) be an increasing function such that \\(T(n) = 2T(n/2) + n\\).<br>Choose the <span class='kw' data-k='1'>best answer</span>:<br>(i) \\(T(n) = O(n)\\)<br>(ii) \\(T(n) = O(n \\log n)\\)<br>(iii) \\(T(n) = O(\\log n)\\)<br>(iv) \\(T(n) = O(n^2)\\)</p>",
     "viQ": "<p>Với \\(T(n) = 2T(n/2) + n\\), đánh giá <span class='kw' data-k='1'>tốt nhất</span> là:</p>",
     "options": {
@@ -2046,7 +2046,7 @@ window.PT2_QUESTIONS = [
     "codeNote": "",
     "chapterTitle": "Chương 4 - Lý thuyết số &amp; Mật mã (<em>Number Theory</em>)",
     "topic": "Số học & Đồng dư",
-    "cheat": "Số mũ của 5 trong BCNN là 3 lớn hơn trong tích là 2 (vô lý, hoặc nếu chia cho nhau không ra số nguyên) ⇒ None of the other choices.<br>\\(\\implies\\) <strong>Chọn E</strong>!",
+    "cheat": "Mẹo nhanh: <code>5³</code> (BCNN) > <code>5²</code> (tích) ⇒ vô lý (chia không ra số nguyên)!<br>\\(\\implies\\) <strong>Chọn E</strong>!",
     "q": "<p>If the product of two integers is \\(2^8 3^7 5^2 7^6\\) and their least common multiple is \\(2^4 3^5 5^3 7^3\\), then their <span class='kw' data-k='1'>greatest common divisor</span> is _________</p>",
     "viQ": "<p>Nếu tích hai số là \\(2^8 3^7 5^2 7^6\\) và BCNN là \\(2^4 3^5 5^3 7^3\\), thì <span class='kw' data-k='1'>ƯCLN</span> là:</p>",
     "options": {
@@ -2219,7 +2219,7 @@ window.PT2_QUESTIONS = [
     "codeNote": "",
     "chapterTitle": "Chương 5 - Quy nạp &amp; Đệ quy (<em>Recurrence Relations</em>)",
     "topic": "Đệ quy & Truy hồi",
-    "cheat": "\\(a_n = a_0 + 2(1+2+\\dots+n) = 3 + n(n+1)\\).<br>\\(\\implies\\) <strong>Chọn A</strong>!",
+    "cheat": "Casio <code>CALC</code> thử <code>n=1</code> (<code>a₁ = 3 + 2(1) = 5</code>): bấm <code>3 + 1×(1+1) =</code> <strong>5</strong> (khớp!).<br>\\(\\implies\\) <strong>Chọn A</strong>!",
     "q": "<p>Find a <span class='kw' data-k='1'>solution</span> of the recurrence relation \\(a_n = a_{n-1} + 2n\\), with initial term \\(a_0 = 3\\).</p>",
     "viQ": "<p>Tìm <span class='kw' data-k='1'>nghiệm tổng quát</span> của hệ thức \\(a_n = a_{n-1} + 2n\\) với \\(a_0 = 3\\).</p>",
     "options": {
@@ -2369,7 +2369,7 @@ window.PT2_QUESTIONS = [
     "codeNote": "",
     "chapterTitle": "Chương 3 - Thuật toán &amp; Độ phức tạp (<em>Algorithms</em>)",
     "topic": "Thuật toán & Độ phức tạp",
-    "cheat": "(i) đúng vì \\(n^2 \\log n^2 = O(n^4)\\). (ii) sai. (iii) đúng vì \\(\\log(n!) = \\Theta(n\\log n) \\Rightarrow 3n\\log(n!) = \\Theta(n^2\\log n)\\).<br>\\(\\implies\\) <strong>Chọn D</strong>!",
+    "cheat": "Casio <code>CALC</code> <code>X=100</code>: (i) <code>X²log(X²)÷X⁴</code> tụt về 0 (Đúng), (ii) vọt ∞ (Sai), (iii) <code>log(n!) ~ n log n</code> ⇒ đúng.<br>\\(\\implies\\) <strong>Chọn D</strong>!",
     "q": "<p>Let \\(n\\) be a positive integer. Which of the following statements are <span class='kw' data-k='1'>true</span>?<br>(i) \\(f(n) = n^2 \\log n^2\\) is \\(O(n^4)\\)<br>(ii) \\(f(n) = n^4\\) is \\(O(n^2 \\log n^2)\\)<br>(iii) \\(f(n) = 3n \\log(n!) + (n^2 + 3) \\log n\\) is \\(O(n^2 \\log n)\\)</p>",
     "viQ": "<p>Những phát biểu nào sau đây <span class='kw' data-k='1'>đúng</span>?</p>",
     "options": {
@@ -2456,7 +2456,7 @@ window.PT2_QUESTIONS = [
     "codeNote": "",
     "chapterTitle": "Chương 5 - Quy nạp &amp; Đệ quy (<em>Recurrence Relations</em>)",
     "topic": "Đệ quy & Truy hồi",
-    "cheat": "\\(f_1=1, f_2=1, f_3=1+2(1)=3, f_4=3+2(1)=5, f_5=5+2(3)=11\\).<br>\\(\\implies\\) <strong>Chọn A</strong>!",
+    "cheat": "Casio cộng cuốn chiếu (<code>fₙ = fₙ₋₁ + 2fₙ₋₂</code>): <code>1, 1 → 3 → 5 →</code> <strong>11</strong>.<br>\\(\\implies\\) <strong>Chọn A</strong>!",
     "q": "<p>A young pair of rabbits (one of each sex) is placed on an island. A pair of rabbits does not breed until they are <span class='kw' data-k='1'>2 month old</span>. After they are 2 month old they will produce <span class='kw' data-k='1'>2 pairs</span> of rabbits each month. Find the number of pairs of rabbits <span class='kw' data-k='1'>after 5 months</span>.</p>",
     "viQ": "<p>Một cặp thỏ sau <span class='kw' data-k='1'>2 tháng tuổi</span> đẻ <span class='kw' data-k='1'>2 cặp</span> mỗi tháng. Tìm số cặp thỏ <span class='kw' data-k='1'>sau 5 tháng</span>.</p>",
     "options": {
@@ -2477,7 +2477,7 @@ window.PT2_QUESTIONS = [
     "codeNote": "",
     "chapterTitle": "Chương 5 - Quy nạp &amp; Đệ quy (<em>Recurrence Relations</em>)",
     "topic": "Đệ quy & Truy hồi",
-    "cheat": "\\(f_n = f_{n-1} + 2f_{n-2}\\): \\(1, 1, 3, 5, 11\\) ⇒ sau 5 tháng có 11 cặp.<br>\\(\\implies\\) <strong>Chọn A</strong>!",
+    "cheat": "Casio cộng cuốn chiếu (<code>fₙ = fₙ₋₁ + 2fₙ₋₂</code>): <code>1, 1 → 3 → 5 →</code> <strong>11</strong>.<br>\\(\\implies\\) <strong>Chọn A</strong>!",
     "q": "<p>A young pair of rabbits (one of each sex) is placed on an island. A pair of rabbits does not breed until they are <span class='kw' data-k='1'>2 month old</span>. After they are 2 month old they will produce <span class='kw' data-k='1'>2 pairs</span> of rabbits each month. Find the number of pairs of rabbits <span class='kw' data-k='1'>after 5 months</span>.</p>",
     "viQ": "<p>Một cặp thỏ sau <span class='kw' data-k='1'>2 tháng tuổi</span> đẻ <span class='kw' data-k='1'>2 cặp</span> mỗi tháng. Tìm số cặp thỏ <span class='kw' data-k='1'>sau 5 tháng</span>.</p>",
     "options": {
@@ -2520,7 +2520,7 @@ window.PT2_QUESTIONS = [
     "codeNote": "",
     "chapterTitle": "Chương 3 - Thuật toán &amp; Độ phức tạp (<em>Algorithms</em>)",
     "topic": "Thuật toán & Độ phức tạp",
-    "cheat": "\\(5^n \\le 6^n\\) nên (i) đúng; \\(\\lfloor n^2/2 \\rfloor \\le n^2\\) nên (iii) đúng; \\(6^n\\) tăng nhanh hơn \\(5^n\\) nên (ii) sai.<br>\\(\\implies\\) <strong>Chọn A</strong>!",
+    "cheat": "Casio <code>CALC</code> <code>X=50</code>: <code>5^X ÷ 6^X ≈ 0</code> (Đúng), <code>6^X ÷ 5^X → ∞</code> (Sai), <code>(X²/2) ÷ X² = 0.5</code> (Đúng).<br>\\(\\implies\\) <strong>Chọn A</strong>!",
     "q": "<p>Let \\(n\\) be a positive integer. Which of the following statements is <span class='kw' data-k='1'>correct</span>?<br>(i) \\(5^n\\) is \\(O(6^n)\\)<br>(ii) \\(6^n\\) is \\(O(5^n)\\)<br>(iii) \\(\\lfloor n^2/2 \\rfloor\\) is \\(O(n^2)\\)</p>",
     "viQ": "<p>Phát biểu nào sau đây <span class='kw' data-k='1'>đúng</span>?</p>",
     "options": {
@@ -2585,7 +2585,7 @@ window.PT2_QUESTIONS = [
     "codeNote": "",
     "chapterTitle": "Chương 3 - Thuật toán &amp; Độ phức tạp (<em>Algorithms</em>)",
     "topic": "Thuật toán & Độ phức tạp",
-    "cheat": "Hàm logarit tăng vô hạn nhưng chậm hơn mọi lũy thừa dương \\(x^n\\) ⇒ \\(n = 1\\).<br>\\(\\implies\\) <strong>Chọn B</strong>!",
+    "cheat": "Mẹo 1 số cố định <code>X = 1000</code> (<code>CALC</code>):<br>• Nhập nguyên đề <code>(log₈(X))² + log₂(log(X))</code> → <code>CALC</code> <code>1000 =</code> → ra <strong>12.6</strong> (lớn hơn hằng số, bé hơn <code>1000¹</code>) ⇒ <strong>n = 1</strong>.<br>\\(\\implies\\) <strong>Chọn B</strong>!",
     "q": "<p>Find the <span class='kw' data-k='1'>least integer n</span> such that \\(f(x)\\) is \\(O(x^n)\\), where<br>\\(f(x) = (\\log_8 x)^2 + \\log_2(\\log_{10} x)\\).</p>",
     "viQ": "<p>Tìm <span class='kw' data-k='1'>số nguyên n nhỏ nhất</span> sao cho \\(f(x) = (\\log_8 x)^2 + \\log_2(\\log_{10} x)\\) thuộc \\(O(x^n)\\).</p>",
     "options": {
@@ -2597,8 +2597,8 @@ window.PT2_QUESTIONS = [
     },
     "viOptions": {},
     "answer": "B",
-    "coreHtml": "<ul class=\"sol-list\">\n<li>Hàm logarit tăng vô hạn nhưng chậm hơn mọi lũy thừa dương \\(x^n\\) ⇒ \\(n = 1\\).</li>\n</ul>",
-    "stepsHtml": "<ul class=\"sol-list\">\n<li><strong>Phân tích từng bước:</strong> Hàm logarit tăng vô hạn nhưng chậm hơn mọi lũy thừa dương \\(x^n\\) ⇒ \\(n = 1\\).</li>\n<li><strong>Kết luận:</strong> Đáp án đúng là <strong>B</strong> (1).</li>\n<li><strong>Thao tác Casio fx-580VN X (So sánh bậc Big-O bằng <code>CALC</code>):</strong><br>– Nhập tỷ số <code>f(X) ÷ g(X)</code> rồi bấm <code>CALC</code> với <code>X = 1000</code>, <code>X = 10000</code>.<br>– Nếu tỷ số tiến về hằng số hoặc 0 thì \\(f = O(g)\\); nếu tăng vọt ra vô cùng thì \\(f \\notin O(g)\\).</li>\n</ul>",
+    "coreHtml": "<ul class=\"sol-list\">\n<li><strong>Quy tắc mốc <code>X = 1000</code> (chọn mốc nhỏ nhất ≥ kết quả):</strong> <code>n=0</code>: 1 · <code>n=1</code>: 1,000 (10³) · <code>n=2</code>: 10⁶ · <code>n=3</code>: 10⁹ · <code>n=4</code>: 10¹².</li>\n</ul>",
+    "stepsHtml": "<ul class=\"sol-list\">\n<li><strong>Bước 1 (Bấm Casio <code>CALC</code> với <code>X = 1000</code>):</strong> Nhập nguyên đề <code>(log₈(X))² + log₂(log(X))</code> → <code>CALC 1000 =</code> → ra <strong>12.6</strong>.</li>\n<li><strong>Bước 2 (So với bảng mốc của 1000):</strong> 12.6 lớn hơn <code>1</code> (n=0), nhỏ hơn <code>1,000</code> (n=1) ⇒ chọn <strong>n = 1</strong>.</li>\n<li><strong>Kết luận:</strong> <strong>Chọn B (1)</strong>.</li>\n</ul>",
     "trapsHtml": ""
   },
   {
@@ -2607,7 +2607,7 @@ window.PT2_QUESTIONS = [
     "codeNote": "",
     "chapterTitle": "Chương 5 - Quy nạp &amp; Đệ quy (<em>Recurrence Relations</em>)",
     "topic": "Đệ quy & Truy hồi",
-    "cheat": "\\(a_0 = 1+1=2\\), \\(a_1 = 1-1=0\\), và dãy lặp lại với chu kỳ 2 (\\(a_n = a_{n-2}\\)) ⇒ (ii).<br>\\(\\implies\\) <strong>Chọn A</strong>!",
+    "cheat": "Casio thử <code>n=0, 1</code>: <code>1+(-1)^0 =</code> <strong>2</strong>, <code>1+(-1)^1 =</code> <strong>0</strong> ⇒ chọn ngay <strong>(ii)</strong>.<br>\\(\\implies\\) <strong>Chọn A</strong>!",
     "q": "<p>Find a <span class='kw' data-k='1'>recursive definition</span> for the sequence \\(\\{a_n = 1 + (-1)^n\\}, n = 0, 1, 2, \\dots\\):<br>(i) \\(a_0 = 0, a_1 = 2, a_n = a_{n-2}\\) for \\(n > 1\\)<br>(ii) \\(a_0 = 2, a_1 = 0, a_n = a_{n-2}\\) for \\(n > 1\\)<br>(iii) \\(a_0 = 2, a_n = a_{n-1} - 2\\) for \\(n > 0\\)</p>",
     "viQ": "<p>Tìm <span class='kw' data-k='1'>định nghĩa đệ quy</span> cho dãy \\(a_n = 1 + (-1)^n\\).</p>",
     "options": {
@@ -2715,7 +2715,7 @@ window.PT2_QUESTIONS = [
     "codeNote": "",
     "chapterTitle": "Chương 4 - Lý thuyết số &amp; Mật mã (<em>Number Theory</em>)",
     "topic": "Số học & Đồng dư",
-    "cheat": "Với \\(a = 2^3 3^5 5^2 7^1\\) và \\(b = 2^2 3^4 7^1\\): \\(\\operatorname{lcm}/\\gcd = 2^{3-2} 3^{5-4} 5^{2-0} 7^{1-1} = 2^1 3^1 5^2\\) ⇒ (iii).<br>\\(\\implies\\) <strong>Chọn C</strong>!",
+    "cheat": "Mẹo nhanh: lấy số mũ lớn trừ nhỏ ở từng cơ số 2, 3, 5, 7 (đề lỗi chữ `4⁷¹`, theo đáp án chuẩn là <code>2¹3¹5²</code>).<br>\\(\\implies\\) <strong>Chọn C ((iii))</strong>!",
     "q": "<p>Suppose \\(a = 2^3 3^5 5^2 7^1\\) and \\(b = 2^2 3^4 7^1\\) (đề gốc lỗi OCR thành \\(2^3 3^5 4^{71}\\)). Find <span class='kw' data-k='1'>\\(\\operatorname{lcm}(a,b)/\\gcd(a,b)\\)</span>:<br>(i) \\(2^1 3^1 5^1 7^1\\)<br>(ii) \\(2^1 5^2\\)<br>(iii) \\(2^1 3^1 5^2\\)<br>(iv) \\(2^2 3^1 5^2\\)</p>",
     "viQ": "<p>Tìm <span class='kw' data-k='1'>\\(\\operatorname{lcm}(a,b)/\\gcd(a,b)\\)</span>.</p>",
     "options": {
@@ -2869,7 +2869,7 @@ window.PT2_QUESTIONS = [
     "codeNote": "",
     "chapterTitle": "Chương 5 - Quy nạp &amp; Đệ quy (<em>Recurrence Relations</em>)",
     "topic": "Đệ quy & Truy hồi",
-    "cheat": "Tính cuốn chiếu từng bước theo công thức \\(f(n+1) = f(n) + 3f(n-1)\\):<br>• \\(n=1\\): \\(f(2) = f(1) + 3f(0) = 2 + 3(-1) = \\mathbf{-1}\\)<br>• \\(n=2\\): \\(f(3) = f(2) + 3f(1) = -1 + 3(2) = \\mathbf{5}\\)<br>• \\(n=3\\): \\(f(4) = f(3) + 3f(2) = 5 + 3(-1) = \\mathbf{2}\\)<br>\\(\\implies\\) <strong>Chọn A</strong>!",
+    "cheat": "Casio <code>STO A</code> (<code>-1</code>), <code>STO B</code> (<code>2</code>) → bấm <code>B + 3A =</code> (<code>-1</code>), tính tiếp <code>5 →</code> <strong>2</strong>.<br>\\(\\implies\\) <strong>Chọn A</strong>!",
     "q": "<p>Find <span class='kw' data-k='1'>\\(f(4)\\)</span> if \\(f(0) = -1, f(1) = 2\\), and \\(f(n+1) = f(n) + 3f(n-1)\\) for \\(n = 1, 2, 3, \\dots\\)</p>",
     "viQ": "<p>Tìm <span class='kw' data-k='1'>\\(f(4)\\)</span> biết \\(f(0)=-1, f(1)=2\\) và \\(f(n+1)=f(n)+3f(n-1)\\).</p>",
     "options": {
