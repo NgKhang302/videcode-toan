@@ -230,12 +230,54 @@
     return (tmp.textContent || tmp.innerText || "").trim();
   }
 
+  function splitCheatTextAndImages(rawText) {
+    const imgRe = /!\[[^\]]*\]\((data:image\/[a-zA-Z0-9+.-]+;base64,[A-Za-z0-9+/=]+)\)/g;
+    const images = [];
+    const text = String(rawText || "")
+      .replace(imgRe, (_, dataUrl) => {
+        images.push(dataUrl);
+        return "";
+      })
+      .replace(/\n{3,}/g, "\n\n")
+      .trim();
+    return { text, images };
+  }
+
+  function compressImageToDataUrl(file, maxWidth = 900) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error("Read image failed"));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => resolve(reader.result);
+        img.onload = () => {
+          const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+          const w = Math.max(1, Math.round(img.width * scale));
+          const h = Math.max(1, Math.round(img.height * scale));
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          const out = canvas.toDataURL("image/webp", 0.85);
+          resolve(out.startsWith("data:image/webp") ? out : canvas.toDataURL("image/png"));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
   function formatCustomCheatHtml(rawText) {
     const esc = String(rawText || "")
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;");
     return esc
+      .replace(
+        /!\[[^\]]*\]\((data:image\/[a-zA-Z0-9+.-]+;base64,[A-Za-z0-9+/=]+)\)/g,
+        '<div class="cheat-img-wrap"><img src="$1" class="cheat-pasted-img" alt="Ảnh Cheat Lỏ"></div>'
+      )
       .replace(/`([^`]+)`/g, '<kbd class="casio-key">$1</kbd>')
       .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
       .replace(/\n/g, "<br>");
@@ -378,10 +420,12 @@
             ${customCheats[item.id] !== undefined ? formatCustomCheatHtml(customCheats[item.id]) : (item.cheat || "<em>Chưa có Cheat Lỏ — bấm ✏️ Sửa Cheat để tự thêm!</em>")}
           </div>
           <div class="cheat-editor" id="cheat-editor-${item.id}">
-            <textarea class="cheat-textarea" id="cheat-ta-${item.id}" placeholder="Nhập mẹo Cheat Lỏ / phím Casio của riêng bạn... (hỗ trợ **in đậm**, \`phím Casio\`)"></textarea>
+            <textarea class="cheat-textarea" id="cheat-ta-${item.id}" placeholder="Nhập mẹo Cheat Lỏ / phím Casio của riêng bạn... hoặc bấm Ctrl+V để dán ảnh trực tiếp!"></textarea>
+            <div class="cheat-img-preview-list" id="cheat-imgs-${item.id}"></div>
             <div class="cheat-editor-bar">
-              <span class="cheat-hint">Mẹo: dùng <code>**chữ**</code> để in đậm, <code>\`phím\`</code> để đóng khung phím Casio · Ctrl+Enter để lưu</span>
+              <span class="cheat-hint">Mẹo: <code>**in đậm**</code> · <code>\`phím\`</code> · <strong>Ctrl+V</strong> dán ảnh · Ctrl+Enter lưu</span>
               <div class="cheat-actions">
+                <label class="cheat-edit-btn cheat-upload-btn" title="Chọn ảnh từ máy">🖼️ Chọn ảnh<input type="file" accept="image/*" id="cheat-file-${item.id}" hidden></label>
                 <button type="button" class="cheat-edit-btn" id="cheat-cancel-btn-${item.id}">Hủy</button>
                 <button type="button" class="cheat-edit-btn save-btn" id="cheat-save-btn-${item.id}">💾 Lưu</button>
               </div>
@@ -467,10 +511,50 @@
     const cheatView = card.querySelector(`#cheat-view-${item.id}`);
     const cheatEditor = card.querySelector(`#cheat-editor-${item.id}`);
     const cheatTa = card.querySelector(`#cheat-ta-${item.id}`);
+    const cheatImgsEl = card.querySelector(`#cheat-imgs-${item.id}`);
+    const cheatFileInp = card.querySelector(`#cheat-file-${item.id}`);
     const cheatEditBtn = card.querySelector(`#cheat-edit-btn-${item.id}`);
     const cheatResetBtn = card.querySelector(`#cheat-reset-btn-${item.id}`);
     const cheatCustomTag = card.querySelector(`#cheat-custom-tag-${item.id}`);
     const cheatSavedBadge = card.querySelector(`#cheat-saved-${item.id}`);
+    let draftImages = [];
+
+    function renderDraftImages() {
+      if (!cheatImgsEl) return;
+      cheatImgsEl.innerHTML = "";
+      draftImages.forEach((src, idx) => {
+        const wrap = document.createElement("div");
+        wrap.className = "cheat-img-thumb";
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = `Ảnh ${idx + 1}`;
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "cheat-img-remove";
+        del.title = "Xóa ảnh này";
+        del.textContent = "×";
+        del.addEventListener("click", () => {
+          draftImages.splice(idx, 1);
+          renderDraftImages();
+        });
+        wrap.appendChild(img);
+        wrap.appendChild(del);
+        cheatImgsEl.appendChild(wrap);
+      });
+    }
+
+    async function addImageFiles(files) {
+      for (const file of files) {
+        if (!file || !file.type || !file.type.startsWith("image/")) continue;
+        try {
+          const dataUrl = await compressImageToDataUrl(file);
+          draftImages.push(dataUrl);
+          renderDraftImages();
+        } catch (err) {
+          console.error("Cannot process pasted image:", err);
+        }
+      }
+    }
 
     function closeCheatEditor() {
       cheatEditor.classList.remove("open");
@@ -479,7 +563,9 @@
     }
 
     function commitCheatEdit() {
-      const val = cheatTa.value.trim();
+      const textPart = cheatTa.value.trim();
+      const imgPart = draftImages.map((src) => `![img](${src})`).join("\n");
+      const val = [textPart, imgPart].filter(Boolean).join("\n");
       if (!val) {
         delete customCheats[item.id];
         cheatView.innerHTML = item.cheat || "<em>Chưa có Cheat Lỏ — bấm ✏️ Sửa Cheat để tự thêm!</em>";
@@ -504,12 +590,45 @@
         closeCheatEditor();
         return;
       }
-      cheatTa.value = customCheats[item.id] !== undefined ? customCheats[item.id] : htmlToPlainText(item.cheat);
+      if (customCheats[item.id] !== undefined) {
+        const parsed = splitCheatTextAndImages(customCheats[item.id]);
+        cheatTa.value = parsed.text;
+        draftImages = parsed.images;
+      } else {
+        cheatTa.value = htmlToPlainText(item.cheat);
+        draftImages = [];
+      }
+      renderDraftImages();
       cheatView.style.display = "none";
       cheatEditor.classList.add("open");
       cheatEditBtn.textContent = "✖ Đóng";
       cheatTa.focus();
     });
+
+    cheatTa.addEventListener("paste", (e) => {
+      const items = e.clipboardData && e.clipboardData.items;
+      if (!items) return;
+      const imgFiles = [];
+      for (let i = 0; i < items.length; i++) {
+        if (items[i].type && items[i].type.startsWith("image/")) {
+          const f = items[i].getAsFile();
+          if (f) imgFiles.push(f);
+        }
+      }
+      if (imgFiles.length) {
+        e.preventDefault();
+        addImageFiles(imgFiles);
+      }
+    });
+
+    if (cheatFileInp) {
+      cheatFileInp.addEventListener("change", () => {
+        if (cheatFileInp.files && cheatFileInp.files.length) {
+          addImageFiles(Array.from(cheatFileInp.files));
+          cheatFileInp.value = "";
+        }
+      });
+    }
 
     card.querySelector(`#cheat-save-btn-${item.id}`).addEventListener("click", commitCheatEdit);
     card.querySelector(`#cheat-cancel-btn-${item.id}`).addEventListener("click", closeCheatEditor);
@@ -524,6 +643,8 @@
     cheatResetBtn.addEventListener("click", () => {
       delete customCheats[item.id];
       saveCustomCheats();
+      draftImages = [];
+      renderDraftImages();
       cheatView.innerHTML = item.cheat || "";
       renderMath(cheatView);
       cheatCustomTag.style.display = "none";
