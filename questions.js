@@ -392,7 +392,7 @@ window.QUESTIONS = [
     "chapterTitle": "Chương 11 - Cây (<em>Trees</em>)",
     "topic": "Tìm vị trí của 1 đỉnh khi duyệt cây theo thứ tự trước (<em>Preorder traversal</em>).",
     "cheat": "Đếm nhanh các đỉnh nằm bên trái nhánh <code>d</code> cộng thêm gốc <code>a</code>. <strong>Cheat Lỏ:</strong> <em>\"Preorder = Cha trước, Con trái </em>\\(\\to\\)<em> phải; đếm sạch các chấm bên trái nhánh chứa nó (cộng gốc) rồi <strong><kbd class=\"casio-key\">+1</kbd></strong> là ra!\"</em>",
-    "q": "If using preorder traversal to visit the <span class='kw'>vertices</span> of the given rooted <span class='kw'>tree</span>, what is the position of <span class='kw'>vertex</span> <code>d</code>?<p><img src=\"images/de1_q17.png\" alt=\"Rooted tree Q17\" style=\"max-width:100%;height:auto;border-radius:8px;background:#fff;padding:6px;border:1px solid var(--border);margin-top:8px;\"></p>",
+    "q": "If using preorder traversal to visit the <span class='kw'>vertices</span> of the given rooted <span class='kw'>tree</span>, what is the position of <span class='kw'>vertex</span> <code>d</code>?<p><img src=\"images/de1_q17.png\" alt=\"Rooted tree Q17\" style=\"width:320px;max-width:100%;height:auto;border-radius:8px;background:#fff;padding:6px;border:1px solid var(--border);margin-top:8px;\"></p>",
     "viQ": "Nếu dùng phép duyệt tiền thứ tự (<em>preorder</em>) để thăm các <span class='kw'>đỉnh</span> của <span class='kw'>cây</span> có gốc đã cho, <span class='kw'>đỉnh</span> <code>d</code> nằm ở vị trí thứ mấy?",
     "options": {
       "A": "4th",
