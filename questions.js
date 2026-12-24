@@ -1254,7 +1254,7 @@ window.QUESTIONS = [
     "codeNote": "(Cùng khuôn với Câu 2 - Đề 1)",
     "chapterTitle": "Chương 10 - Đồ thị (<em>Graphs</em>)",
     "topic": "Kiểm tra dãy bậc khả thi của đơn đồ thị (<em>Degree Sequence of a Simple Graph</em>)",
-    "cheat": "Đỉnh bậc \\(4 = n-1\\) đã \"ôm trọn\" 4 đỉnh kia \\(\\to\\) 2 đỉnh bậc 1 hết cửa nối \\(\\to\\) 2 đỉnh còn lại tối đa chỉ đạt bậc 2 (không thể đạt bậc 3) \\(\\to\\) <strong>Loại </strong>\\(d=1\\)<strong> ngay lập tức</strong>! Chỉ còn \\(d=3\\).",
+    "cheat": "<strong>Cách vẽ 5 chấm 5 giây (khỏi nhớ công thức):</strong> Vẽ 1 chấm bậc <strong><code>4</code></strong> ở giữa nối ra 4 chấm ngoài (mỗi chấm ngoài đang bậc 1) → giữ 1 chấm bậc 1, lấy <strong>3 chấm còn lại nối thành hình tam giác</strong> là ra ngay bộ bậc <code>4, 3, 3, 3, 1</code> ⇒ <strong>Chọn D (3)</strong>!",
     "q": "Given a <span class='kw'>simple graph</span> with 5 <span class='kw'>vertices</span>. The <span class='kw'>degrees</span> of 4 vertices are 1, 3, 3, 4. Which of the following numbers could be the <span class='kw'>degree</span> of the fifth <span class='kw'>vertex</span>?",
     "viQ": "Cho một <span class='kw'>đơn đồ thị</span> có 5 <span class='kw'>đỉnh</span>. <span class='kw'>Bậc</span> của 4 <span class='kw'>đỉnh</span> lần lượt là 1, 3, 3, 4. Số nào sau đây có thể là <span class='kw'>bậc</span> của đỉnh thứ 5?",
     "options": {
