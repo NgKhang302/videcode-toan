@@ -1170,6 +1170,7 @@
     function openQuickFind() {
       if (!qfBar || !qfInput) return;
       qfBar.classList.add("open");
+      qfBar.style.display = "flex";
       qfInput.focus();
       qfInput.select();
       if (qfInput.value.trim()) runQuickFind();
@@ -1178,6 +1179,7 @@
     function closeQuickFind() {
       if (!qfBar) return;
       qfBar.classList.remove("open");
+      qfBar.style.display = "none";
     }
 
     function highlightSnippet(text, terms) {
