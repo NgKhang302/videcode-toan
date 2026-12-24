@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dịch & Học — Anh → Việt</title>
+  <title>Dịch & Học — EN → VI</title>
   <style>
     :root {
-      --bg: #f5f7fb;
+      --bg: #f4f6fa;
       --surface: #ffffff;
-      --surface-2: #f0f4fa;
+      --surface-2: #f1f5f9;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
@@ -21,8 +21,7 @@
       --warn-soft: #fffbeb;
       --danger: #ef4444;
       --danger-soft: #fef2f2;
-      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
-      --radius: 14px;
+      --radius: 12px;
     }
 
     body.dark {
@@ -41,64 +40,67 @@
       --warn-soft: rgba(245, 158, 11, 0.14);
       --danger: #f87171;
       --danger-soft: rgba(239, 68, 68, 0.14);
-      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.55;
-      min-height: 100vh;
+      line-height: 1.5;
+      font-size: 14px;
     }
 
-    /* Top Header */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 30;
+      z-index: 20;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(8px);
     }
 
     .topbar-inner {
-      max-width: 1120px;
+      max-width: 980px;
       margin: 0 auto;
-      padding: 12px 18px;
+      padding: 9px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
     }
 
     .brand {
+      font-weight: 800;
+      font-size: 15.5px;
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 17px;
-      letter-spacing: -0.01em;
+      gap: 8px;
     }
 
-    .brand-badge {
+    .badge {
       font-size: 11px;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent);
     }
 
-    .top-actions {
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 16px 40px;
       display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
     }
 
     .btn {
@@ -106,140 +108,81 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      padding: 7px 12px;
-      border-radius: 10px;
-      font-size: 13.5px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      transition: all 0.15s ease;
+      gap: 5px;
+      transition: background 0.12s ease;
     }
 
-    .btn:hover {
-      background: var(--surface-2);
-      border-color: var(--muted);
-    }
+    .btn:hover { background: var(--surface-2); }
 
     .btn-primary {
       background: var(--accent);
       border-color: var(--accent);
       color: #fff;
     }
-
-    .btn-primary:hover {
-      background: var(--accent-hover);
-      border-color: var(--accent-hover);
-    }
+    .btn-primary:hover { background: var(--accent-hover); }
 
     .btn-success {
       background: var(--success);
       border-color: var(--success);
       color: #fff;
     }
-
-    .btn-success:hover {
-      filter: brightness(0.95);
-    }
+    .btn-success:hover { filter: brightness(0.94); }
 
     .btn-danger {
-      color: var(--danger);
-      border-color: transparent;
       background: var(--danger-soft);
-    }
-
-    .btn-danger:hover {
-      border-color: var(--danger);
-    }
-
-    .btn-sm {
-      padding: 5px 9px;
-      font-size: 12.5px;
-      border-radius: 8px;
+      border-color: transparent;
+      color: var(--danger);
     }
 
     .btn-active {
       background: var(--accent-soft);
-      color: var(--accent);
       border-color: var(--accent);
+      color: var(--accent);
     }
 
-    /* Main Layout */
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 20px 18px 60px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    /* Translator Card */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 18px;
-    }
-
-    .translate-grid {
+    /* Translator */
+    .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      gap: 10px;
     }
 
-    @media (max-width: 780px) {
-      .translate-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .pane {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    @media (max-width: 720px) {
+      .grid-2 { grid-template-columns: 1fr; }
     }
 
     .pane-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 13px;
+      margin-bottom: 6px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--muted);
     }
 
-    .pane-head-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .lang-pill {
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 700;
-    }
+    .pane-actions { display: flex; gap: 5px; }
 
     textarea {
       width: 100%;
-      min-height: 145px;
+      height: 105px;
       resize: vertical;
-      padding: 12px 14px;
+      padding: 9px 11px;
       border: 1.5px solid var(--border);
-      border-radius: 11px;
+      border-radius: 9px;
       background: var(--surface-2);
       color: var(--text);
       font-family: inherit;
-      font-size: 15px;
-      line-height: 1.55;
+      font-size: 14px;
+      line-height: 1.5;
       outline: none;
-      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
     textarea:focus {
@@ -247,31 +190,27 @@
       background: var(--surface);
     }
 
-    .save-bar {
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px dashed var(--border);
+    .save-row {
+      margin-top: 10px;
       display: grid;
-      grid-template-columns: 1.2fr 1.4fr auto;
-      gap: 10px;
+      grid-template-columns: 160px 1fr auto;
+      gap: 8px;
       align-items: center;
     }
 
-    @media (max-width: 820px) {
-      .save-bar {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 720px) {
+      .save-row { grid-template-columns: 1fr; }
     }
 
     .input {
       width: 100%;
-      padding: 8px 12px;
+      padding: 7px 10px;
       border: 1.5px solid var(--border);
-      border-radius: 10px;
+      border-radius: 8px;
       background: var(--surface-2);
       color: var(--text);
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 13px;
       outline: none;
     }
 
@@ -280,13 +219,13 @@
       background: var(--surface);
     }
 
-    .quick-tags {
-      margin-top: 10px;
+    .sub-row {
+      margin-top: 8px;
       display: flex;
       align-items: center;
       gap: 6px;
       flex-wrap: wrap;
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--muted);
     }
 
@@ -294,438 +233,217 @@
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      padding: 3px 10px;
+      padding: 2px 8px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
-    .chip:hover, .chip.active {
+    .chip:hover {
       background: var(--accent-soft);
       border-color: var(--accent);
       color: var(--accent);
     }
 
-    .status-line {
-      margin-top: 8px;
-      font-size: 12.5px;
-      color: var(--muted);
+    /* Saved list controls */
+    .filter-bar {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
       gap: 8px;
-    }
-
-    /* Study Section Header */
-    .study-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
       flex-wrap: wrap;
     }
 
-    .mode-tabs {
-      display: inline-flex;
-      background: var(--surface-2);
-      padding: 4px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      gap: 4px;
-    }
-
-    .mode-tab {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      padding: 6px 14px;
-      border-radius: 8px;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .mode-tab.active {
-      background: var(--surface);
-      color: var(--accent);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-    }
-
-    .filter-row {
-      margin-top: 14px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .search-box {
+    .search-input {
       flex: 1;
-      min-width: 210px;
+      min-width: 180px;
     }
 
-    .stats-pills {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 12.5px;
+    .stat-pill {
+      font-size: 12px;
       font-weight: 700;
-    }
-
-    .pill {
-      padding: 4px 10px;
+      padding: 4px 9px;
       border-radius: 999px;
-      background: var(--surface-2);
-      color: var(--muted);
-      border: 1px solid var(--border);
-    }
-
-    .pill.done {
       background: var(--success-soft);
       color: var(--success);
-      border-color: transparent;
     }
 
-    /* Saved List */
-    .saved-list {
-      margin-top: 16px;
+    .list {
+      margin-top: 12px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 9px;
     }
 
-    .entry {
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
+    .item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
       background: var(--surface);
-      transition: border-color 0.15s ease;
     }
 
-    .entry.learned {
-      border-left: 4px solid var(--success);
+    .item.learned {
+      border-left: 3.5px solid var(--success);
     }
 
-    .entry.starred {
-      border-color: var(--warn);
-    }
-
-    .entry-top {
+    .item-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-
-    .entry-meta {
-      display: flex;
-      align-items: center;
       gap: 8px;
+      margin-bottom: 7px;
       flex-wrap: wrap;
     }
 
-    .tag-badge {
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 2px 9px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
+    .item-actions { display: flex; gap: 5px; }
 
-    .date-text {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .entry-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .entry-body {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-
-    @media (max-width: 720px) {
-      .entry-body {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .text-box {
-      padding: 11px 13px;
-      border-radius: 10px;
+    .box {
+      padding: 8px 10px;
+      border-radius: 8px;
       background: var(--surface-2);
       white-space: pre-wrap;
       word-break: break-word;
-      font-size: 14.5px;
+      font-size: 13.5px;
     }
 
-    .text-box.vi-box {
+    .box.vi {
       background: var(--accent-soft);
       position: relative;
       cursor: pointer;
     }
 
-    .text-box.vi-box.masked {
+    .box.vi.masked .vi-txt {
+      filter: blur(6px);
+      opacity: 0.3;
       user-select: none;
     }
 
-    .text-box.vi-box.masked .vi-content {
-      filter: blur(7px);
-      opacity: 0.35;
-      transition: filter 0.18s ease, opacity 0.18s ease;
-    }
-
-    .mask-hint {
+    .mask-label {
       display: none;
       position: absolute;
       inset: 0;
       align-items: center;
       justify-content: center;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--accent);
       pointer-events: none;
     }
 
-    .text-box.vi-box.masked .mask-hint {
-      display: flex;
-    }
+    .box.vi.masked .mask-label { display: flex; }
 
-    .entry-note {
-      margin-top: 10px;
-      padding: 8px 12px;
-      border-radius: 9px;
+    .note {
+      margin-top: 7px;
+      padding: 5px 9px;
+      border-radius: 7px;
       background: var(--warn-soft);
-      color: var(--text);
-      font-size: 13px;
+      font-size: 12.5px;
       border-left: 3px solid var(--warn);
     }
 
-    /* Flashcard Mode */
-    .flash-wrap {
-      margin-top: 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .flashcard {
-      width: 100%;
-      max-width: 720px;
-      min-height: 250px;
-      border: 2px solid var(--border);
-      border-radius: 18px;
-      background: var(--surface-2);
-      padding: 26px 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.15s ease;
-    }
-
-    .flashcard:hover {
-      border-color: var(--accent);
-    }
-
-    .flash-side-label {
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--accent);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .flash-main {
-      font-size: 18px;
-      font-weight: 600;
-      white-space: pre-wrap;
-      word-break: break-word;
-      margin: 18px 0;
-      line-height: 1.6;
-    }
-
-    .flash-foot {
-      font-size: 12.5px;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .flash-controls {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    /* Empty state */
     .empty {
       text-align: center;
-      padding: 36px 16px;
+      padding: 24px 12px;
       color: var(--muted);
-      border: 1.5px dashed var(--border);
-      border-radius: 12px;
-      margin-top: 14px;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      margin-top: 10px;
+      font-size: 13px;
     }
 
-    /* Toast */
     .toast {
       position: fixed;
-      right: 18px;
-      bottom: 18px;
+      right: 16px;
+      bottom: 16px;
       background: #0f172a;
       color: #fff;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 13.5px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 13px;
       font-weight: 600;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
       opacity: 0;
-      transform: translateY(10px);
+      transform: translateY(8px);
       pointer-events: none;
-      transition: all 0.2s ease;
-      z-index: 99;
+      transition: all 0.18s ease;
+      z-index: 50;
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateY(0); }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <span>📘 Dịch &amp; Học</span>
-        <span class="brand-badge">EN → VI</span>
+        📘 Dịch &amp; Học <span class="badge">EN → VI</span>
       </div>
-      <div class="top-actions">
-        <button class="btn" id="exportBtn" type="button" title="Xuất toàn bộ sổ tay bản dịch ra file JSON">💾 Xuất Backup</button>
-        <button class="btn" id="importBtn" type="button" title="Nhập file JSON để khôi phục sổ tay">📂 Nhập Backup</button>
-        <input type="file" id="importFile" accept="application/json,.json" style="display:none" />
-        <button class="btn" id="themeBtn" type="button">🌙 Tối</button>
-      </div>
+      <button class="btn" id="themeBtn" type="button">🌙 Tối</button>
     </div>
   </header>
 
   <main class="container">
-    <!-- Translator Box -->
+    <!-- Translator -->
     <section class="card">
-      <div class="translate-grid">
-        <div class="pane">
+      <div class="grid-2">
+        <div>
           <div class="pane-head">
-            <div class="pane-head-left">
-              <span class="lang-pill">🇬🇧 Tiếng Anh (Gốc)</span>
-              <span id="enCount">0 ký tự</span>
-            </div>
-            <div style="display:flex; gap:6px;">
-              <button class="btn btn-sm" id="pasteBtn" type="button">📋 Dán</button>
-              <button class="btn btn-sm" id="speakEnBtn" type="button" title="Đọc tiếng Anh">🔊 Đọc</button>
-              <button class="btn btn-sm" id="clearBtn" type="button">✕ Xóa</button>
+            <span>🇬🇧 Tiếng Anh</span>
+            <div class="pane-actions">
+              <button class="btn" id="pasteBtn" type="button">📋 Dán</button>
+              <button class="btn" id="speakBtn" type="button" title="Đọc tiếng Anh">🔊</button>
+              <button class="btn" id="clearBtn" type="button" title="Xóa trắng">✕</button>
             </div>
           </div>
-          <textarea id="enInput" placeholder="Dán câu hỏi đề thi, đoạn văn hoặc từ vựng tiếng Anh vào đây... (Ctrl + Enter để dịch ngay)"></textarea>
+          <textarea id="enInput" placeholder="Dán câu / đoạn tiếng Anh vào đây..."></textarea>
         </div>
 
-        <div class="pane">
+        <div>
           <div class="pane-head">
-            <div class="pane-head-left">
-              <span class="lang-pill">🇻🇳 Tiếng Việt (Bản dịch)</span>
-              <span id="translateStatus">Sẵn sàng</span>
-            </div>
-            <div style="display:flex; gap:6px;">
-              <button class="btn btn-sm btn-primary" id="translateBtn" type="button">⚡ Dịch ngay</button>
-              <button class="btn btn-sm" id="copyViBtn" type="button">📄 Copy</button>
+            <span id="statusTxt">🇻🇳 Tiếng Việt</span>
+            <div class="pane-actions">
+              <button class="btn btn-primary" id="translateBtn" type="button">⚡ Dịch</button>
+              <button class="btn" id="copyBtn" type="button">📄 Copy</button>
             </div>
           </div>
-          <textarea id="viOutput" placeholder="Bản dịch tiếng Việt hiện ở đây (bạn có thể tự sửa lại câu chữ cho chuẩn thuật ngữ trước khi lưu)..."></textarea>
+          <textarea id="viOutput" placeholder="Bản dịch hiện ở đây (có thể sửa lại trước khi lưu)..."></textarea>
         </div>
       </div>
 
-      <div class="save-bar">
-        <input class="input" id="tagInput" type="text" placeholder="Chủ đề / Tag (VD: MAD101, Đồ thị, Từ vựng...)" value="MAD101" />
-        <input class="input" id="noteInput" type="text" placeholder="Ghi chú / mẹo nhớ thêm (không bắt buộc)..." />
+      <div class="save-row">
+        <input class="input" id="tagInput" type="text" placeholder="Chủ đề (MAD101...)" value="MAD101" />
+        <input class="input" id="noteInput" type="text" placeholder="Ghi chú ngắn (tùy chọn)..." />
         <button class="btn btn-success" id="saveBtn" type="button">💾 Lưu để học</button>
       </div>
 
-      <div class="quick-tags">
-        <span>Chọn nhanh tag:</span>
-        <button type="button" class="chip" data-quick-tag="MAD101">MAD101</button>
-        <button type="button" class="chip" data-quick-tag="Từ vựng">Từ vựng</button>
-        <button type="button" class="chip" data-quick-tag="Đề thi">Đề thi</button>
-        <button type="button" class="chip" data-quick-tag="Định lý">Định lý</button>
-        <button type="button" class="chip" data-quick-tag="Khác">Khác</button>
-        <label style="margin-left:auto; display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
-          <input type="checkbox" id="autoTranslateChk" checked />
-          Tự động dịch khi dừng gõ/dán
+      <div class="sub-row">
+        <button type="button" class="chip" data-tag="MAD101">MAD101</button>
+        <button type="button" class="chip" data-tag="Từ vựng">Từ vựng</button>
+        <button type="button" class="chip" data-tag="Đề thi">Đề thi</button>
+        <button type="button" class="chip" data-tag="Khác">Khác</button>
+        <span id="editHint" style="color:var(--warn); font-weight:700; display:none;">✏️ Đang sửa</span>
+        <label style="margin-left:auto; display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
+          <input type="checkbox" id="autoChk" checked /> Tự dịch
         </label>
-      </div>
-
-      <div class="status-line">
-        <span>Mẹo: Nhấn <b>Ctrl + Enter</b> để dịch nhanh · <b>Ctrl + S</b> để lưu ngay vào sổ tay bên dưới.</span>
-        <span id="editingBadge" style="color:var(--warn); font-weight:700; display:none;">✏️ Đang sửa bản dịch đã lưu</span>
       </div>
     </section>
 
-    <!-- Study Notebook Section -->
+    <!-- Saved Notebook -->
     <section class="card">
-      <div class="study-header">
-        <div class="mode-tabs">
-          <button type="button" class="mode-tab active" data-mode="list" id="tabList">📋 Sổ tay học</button>
-          <button type="button" class="mode-tab" data-mode="flashcard" id="tabFlash">🃏 Flashcard</button>
-        </div>
-
-        <div class="stats-pills">
-          <span class="pill" id="statTotal">Tổng: 0</span>
-          <span class="pill done" id="statLearned">Đã thuộc: 0</span>
-          <button class="btn btn-sm" id="toggleMaskBtn" type="button">🙈 Ẩn tất cả bản dịch</button>
-        </div>
-      </div>
-
-      <div class="filter-row">
-        <input class="input search-box" id="searchInput" type="text" placeholder="🔍 Tìm kiếm trong tiếng Anh, tiếng Việt hoặc ghi chú..." />
-        <select class="input" id="tagFilter" style="width:auto; min-width:140px;">
+      <div class="filter-bar">
+        <input class="input search-input" id="searchInput" type="text" placeholder="🔍 Tìm kiếm bản dịch đã lưu..." />
+        <select class="input" id="tagFilter" style="width:auto; min-width:120px;">
           <option value="all">Tất cả chủ đề</option>
         </select>
-        <select class="input" id="statusFilter" style="width:auto; min-width:140px;">
-          <option value="all">Tất cả trạng thái</option>
+        <select class="input" id="statusFilter" style="width:auto; min-width:115px;">
+          <option value="all">Tất cả</option>
           <option value="unlearned">Chưa thuộc</option>
           <option value="learned">Đã thuộc</option>
-          <option value="starred">⭐ Đánh dấu sao</option>
         </select>
+        <button class="btn" id="maskBtn" type="button">🙈 Ẩn dịch</button>
+        <span class="stat-pill" id="statPill">0 / 0 thuộc</span>
       </div>
 
-      <!-- List View -->
-      <div id="listView">
-        <div class="saved-list" id="savedList"></div>
-      </div>
-
-      <!-- Flashcard View -->
-      <div id="flashView" style="display:none;">
-        <div class="flash-wrap" id="flashWrap"></div>
-      </div>
+      <div class="list" id="savedList"></div>
     </section>
   </main>
 
@@ -737,59 +455,48 @@
       const THEME_KEY = "dich_va_hoc_theme_v1";
 
       let items = [];
-      let viewMode = "list"; // list | flashcard
-      let maskAllVi = false;
+      let maskAll = false;
       let editingId = null;
-      let flashIndex = 0;
-      let flashFlipped = false;
-      let debounceTimer = null;
+      let timer = null;
 
-      // DOM
       const enInput = document.getElementById("enInput");
       const viOutput = document.getElementById("viOutput");
-      const enCount = document.getElementById("enCount");
-      const translateStatus = document.getElementById("translateStatus");
+      const statusTxt = document.getElementById("statusTxt");
       const tagInput = document.getElementById("tagInput");
       const noteInput = document.getElementById("noteInput");
       const saveBtn = document.getElementById("saveBtn");
-      const editingBadge = document.getElementById("editingBadge");
-      const autoTranslateChk = document.getElementById("autoTranslateChk");
+      const editHint = document.getElementById("editHint");
+      const autoChk = document.getElementById("autoChk");
 
       const searchInput = document.getElementById("searchInput");
       const tagFilter = document.getElementById("tagFilter");
       const statusFilter = document.getElementById("statusFilter");
-      const toggleMaskBtn = document.getElementById("toggleMaskBtn");
-      const statTotal = document.getElementById("statTotal");
-      const statLearned = document.getElementById("statLearned");
-
-      const listView = document.getElementById("listView");
-      const flashView = document.getElementById("flashView");
+      const maskBtn = document.getElementById("maskBtn");
+      const statPill = document.getElementById("statPill");
       const savedList = document.getElementById("savedList");
-      const flashWrap = document.getElementById("flashWrap");
       const toastEl = document.getElementById("toast");
 
-      function showToast(msg) {
+      function toast(msg) {
         toastEl.textContent = msg;
         toastEl.classList.add("show");
-        clearTimeout(showToast._t);
-        showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2000);
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => toastEl.classList.remove("show"), 1800);
       }
 
-      function loadItems() {
+      function load() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          items = raw ? JSON.parse(raw) : [];
+          items = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
           if (!Array.isArray(items)) items = [];
         } catch (_) {
           items = [];
         }
       }
 
-      function saveItems() {
+      function persist() {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
       }
 
-      function escapeHtml(s) {
+      function esc(s) {
         return String(s || "")
           .replace(/&/g, "&amp;")
           .replace(/</g, "&lt;")
@@ -797,489 +504,220 @@
           .replace(/"/g, "&quot;");
       }
 
-      function formatDate(ts) {
-        const d = new Date(ts);
-        return d.toLocaleDateString("vi-VN") + " " + d.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
-      }
-
-      function speakEnglish(text) {
-        if (!text || !text.trim()) return;
-        if (!("speechSynthesis" in window)) {
-          showToast("Trình duyệt không hỗ trợ đọc giọng nói.");
-          return;
-        }
+      function speak(text) {
+        if (!text || !text.trim() || !("speechSynthesis" in window)) return;
         window.speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(text.trim());
         u.lang = "en-US";
-        u.rate = 0.96;
         window.speechSynthesis.speak(u);
       }
 
-      // Translate EN -> VI (Google public endpoint + MyMemory fallback)
-      async function translateText(rawText) {
-        const text = (rawText || "").trim();
+      async function translate(raw) {
+        const text = (raw || "").trim();
         if (!text) {
           viOutput.value = "";
-          translateStatus.textContent = "Sẵn sàng";
+          statusTxt.textContent = "🇻🇳 Tiếng Việt";
           return;
         }
-        translateStatus.textContent = "⏳ Đang dịch...";
+        statusTxt.textContent = "⏳ Đang dịch...";
         try {
-          const url =
+          const r = await fetch(
             "https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=vi&dt=t&q=" +
-            encodeURIComponent(text);
-          const res = await fetch(url);
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          const data = await res.json();
-          const translated = (data[0] || []).map((seg) => seg[0] || "").join("");
-          if (!translated) throw new Error("Empty result");
-          viOutput.value = translated;
-          translateStatus.textContent = "✓ Đã dịch xong";
-          return;
+              encodeURIComponent(text)
+          );
+          if (!r.ok) throw new Error();
+          const d = await r.json();
+          const out = (d[0] || []).map((s) => s[0] || "").join("");
+          if (!out) throw new Error();
+          viOutput.value = out;
+          statusTxt.textContent = "🇻🇳 Tiếng Việt ✓";
         } catch (_) {
-          // Fallback to MyMemory
           try {
-            const url2 =
+            const r2 = await fetch(
               "https://api.mymemory.translated.net/get?q=" +
-              encodeURIComponent(text.slice(0, 490)) +
-              "&langpair=en|vi";
-            const res2 = await fetch(url2);
-            const data2 = await res2.json();
-            if (data2 && data2.responseData && data2.responseData.translatedText) {
-              viOutput.value = data2.responseData.translatedText;
-              translateStatus.textContent = "✓ Đã dịch (MyMemory)";
+                encodeURIComponent(text.slice(0, 490)) +
+                "&langpair=en|vi"
+            );
+            const d2 = await r2.json();
+            if (d2 && d2.responseData && d2.responseData.translatedText) {
+              viOutput.value = d2.responseData.translatedText;
+              statusTxt.textContent = "🇻🇳 Tiếng Việt ✓";
               return;
             }
           } catch (_) {}
-          translateStatus.textContent = "⚠️ Không kết nối được mạng — bạn có thể tự nhập bản dịch";
+          statusTxt.textContent = "⚠️ Lỗi mạng — tự nhập bản dịch";
         }
       }
 
-      function getFilteredItems() {
-        const q = searchInput.value.trim().toLowerCase();
-        const tag = tagFilter.value;
-        const st = statusFilter.value;
-        return items.filter((it) => {
-          if (tag !== "all" && (it.tag || "Khác") !== tag) return false;
-          if (st === "learned" && !it.learned) return false;
-          if (st === "unlearned" && it.learned) return false;
-          if (st === "starred" && !it.starred) return false;
-          if (q) {
-            const hay = `${it.en} ${it.vi} ${it.note || ""} ${it.tag || ""}`.toLowerCase();
-            if (!hay.includes(q)) return false;
-          }
-          return true;
-        });
-      }
-
-      function refreshTagDropdown() {
+      function refreshTags() {
         const cur = tagFilter.value;
         const tags = Array.from(new Set(items.map((x) => x.tag || "Khác"))).sort((a, b) => a.localeCompare(b, "vi"));
-        tagFilter.innerHTML = `<option value="all">Tất cả chủ đề (${items.length})</option>` +
-          tags.map((t) => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join("");
+        tagFilter.innerHTML =
+          `<option value="all">Tất cả (${items.length})</option>` +
+          tags.map((t) => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
         if (tags.includes(cur)) tagFilter.value = cur;
       }
 
-      function updateStats() {
-        statTotal.textContent = `Tổng: ${items.length}`;
-        const learnedCount = items.filter((x) => x.learned).length;
-        statLearned.textContent = `Đã thuộc: ${learnedCount}`;
-      }
+      function render() {
+        refreshTags();
+        const learned = items.filter((x) => x.learned).length;
+        statPill.textContent = `${learned} / ${items.length} thuộc`;
 
-      function renderList() {
-        const filtered = getFilteredItems();
+        const q = searchInput.value.trim().toLowerCase();
+        const tg = tagFilter.value;
+        const st = statusFilter.value;
+
+        const filtered = items.filter((it) => {
+          if (tg !== "all" && (it.tag || "Khác") !== tg) return false;
+          if (st === "learned" && !it.learned) return false;
+          if (st === "unlearned" && it.learned) return false;
+          if (q && !`${it.en} ${it.vi} ${it.note || ""} ${it.tag || ""}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
         if (!filtered.length) {
-          savedList.innerHTML = `<div class="empty">Chưa có bản dịch nào khớp bộ lọc.<br/>Hãy dán tiếng Anh ở khung trên rồi bấm <b>💾 Lưu để học</b>!</div>`;
+          savedList.innerHTML = `<div class="empty">Chưa có bản dịch nào. Dán tiếng Anh ở trên rồi bấm <b>💾 Lưu để học</b> nhé!</div>`;
           return;
         }
+
         savedList.innerHTML = filtered
-          .map((it) => {
-            const cls = `entry${it.learned ? " learned" : ""}${it.starred ? " starred" : ""}`;
-            const maskCls = maskAllVi ? " masked" : "";
-            return `
-              <article class="${cls}" data-id="${it.id}">
-                <div class="entry-top">
-                  <div class="entry-meta">
-                    <span class="tag-badge">${escapeHtml(it.tag || "Khác")}</span>
-                    <span class="date-text">${formatDate(it.createdAt)}</span>
-                  </div>
-                  <div class="entry-actions">
-                    <button type="button" class="btn btn-sm" data-act="speak" title="Đọc tiếng Anh">🔊</button>
-                    <button type="button" class="btn btn-sm ${it.starred ? "btn-active" : ""}" data-act="star" title="Đánh dấu cần nhớ">⭐</button>
-                    <button type="button" class="btn btn-sm ${it.learned ? "btn-success" : ""}" data-act="learned">${it.learned ? "✅ Đã thuộc" : "⬜ Chưa thuộc"}</button>
-                    <button type="button" class="btn btn-sm" data-act="edit">✏️</button>
-                    <button type="button" class="btn btn-sm btn-danger" data-act="delete">🗑️</button>
-                  </div>
-                </div>
-                <div class="entry-body">
-                  <div class="text-box">${escapeHtml(it.en)}</div>
-                  <div class="text-box vi-box${maskCls}" data-act="unmask" title="Bấm để ẩn/hiện bản dịch">
-                    <div class="vi-content">${escapeHtml(it.vi)}</div>
-                    <div class="mask-hint">👁️ Bấm để xem bản dịch</div>
-                  </div>
-                </div>
-                ${it.note ? `<div class="entry-note"><b>📌 Ghi chú:</b> ${escapeHtml(it.note)}</div>` : ""}
-              </article>
-            `;
-          })
+          .map(
+            (it) => `
+          <article class="item${it.learned ? " learned" : ""}" data-id="${it.id}">
+            <div class="item-head">
+              <span class="badge">${esc(it.tag || "Khác")}</span>
+              <div class="item-actions">
+                <button type="button" class="btn" data-act="speak" title="Đọc">🔊</button>
+                <button type="button" class="btn ${it.learned ? "btn-success" : ""}" data-act="learned">${it.learned ? "✅ Đã thuộc" : "⬜ Chưa thuộc"}</button>
+                <button type="button" class="btn" data-act="edit" title="Sửa">✏️</button>
+                <button type="button" class="btn btn-danger" data-act="del" title="Xóa">🗑️</button>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="box">${esc(it.en)}</div>
+              <div class="box vi${maskAll ? " masked" : ""}" data-act="unmask" title="Bấm để ẩn/hiện">
+                <div class="vi-txt">${esc(it.vi)}</div>
+                <div class="mask-label">👁️ Bấm để xem</div>
+              </div>
+            </div>
+            ${it.note ? `<div class="note"><b>📌</b> ${esc(it.note)}</div>` : ""}
+          </article>`
+          )
           .join("");
       }
 
-      function renderFlashcard() {
-        const filtered = getFilteredItems();
-        if (!filtered.length) {
-          flashWrap.innerHTML = `<div class="empty" style="width:100%;">Không có thẻ nào để học ở bộ lọc hiện tại.</div>`;
-          return;
-        }
-        if (flashIndex >= filtered.length) flashIndex = 0;
-        if (flashIndex < 0) flashIndex = filtered.length - 1;
-        const cur = filtered[flashIndex];
-
-        flashWrap.innerHTML = `
-          <div class="flashcard" id="flashcardBox">
-            <div class="flash-side-label">
-              <span>${flashFlipped ? "🇻🇳 TIẾNG VIỆT (MẶT SAU)" : "🇬🇧 TIẾNG ANH (MẶT TRƯỚC)"} · ${escapeHtml(cur.tag || "Khác")}</span>
-              <span>Thẻ ${flashIndex + 1} / ${filtered.length}</span>
-            </div>
-            <div class="flash-main">${escapeHtml(flashFlipped ? cur.vi : cur.en)}</div>
-            ${flashFlipped && cur.note ? `<div class="entry-note" style="margin:0 0 12px;"><b>📌 Ghi chú:</b> ${escapeHtml(cur.note)}</div>` : ""}
-            <div class="flash-foot">
-              <span>Bấm vào thẻ hoặc nhấn <b>Space</b> để lật · <b>← / →</b> chuyển thẻ</span>
-              <span>${cur.learned ? "✅ Đã thuộc" : "⬜ Chưa thuộc"}</span>
-            </div>
-          </div>
-          <div class="flash-controls">
-            <button type="button" class="btn" id="fcPrev">⬅ Thẻ trước</button>
-            <button type="button" class="btn" id="fcSpeak">🔊 Đọc EN</button>
-            <button type="button" class="btn btn-primary" id="fcFlip">🔄 Lật thẻ</button>
-            <button type="button" class="btn ${cur.learned ? "btn-success" : ""}" id="fcLearn">${cur.learned ? "✅ Đã thuộc" : "Đánh dấu thuộc"}</button>
-            <button type="button" class="btn" id="fcShuffle">🔀 Xáo trộn</button>
-            <button type="button" class="btn" id="fcNext">Thẻ sau ➡</button>
-          </div>
-        `;
-
-        document.getElementById("flashcardBox").addEventListener("click", () => {
-          flashFlipped = !flashFlipped;
-          renderFlashcard();
-        });
-        document.getElementById("fcFlip").addEventListener("click", () => {
-          flashFlipped = !flashFlipped;
-          renderFlashcard();
-        });
-        document.getElementById("fcPrev").addEventListener("click", () => {
-          flashIndex = (flashIndex - 1 + filtered.length) % filtered.length;
-          flashFlipped = false;
-          renderFlashcard();
-        });
-        document.getElementById("fcNext").addEventListener("click", () => {
-          flashIndex = (flashIndex + 1) % filtered.length;
-          flashFlipped = false;
-          renderFlashcard();
-        });
-        document.getElementById("fcSpeak").addEventListener("click", () => speakEnglish(cur.en));
-        document.getElementById("fcLearn").addEventListener("click", () => {
-          cur.learned = !cur.learned;
-          saveItems();
-          updateStats();
-          renderFlashcard();
-        });
-        document.getElementById("fcShuffle").addEventListener("click", () => {
-          flashIndex = Math.floor(Math.random() * filtered.length);
-          flashFlipped = false;
-          renderFlashcard();
-        });
-      }
-
-      function renderAll() {
-        refreshTagDropdown();
-        updateStats();
-        if (viewMode === "list") {
-          listView.style.display = "";
-          flashView.style.display = "none";
-          renderList();
-        } else {
-          listView.style.display = "none";
-          flashView.style.display = "";
-          renderFlashcard();
-        }
-      }
-
-      function saveCurrentEntry() {
+      function saveEntry() {
         const en = enInput.value.trim();
         const vi = viOutput.value.trim();
-        if (!en) {
-          showToast("Hãy nhập văn bản tiếng Anh trước!");
-          enInput.focus();
-          return;
-        }
-        if (!vi) {
-          showToast("Chưa có bản dịch tiếng Việt — bấm Dịch ngay trước nhé!");
-          return;
-        }
+        if (!en) { toast("Chưa nhập tiếng Anh!"); enInput.focus(); return; }
+        if (!vi) { toast("Chưa có bản dịch tiếng Việt!"); return; }
         const tag = tagInput.value.trim() || "Khác";
         const note = noteInput.value.trim();
 
         if (editingId) {
-          const target = items.find((x) => x.id === editingId);
-          if (target) {
-            target.en = en;
-            target.vi = vi;
-            target.tag = tag;
-            target.note = note;
-            target.updatedAt = Date.now();
-          }
+          const t = items.find((x) => x.id === editingId);
+          if (t) { t.en = en; t.vi = vi; t.tag = tag; t.note = note; }
           editingId = null;
-          editingBadge.style.display = "none";
+          editHint.style.display = "none";
           saveBtn.textContent = "💾 Lưu để học";
-          showToast("✓ Đã cập nhật bản dịch!");
+          toast("Đã cập nhật!");
         } else {
           items.unshift({
-            id: "tr_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-            en,
-            vi,
-            tag,
-            note,
+            id: "tr_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
+            en, vi, tag, note,
             learned: false,
-            starred: false,
-            createdAt: Date.now(),
+            createdAt: Date.now()
           });
-          showToast("✓ Đã lưu vào sổ tay học!");
+          toast("Đã lưu!");
         }
-
-        saveItems();
+        persist();
         enInput.value = "";
         viOutput.value = "";
         noteInput.value = "";
-        enCount.textContent = "0 ký tự";
-        translateStatus.textContent = "Sẵn sàng";
-        renderAll();
+        statusTxt.textContent = "🇻🇳 Tiếng Việt";
+        render();
       }
 
-      // Events
       enInput.addEventListener("input", () => {
-        enCount.textContent = `${enInput.value.length} ký tự`;
-        if (autoTranslateChk.checked) {
-          clearTimeout(debounceTimer);
-          debounceTimer = setTimeout(() => translateText(enInput.value), 550);
+        if (autoChk.checked) {
+          clearTimeout(timer);
+          timer = setTimeout(() => translate(enInput.value), 500);
         }
       });
 
-      document.getElementById("translateBtn").addEventListener("click", () => translateText(enInput.value));
-      document.getElementById("speakEnBtn").addEventListener("click", () => speakEnglish(enInput.value));
+      document.getElementById("translateBtn").addEventListener("click", () => translate(enInput.value));
+      document.getElementById("speakBtn").addEventListener("click", () => speak(enInput.value));
       document.getElementById("clearBtn").addEventListener("click", () => {
-        enInput.value = "";
-        viOutput.value = "";
-        noteInput.value = "";
-        enCount.textContent = "0 ký tự";
-        translateStatus.textContent = "Sẵn sàng";
-        editingId = null;
-        editingBadge.style.display = "none";
+        enInput.value = ""; viOutput.value = ""; noteInput.value = "";
+        statusTxt.textContent = "🇻🇳 Tiếng Việt";
+        editingId = null; editHint.style.display = "none";
         saveBtn.textContent = "💾 Lưu để học";
         enInput.focus();
       });
 
       document.getElementById("pasteBtn").addEventListener("click", async () => {
         try {
-          const text = await navigator.clipboard.readText();
-          if (text) {
-            enInput.value = text;
-            enCount.textContent = `${text.length} ký tự`;
-            translateText(text);
-          }
+          const t = await navigator.clipboard.readText();
+          if (t) { enInput.value = t; translate(t); }
         } catch (_) {
-          showToast("Hãy bấm Ctrl + V trực tiếp vào ô Tiếng Anh nhé!");
+          toast("Bấm Ctrl + V vào ô Tiếng Anh nhé!");
           enInput.focus();
         }
       });
 
-      document.getElementById("copyViBtn").addEventListener("click", async () => {
+      document.getElementById("copyBtn").addEventListener("click", async () => {
         if (!viOutput.value.trim()) return;
-        try {
-          await navigator.clipboard.writeText(viOutput.value);
-          showToast("✓ Đã copy bản dịch!");
-        } catch (_) {
-          viOutput.select();
-          document.execCommand("copy");
-          showToast("✓ Đã copy bản dịch!");
-        }
+        try { await navigator.clipboard.writeText(viOutput.value); toast("Đã copy!"); }
+        catch (_) { viOutput.select(); document.execCommand("copy"); toast("Đã copy!"); }
       });
 
-      saveBtn.addEventListener("click", saveCurrentEntry);
+      saveBtn.addEventListener("click", saveEntry);
 
-      document.querySelectorAll("[data-quick-tag]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          tagInput.value = btn.dataset.quickTag;
-        });
+      document.querySelectorAll("[data-tag]").forEach((b) => {
+        b.addEventListener("click", () => { tagInput.value = b.dataset.tag; });
       });
 
-      // List delegation
       savedList.addEventListener("click", (e) => {
-        const unmaskBox = e.target.closest("[data-act='unmask']");
-        if (unmaskBox) {
-          unmaskBox.classList.toggle("masked");
-          return;
-        }
+        const box = e.target.closest("[data-act='unmask']");
+        if (box) { box.classList.toggle("masked"); return; }
         const btn = e.target.closest("button[data-act]");
         if (!btn) return;
-        const card = btn.closest(".entry");
-        if (!card) return;
-        const id = card.dataset.id;
-        const idx = items.findIndex((x) => x.id === id);
+        const card = btn.closest(".item");
+        const idx = items.findIndex((x) => x.id === card.dataset.id);
         if (idx < 0) return;
         const it = items[idx];
         const act = btn.dataset.act;
-
-        if (act === "speak") {
-          speakEnglish(it.en);
-        } else if (act === "star") {
-          it.starred = !it.starred;
-          saveItems();
-          renderAll();
-        } else if (act === "learned") {
-          it.learned = !it.learned;
-          saveItems();
-          renderAll();
-        } else if (act === "edit") {
+        if (act === "speak") speak(it.en);
+        else if (act === "learned") { it.learned = !it.learned; persist(); render(); }
+        else if (act === "edit") {
           editingId = it.id;
-          enInput.value = it.en;
-          viOutput.value = it.vi;
-          tagInput.value = it.tag || "Khác";
-          noteInput.value = it.note || "";
-          enCount.textContent = `${it.en.length} ký tự`;
-          editingBadge.style.display = "";
-          saveBtn.textContent = "💾 Cập nhật bản dịch";
+          enInput.value = it.en; viOutput.value = it.vi;
+          tagInput.value = it.tag || "Khác"; noteInput.value = it.note || "";
+          editHint.style.display = "";
+          saveBtn.textContent = "💾 Cập nhật";
           window.scrollTo({ top: 0, behavior: "smooth" });
-          enInput.focus();
-        } else if (act === "delete") {
-          if (!confirm("Xóa bản dịch này khỏi sổ tay?")) return;
-          items.splice(idx, 1);
-          saveItems();
-          renderAll();
-          showToast("Đã xóa!");
+        } else if (act === "del") {
+          if (!confirm("Xóa bản dịch này?")) return;
+          items.splice(idx, 1); persist(); render(); toast("Đã xóa!");
         }
       });
 
-      // Mode switching
-      document.getElementById("tabList").addEventListener("click", () => {
-        viewMode = "list";
-        document.getElementById("tabList").classList.add("active");
-        document.getElementById("tabFlash").classList.remove("active");
-        renderAll();
-      });
-      document.getElementById("tabFlash").addEventListener("click", () => {
-        viewMode = "flashcard";
-        flashIndex = 0;
-        flashFlipped = false;
-        document.getElementById("tabFlash").classList.add("active");
-        document.getElementById("tabList").classList.remove("active");
-        renderAll();
+      maskBtn.addEventListener("click", () => {
+        maskAll = !maskAll;
+        maskBtn.textContent = maskAll ? "👁️ Hiện dịch" : "🙈 Ẩn dịch";
+        maskBtn.classList.toggle("btn-active", maskAll);
+        render();
       });
 
-      toggleMaskBtn.addEventListener("click", () => {
-        maskAllVi = !maskAllVi;
-        toggleMaskBtn.textContent = maskAllVi ? "👁️ Hiện tất cả bản dịch" : "🙈 Ẩn tất cả bản dịch";
-        toggleMaskBtn.classList.toggle("btn-active", maskAllVi);
-        renderList();
-      });
+      searchInput.addEventListener("input", render);
+      tagFilter.addEventListener("change", render);
+      statusFilter.addEventListener("change", render);
 
-      searchInput.addEventListener("input", () => {
-        flashIndex = 0;
-        renderAll();
-      });
-      tagFilter.addEventListener("change", () => {
-        flashIndex = 0;
-        renderAll();
-      });
-      statusFilter.addEventListener("change", () => {
-        flashIndex = 0;
-        renderAll();
-      });
-
-      // Keyboard shortcuts
       document.addEventListener("keydown", (e) => {
-        if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
-          e.preventDefault();
-          translateText(enInput.value);
-          return;
-        }
-        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
-          e.preventDefault();
-          saveCurrentEntry();
-          return;
-        }
-        if (viewMode === "flashcard") {
-          const tag = (document.activeElement && document.activeElement.tagName) || "";
-          if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-          const filtered = getFilteredItems();
-          if (!filtered.length) return;
-          if (e.code === "Space") {
-            e.preventDefault();
-            flashFlipped = !flashFlipped;
-            renderFlashcard();
-          } else if (e.key === "ArrowRight") {
-            e.preventDefault();
-            flashIndex = (flashIndex + 1) % filtered.length;
-            flashFlipped = false;
-            renderFlashcard();
-          } else if (e.key === "ArrowLeft") {
-            e.preventDefault();
-            flashIndex = (flashIndex - 1 + filtered.length) % filtered.length;
-            flashFlipped = false;
-            renderFlashcard();
-          }
-        }
+        if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); translate(enInput.value); }
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") { e.preventDefault(); saveEntry(); }
       });
 
-      // Export / Import Backup
-      document.getElementById("exportBtn").addEventListener("click", () => {
-        const blob = new Blob([JSON.stringify({ version: 1, exportedAt: new Date().toISOString(), items }, null, 2)], {
-          type: "application/json;charset=utf-8",
-        });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `dich_va_hoc_backup_${new Date().toISOString().slice(0, 10)}.json`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast(`Đã xuất ${items.length} bản dịch!`);
-      });
-
-      const importFile = document.getElementById("importFile");
-      document.getElementById("importBtn").addEventListener("click", () => {
-        importFile.value = "";
-        importFile.click();
-      });
-      importFile.addEventListener("change", () => {
-        const file = importFile.files && importFile.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          try {
-            const parsed = JSON.parse(String(reader.result || "{}"));
-            const arr = Array.isArray(parsed) ? parsed : parsed.items;
-            if (!Array.isArray(arr)) throw new Error("Sai định dạng file");
-            const existingIds = new Set(items.map((x) => x.id));
-            let added = 0;
-            for (const x of arr) {
-              if (x && x.en && x.vi && !existingIds.has(x.id)) {
-                items.push(x);
-                existingIds.add(x.id);
-                added++;
-              }
-            }
-            saveItems();
-            renderAll();
-            showToast(`Đã nhập thêm ${added} bản dịch!`);
-          } catch (err) {
-            alert("Không đọc được file backup: " + err.message);
-          }
-        };
-        reader.readAsText(file, "utf-8");
-      });
-
-      // Theme
       const themeBtn = document.getElementById("themeBtn");
       function applyTheme(dark) {
         document.body.classList.toggle("dark", dark);
@@ -1292,9 +730,8 @@
         applyTheme(next);
       });
 
-      // Boot
-      loadItems();
-      renderAll();
+      load();
+      render();
     })();
   </script>
 </body>
