@@ -1120,7 +1120,7 @@ window.DE4_QUESTIONS = [
     "codeNote": "",
     "chapterTitle": "Chương 4 - Số học (<em>Number Theory</em>)",
     "topic": "Tính đồng dư lũy thừa bậc cao \\(b^{28} \\bmod 17\\).",
-    "cheat": "\\(b^{28} = (b^2)^{14} \\equiv 8^{14} \\pmod{17}\\). Hạ bậc nhanh:<br>• \\(8^2 = 64 \\equiv -4 \\pmod{17}\\)<br>• \\(8^4 \\equiv (-4)^2 = 16 \\equiv -1 \\pmod{17}\\)<br>• \\(8^{14} = (8^4)^3 \\cdot 8^2 \\equiv (-1)^3 \\cdot (-4) = \\mathbf{4} \\pmod{17}\\) \\(\\implies\\) <strong>Chọn B</strong>!",
+    "cheat": "Đổi \\(b^{28} = (b^2)^{14} = 8^{14}\\), rồi <strong>chặt đôi mũ <code>14 = 7 + 7</code></strong> bấm Casio <kbd class=\"casio-key\">MENU 1</kbd> đúng 2 phát:<br>• Phát 1: <code>8^7 ÷R 17</code> → dư <strong><code>15</code></strong><br>• Phát 2: <code>15^2 ÷R 17</code> → dư <strong><code>4</code></strong> ⇒ <strong>Chọn B</strong>!",
     "q": "<p>Suppose <span class='kw' data-k='1'>\\(b^2 \\bmod 17 = 8\\)</span>. <span class='kw' data-k='2'>Find</span> \\(b^{28} \\bmod 17\\).</p>",
     "viQ": "<p>Giả sử <span class='kw' data-k='1'>\\(b^2 \\bmod 17 = 8\\)</span>. <span class='kw' data-k='2'>Tìm</span> \\(b^{28} \\bmod 17\\).</p>",
     "options": {
