@@ -1099,6 +1099,215 @@
     document.getElementById("modeStudyBtn").addEventListener("click", () => setExamMode(false));
     document.getElementById("modeExamBtn").addEventListener("click", () => setExamMode(true));
 
+    // Floating Ctrl+F Cross-Exam Question Finder (800 questions)
+    const qfBar = document.getElementById("quickFindBar");
+    const qfInput = document.getElementById("quickFindInput");
+    const qfCount = document.getElementById("quickFindCount");
+    const qfResults = document.getElementById("quickFindResults");
+    const qfPrev = document.getElementById("quickFindPrev");
+    const qfNext = document.getElementById("quickFindNext");
+    const qfClose = document.getElementById("quickFindClose");
+    const openQuickFindBtn = document.getElementById("openQuickFindBtn");
+
+    function stripHtmlFast(html) {
+      return String(html || "")
+        .replace(/<svg[\s\S]*?<\/svg>/gi, " ")
+        .replace(/<[^>]+>/g, " ")
+        .replace(/&nbsp;/gi, " ")
+        .replace(/&amp;/gi, "&")
+        .replace(/&lt;/gi, "<")
+        .replace(/&gt;/gi, ">")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function escapeHtmlFind(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    const EXAM_SHORT_LABEL = {
+      de1: "Đề 1", de2: "Đề 2", de3: "Đề 3", de4: "Đề 4",
+      de5: "Đề 5", de6: "Đề 6", de7: "Đề 7", de8: "Đề 8"
+    };
+
+    const SEARCH_INDEX = [];
+    Object.entries(EXAMS).forEach(([exId, ex]) => {
+      ex.questions.forEach((q) => {
+        const qText = stripHtmlFast(q.q);
+        const viText = stripHtmlFast(q.viQ);
+        const optText = q.options ? Object.values(q.options).map(stripHtmlFast).join(" ") : "";
+        const cheatText = stripHtmlFast(q.cheat);
+        const hay = `${q.id} câu ${q.id} ${q.code || ""} ${qText} ${viText} ${optText} ${cheatText}`.toLowerCase();
+        SEARCH_INDEX.push({
+          examId: exId,
+          examLabel: EXAM_SHORT_LABEL[exId] || exId,
+          id: q.id,
+          code: q.code || "",
+          qText,
+          viText,
+          hay
+        });
+      });
+    });
+
+    let qfMatches = [];
+    let qfActiveIdx = -1;
+    let qfTimer = null;
+
+    function openQuickFind() {
+      if (!qfBar || !qfInput) return;
+      qfBar.classList.add("open");
+      qfInput.focus();
+      qfInput.select();
+      if (qfInput.value.trim()) runQuickFind();
+    }
+
+    function closeQuickFind() {
+      if (!qfBar) return;
+      qfBar.classList.remove("open");
+    }
+
+    function highlightSnippet(text, terms) {
+      let safe = escapeHtmlFind(text);
+      terms.forEach((t) => {
+        if (!t) return;
+        const re = new RegExp(`(${t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "gi");
+        safe = safe.replace(re, "<mark>$1</mark>");
+      });
+      return safe;
+    }
+
+    function selectQuickFindMatch(idx) {
+      if (!qfMatches.length) return;
+      qfActiveIdx = ((idx % qfMatches.length) + qfMatches.length) % qfMatches.length;
+      const item = qfMatches[qfActiveIdx];
+      if (qfCount) qfCount.textContent = `${qfActiveIdx + 1} / ${qfMatches.length}`;
+      if (qfResults) {
+        qfResults.querySelectorAll(".qf-item").forEach((el, i) => {
+          const isAct = i === qfActiveIdx;
+          el.classList.toggle("active", isAct);
+          if (isAct) el.scrollIntoView({ block: "nearest" });
+        });
+      }
+      jumpToQuestionNumber(item.id);
+    }
+
+    function runQuickFind() {
+      if (!qfInput || !qfResults || !qfCount) return;
+      const raw = qfInput.value.trim();
+      if (!raw) {
+        qfMatches = [];
+        qfActiveIdx = -1;
+        qfCount.textContent = "";
+        qfResults.innerHTML = "";
+        qfResults.classList.remove("has-items");
+        return;
+      }
+
+      const lower = raw.toLowerCase();
+      const terms = lower.split(/\s+/).filter(Boolean);
+      const isPureNum = /^\d+$/.test(raw);
+      const numVal = isPureNum ? parseInt(raw, 10) : -1;
+
+      const exactIdMatches = [];
+      const otherMatches = [];
+
+      for (let i = 0; i < SEARCH_INDEX.length; i++) {
+        const entry = SEARCH_INDEX[i];
+        if (isPureNum && entry.id === numVal) {
+          exactIdMatches.push(entry);
+          continue;
+        }
+        let ok = true;
+        for (let j = 0; j < terms.length; j++) {
+          if (!entry.hay.includes(terms[j])) {
+            ok = false;
+            break;
+          }
+        }
+        if (ok) otherMatches.push(entry);
+      }
+
+      qfMatches = exactIdMatches.concat(otherMatches);
+      qfActiveIdx = qfMatches.length ? 0 : -1;
+      qfCount.textContent = qfMatches.length ? `${qfMatches.length} câu` : "0 câu";
+      qfResults.classList.add("has-items");
+
+      if (!qfMatches.length) {
+        qfResults.innerHTML = `<div class="qf-empty">Không tìm thấy câu nào khớp "${escapeHtmlFind(raw)}".</div>`;
+        return;
+      }
+
+      const shown = qfMatches.slice(0, 30);
+      qfResults.innerHTML = shown
+        .map((m, idx) => {
+          const preview = m.qText || m.viText || "";
+          return `
+            <div class="qf-item${idx === 0 ? " active" : ""}" data-qf-idx="${idx}">
+              <div class="qf-item-head">
+                <span class="qf-exam-badge">${m.examLabel} · Câu ${m.id}</span>
+                ${m.code ? `<span class="qf-code-badge">${escapeHtmlFind(m.code)}</span>` : ""}
+              </div>
+              <div class="qf-snippet">${highlightSnippet(preview.slice(0, 180), terms)}</div>
+            </div>
+          `;
+        })
+        .join("") + (qfMatches.length > 30 ? `<div class="qf-empty">Còn ${qfMatches.length - 30} kết quả nữa — gõ thêm từ khóa để thu hẹp...</div>` : "");
+    }
+
+    if (openQuickFindBtn) openQuickFindBtn.addEventListener("click", openQuickFind);
+    if (qfClose) qfClose.addEventListener("click", closeQuickFind);
+    if (qfPrev) qfPrev.addEventListener("click", () => selectQuickFindMatch(qfActiveIdx - 1));
+    if (qfNext) qfNext.addEventListener("click", () => selectQuickFindMatch(qfActiveIdx + 1));
+
+    if (qfInput) {
+      qfInput.addEventListener("input", () => {
+        clearTimeout(qfTimer);
+        qfTimer = setTimeout(runQuickFind, 90);
+      });
+      qfInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          if (!qfMatches.length) return;
+          if (e.shiftKey) selectQuickFindMatch(qfActiveIdx - 1);
+          else selectQuickFindMatch(qfActiveIdx < 0 ? 0 : (qfCount.textContent.includes("/") ? qfActiveIdx + 1 : 0));
+        } else if (e.key === "ArrowDown") {
+          e.preventDefault();
+          selectQuickFindMatch(qfActiveIdx + 1);
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          selectQuickFindMatch(qfActiveIdx - 1);
+        } else if (e.key === "Escape") {
+          e.preventDefault();
+          closeQuickFind();
+        }
+      });
+    }
+
+    if (qfResults) {
+      qfResults.addEventListener("click", (e) => {
+        const row = e.target.closest(".qf-item");
+        if (!row) return;
+        const idx = parseInt(row.dataset.qfIdx, 10);
+        if (!isNaN(idx)) selectQuickFindMatch(idx);
+      });
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === "f" || e.key.toLowerCase() === "k")) {
+        e.preventDefault();
+        openQuickFind();
+        return;
+      }
+      if (e.key === "Escape" && qfBar && qfBar.classList.contains("open")) {
+        closeQuickFind();
+      }
+    });
+
     // Backup Export / Import (all localStorage custom cheats, pasted images, notes, flags, answers)
     const exportBackupBtn = document.getElementById("exportBackupBtn");
     const importBackupBtn = document.getElementById("importBackupBtn");

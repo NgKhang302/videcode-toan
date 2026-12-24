@@ -44,6 +44,7 @@
         <span class="score-pill" id="scorePill"></span>
       </div>
       <div class="toolbar-actions">
+        <button class="btn" id="openQuickFindBtn" type="button" title="Tìm nhanh câu hỏi trong cả 800 câu (Ctrl + F)">🔍 Tìm câu (Ctrl+F)</button>
         <button class="btn btn-note-toggle" id="toggleExamNoteBtn" type="button">📒 Ghi chú đề</button>
         <button class="btn" id="exportBackupBtn" type="button" title="Xuất toàn bộ Cheat Lỏ đã sửa, ảnh đã dán, ghi chú và tiến độ ra file JSON">💾 Xuất Backup</button>
         <button class="btn" id="importBackupBtn" type="button" title="Nhập lại file Backup JSON để khôi phục ghi chú, ảnh và tiến độ">📂 Nhập Backup</button>
@@ -136,6 +137,19 @@
         </div>
       </div>
     </aside>
+  </div>
+
+  <!-- Floating Ctrl+F Cross-Exam Question Finder -->
+  <div class="qf-bar" id="quickFindBar" role="dialog" aria-label="Tìm nhanh câu hỏi">
+    <div class="qf-row">
+      <span class="qf-icon">🔍</span>
+      <input type="text" id="quickFindInput" class="qf-input" placeholder="Tìm trong cả 800 câu (từ khóa EN/VI, số câu, mã khuôn)..." autocomplete="off" />
+      <span class="qf-count" id="quickFindCount"></span>
+      <button type="button" class="qf-btn" id="quickFindPrev" title="Kết quả trước (Shift+Enter)">▲</button>
+      <button type="button" class="qf-btn" id="quickFindNext" title="Kết quả tiếp (Enter)">▼</button>
+      <button type="button" class="qf-btn qf-close" id="quickFindClose" title="Đóng (Esc)">✕</button>
+    </div>
+    <div class="qf-results" id="quickFindResults"></div>
   </div>
 
   <!-- Floating Mobile Nav & Scroll Top -->
