@@ -1207,8 +1207,8 @@ window.DE2_QUESTIONS = [
       "E": "Không đẳng cấu vì cạnh nối hai đỉnh bậc 3 ở đồ thị bên trái là một cạnh cắt (cut edge), còn đồ thị bên phải không có tính chất đó"
     },
     "answer": "E",
-    "coreHtml": "<ul class=\"sol-list\">\n<li><strong>Bất biến đẳng cấu:</strong> Hai đồ thị đẳng cấu phải bảo toàn số thành phần liên thông, bậc đỉnh, và <strong>tính chất cạnh cắt (cut edge / bridge)</strong>.</li>\n</ul>",
-    "stepsHtml": "<ul class=\"sol-list\">\n<li><strong>Đồ thị thứ nhất (trái/trên):</strong> Gồm 2 chu trình độ dài 4 rời nhau được nối với nhau bởi duy nhất 1 cạnh nối hai đỉnh bậc 3 (cạnh tô đỏ bên trái). Nếu xóa cạnh này, đồ thị tách làm 2 mảnh \\(\\implies\\) đó là <strong>cạnh cắt (cut edge)</strong>.</li>\n<li><strong>Đồ thị thứ hai (phải/dưới):</strong> Mọi cạnh đều nằm trên một chu trình khép kín nên không có cạnh cắt.</li>\n<li><strong>Chọn E</strong>.</li>\n</ul>",
+    "coreHtml": "<ul class=\"sol-list\">\n<li><strong>Quy tắc nhìn hình:</strong> Dây cắt nhau <strong>KHÔNG có chấm tròn</strong> thì <strong>KHÔNG dính nhau</strong>. Hai đồ thị đẳng cấu phải giống nhau mọi đặc điểm (kể cả việc có hay không có <strong>cạnh cắt — cut edge</strong>).</li>\n</ul>",
+    "stepsHtml": "<ul class=\"sol-list\">\n<li><strong>Hình trái:</strong> Gồm 2 hình vuông chồng nhau (chỗ cắt giữa không có chấm nên không dính nhau), chỉ nối bởi <strong>đúng 1 sợi dây</strong> ở mép trái (nối 2 đỉnh bậc 3) → cắt sợi dây đó là gãy làm 2 mảnh rời ⇒ <strong>có cạnh cắt (cut edge)</strong>.</li>\n<li><strong>Hình phải:</strong> Mọi đỉnh nằm trên vòng khép kín 8 đỉnh, cắt sợi dây nối 2 đỉnh bậc 3 vẫn liền 1 khối ⇒ <strong>không có cạnh cắt</strong>.</li>\n<li><strong>Chốt đáp án:</strong> Một bên có <code>cut edge</code> nối 2 đỉnh bậc 3, một bên không có ⇒ <strong>Chọn E</strong>.</li>\n</ul>",
     "trapsHtml": "<ul class=\"sol-list\">\n<li><strong>Bẫy chọn B:</strong> Đồ thị bên trái vẫn liên thông (vì có cạnh nối 2 hình vuông ở mép trái!).</li>\n</ul>"
   },
   {
