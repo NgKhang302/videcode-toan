@@ -7,8 +7,6 @@
   const DE6_LIST = window.DE6_QUESTIONS || [];
   const DE7_LIST = window.DE7_QUESTIONS || [];
   const DE8_LIST = window.DE8_QUESTIONS || [];
-  const PT2_LIST = window.PT2_QUESTIONS || [];
-  const PT3_LIST = window.PT3_QUESTIONS || [];
   const EXAMS = {
     de1: {
       id: "de1",
@@ -105,30 +103,6 @@
       cheatKey: "mad101_de8_custom_cheats_v1",
       flagKey: "mad101_de8_flags_v1",
       noteKey: "mad101_de8_exam_note_v1"
-    },
-    pt2: {
-      id: "pt2",
-      title: PT2_LIST.length ? `PT2 · MAD101 (${PT2_LIST.length} câu: 1–${PT2_LIST.length})` : "PT2 · MAD101 (chờ nạp)",
-      subtitle: PT2_LIST.length ? `PT2 · Câu 1 – ${PT2_LIST.length} (${PT2_LIST.length} câu tổng hợp)` : "PT2 · Chưa có câu hỏi",
-      bannerTitle: `KẾT QUẢ BÀI LÀM — PT2 (${PT2_LIST.length} CÂU)`,
-      footer: PT2_LIST.length ? `PT2 · MAD101 — Hiện có ${PT2_LIST.length} câu (1–${PT2_LIST.length}).` : "PT2 · MAD101 — Chưa nạp câu hỏi.",
-      questions: PT2_LIST,
-      ansKey: "mad101_pt2_answers_v1",
-      cheatKey: "mad101_pt2_custom_cheats_v1",
-      flagKey: "mad101_pt2_flags_v1",
-      noteKey: "mad101_pt2_exam_note_v1"
-    },
-    pt3: {
-      id: "pt3",
-      title: PT3_LIST.length ? `PT3 · MAD101 (${PT3_LIST.length} câu: 1–${PT3_LIST.length})` : "PT3 · MAD101 (chờ nạp)",
-      subtitle: PT3_LIST.length ? `PT3 · Câu 1 – ${PT3_LIST.length}` : "PT3 · Chưa có câu hỏi",
-      bannerTitle: `KẾT QUẢ BÀI LÀM — PT3 (${PT3_LIST.length} CÂU)`,
-      footer: PT3_LIST.length ? `PT3 · MAD101 — Hiện có ${PT3_LIST.length} câu (1–${PT3_LIST.length}).` : "PT3 · MAD101 — Chưa nạp câu hỏi.",
-      questions: PT3_LIST,
-      ansKey: "mad101_pt3_answers_v1",
-      cheatKey: "mad101_pt3_custom_cheats_v1",
-      flagKey: "mad101_pt3_flags_v1",
-      noteKey: "mad101_pt3_exam_note_v1"
     }
   };
 
@@ -967,14 +941,6 @@
     const de8Tab = document.querySelector('#examTabsGroup .exam-tab[data-exam="de8"]');
     if (de8Tab) {
       de8Tab.textContent = DE8_LIST.length ? `📘 Đề 8 (701–${700 + DE8_LIST.length})` : "📘 Đề 8 (chờ nạp)";
-    }
-    const pt2Tab = document.querySelector('#examTabsGroup .exam-tab[data-exam="pt2"]');
-    if (pt2Tab) {
-      pt2Tab.textContent = PT2_LIST.length ? `📝 PT2 (${PT2_LIST.length} câu)` : "📝 PT2 (chờ nạp)";
-    }
-    const pt3Tab = document.querySelector('#examTabsGroup .exam-tab[data-exam="pt3"]');
-    if (pt3Tab) {
-      pt3Tab.textContent = PT3_LIST.length ? `📝 PT3 (${PT3_LIST.length} câu)` : "📝 PT3 (chờ nạp)";
     }
     document.querySelectorAll("#examTabsGroup .exam-tab").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.exam === activeExamId);
