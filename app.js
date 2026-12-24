@@ -1099,6 +1099,88 @@
     document.getElementById("modeStudyBtn").addEventListener("click", () => setExamMode(false));
     document.getElementById("modeExamBtn").addEventListener("click", () => setExamMode(true));
 
+    // Backup Export / Import (all localStorage custom cheats, pasted images, notes, flags, answers)
+    const exportBackupBtn = document.getElementById("exportBackupBtn");
+    const importBackupBtn = document.getElementById("importBackupBtn");
+    const importBackupFile = document.getElementById("importBackupFile");
+
+    if (exportBackupBtn) {
+      exportBackupBtn.addEventListener("click", () => {
+        const data = {};
+        let cheatCount = 0;
+        let noteCount = 0;
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (!k) continue;
+          if (k.startsWith("mad101_") || k.startsWith("discrete_math_")) {
+            const val = localStorage.getItem(k);
+            data[k] = val;
+            if (k.includes("custom_cheats")) {
+              try {
+                const obj = JSON.parse(val || "{}");
+                cheatCount += Object.keys(obj).length;
+              } catch (_) {}
+            } else if (k.includes("exam_note") && val && val.trim()) {
+              noteCount += 1;
+            }
+          }
+        }
+        const payload = {
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          origin: window.location.href,
+          storage: data
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        const stamp = new Date().toISOString().slice(0, 10);
+        a.href = url;
+        a.download = `mad101_backup_${stamp}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        alert(`Đã xuất Backup thành công!\n- Số câu có Cheat Lỏ / ảnh tự sửa: ${cheatCount}\n- Số đề có Ghi chú riêng: ${noteCount}\n\nFile vừa tải về: mad101_backup_${stamp}.json`);
+      });
+    }
+
+    if (importBackupBtn && importBackupFile) {
+      importBackupBtn.addEventListener("click", () => {
+        importBackupFile.value = "";
+        importBackupFile.click();
+      });
+      importBackupFile.addEventListener("change", () => {
+        const file = importBackupFile.files && importBackupFile.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || "{}"));
+            const storageObj = parsed && typeof parsed.storage === "object" ? parsed.storage : parsed;
+            if (!storageObj || typeof storageObj !== "object") {
+              alert("File backup không đúng định dạng JSON.");
+              return;
+            }
+            let restoredKeys = 0;
+            Object.entries(storageObj).forEach(([k, v]) => {
+              if ((k.startsWith("mad101_") || k.startsWith("discrete_math_")) && typeof v === "string") {
+                localStorage.setItem(k, v);
+                restoredKeys += 1;
+              }
+            });
+            loadState();
+            syncExamHeaderUI();
+            renderQuiz();
+            alert(`Đã khôi phục thành công ${restoredKeys} mục dữ liệu (Cheat Lỏ, ảnh, ghi chú & tiến độ)!`);
+          } catch (err) {
+            alert("Không đọc được file backup: " + err.message);
+          }
+        };
+        reader.readAsText(file, "utf-8");
+      });
+    }
+
     // Global toolbar buttons
     document.getElementById("toggleAllTransBtn").addEventListener("click", (e) => {
       allTransOpen = !allTransOpen;
