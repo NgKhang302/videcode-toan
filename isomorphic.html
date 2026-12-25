@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bộ Đề Ôn Riêng: Isomorphic (5 Đòn Soi Hình) — MAD101</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --success: #10b981;
+      --success-soft: #ecfdf5;
+      --danger: #ef4444;
+      --danger-soft: #fef2f2;
+      --warn: #f59e0b;
+      --warn-soft: #fffbeb;
+    }
+    body.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #263246;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.15);
+      --success: #34d399;
+      --success-soft: rgba(16, 185, 129, 0.15);
+      --danger: #f87171;
+      --danger-soft: rgba(239, 68, 68, 0.15);
+      --warn: #fbbf24;
+      --warn-soft: rgba(245, 158, 11, 0.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 800; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+    .top-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-active, .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-warn {
+      background: var(--warn-soft);
+      border-color: var(--warn);
+      color: var(--text);
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px 16px 50px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 15px 17px;
+    }
+    .cheat-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    .cheat-table th, .cheat-table td {
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      text-align: left;
+    }
+    .cheat-table th {
+      background: var(--surface-2);
+      font-weight: 700;
+    }
+    .move-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .m1 { background: #dbeafe; color: #1d4ed8; }
+    .m2 { background: #fef3c7; color: #b45309; }
+    .m3 { background: #fee2e2; color: #b91c1c; }
+    .m4 { background: #f3e8ff; color: #7e22ce; }
+    .m5 { background: #d1fae5; color: #047857; }
+    .m6 { background: #e2e8f0; color: #334155; }
+    body.dark .m1 { background: rgba(59,130,246,0.22); color: #93c5fd; }
+    body.dark .m2 { background: rgba(245,158,11,0.22); color: #fcd34d; }
+    body.dark .m3 { background: rgba(239,68,68,0.22); color: #fca5a5; }
+    body.dark .m4 { background: rgba(168,85,247,0.22); color: #d8b4fe; }
+    body.dark .m5 { background: rgba(16,185,129,0.22); color: #6ee7b7; }
+    body.dark .m6 { background: rgba(148,163,184,0.22); color: #cbd5e1; }
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .score-pill {
+      margin-left: auto;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 16px 18px;
+    }
+    .q-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .q-title { font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .q-body { font-size: 15px; margin-bottom: 12px; }
+    .q-body svg, .q-svg { max-width: 100%; height: auto; }
+    .q-svg-wrap, .svg-wrap { text-align: center; margin: 10px 0; }
+    .q-svg { max-height: 220px; background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 6px; color: #0f172a; }
+
+    .opts { display: flex; flex-direction: column; gap: 8px; }
+    .opt-btn {
+      text-align: left;
+      width: 100%;
+      padding: 10px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      transition: all 0.13s ease;
+    }
+    .opt-btn:hover { border-color: var(--accent); }
+    .opt-key {
+      font-weight: 800;
+      min-width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 12.5px;
+    }
+    .opt-btn.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+    }
+    .opt-btn.correct .opt-key { background: var(--success); color: #fff; border-color: var(--success); }
+    .opt-btn.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+    }
+    .opt-btn.wrong .opt-key { background: var(--danger); color: #fff; border-color: var(--danger); }
+
+    .sol-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--warn-soft);
+      border-left: 4px solid var(--warn);
+      display: none;
+      font-size: 13.8px;
+    }
+    .sol-box.open { display: block; }
+    .sol-list { margin: 6px 0; padding-left: 18px; }
+    .sol-list li { margin-bottom: 4px; }
+    .kw { font-weight: 700; color: var(--accent); }
+    .q-actions { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .hidden-tag { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">🎯 Bộ Đề Riêng: Isomorphic (5 Đòn Soi Hình)</div>
+      <div class="top-actions">
+        <a class="btn" href="index.html">⬅ Về 800 câu</a>
+        <button class="btn" id="toggleTestModeBtn" type="button" title="Ẩn nhãn Đòn 1-5 và trộn thứ tự để tự test như đi thi">🎲 Chế độ tự test (Ẩn Đòn)</button>
+        <button class="btn" id="resetBtn" type="button">🔄 Làm lại</button>
+        <button class="btn" id="themeBtn" type="button">🌙 Tối</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 5-Move Playbook -->
+    <section class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <strong>📌 Bảng 5 Đòn Soi Hình Isomorphic (Tinh lọc từ toàn bộ 800 câu)</strong>
+        <button class="btn" id="toggleTableBtn" type="button">🙈 Ẩn bảng</button>
+      </div>
+      <div id="playbookWrap">
+        <p style="margin:6px 0 4px;font-size:13px;color:var(--muted);">
+          Nhớ: <b>dây cắt nhau KHÔNG có chấm tròn = KHÔNG nối nhau!</b> · Đọc đáp án trước để soi đúng đòn, sai hết 4 đòn đầu ⇒ chốt <b>Đòn 5 (YES)</b>.
+        </p>
+        <table class="cheat-table">
+          <thead>
+            <tr>
+              <th>Đòn</th>
+              <th>Đáp án thật trong 800 câu</th>
+              <th>Cách soi 5 giây trên hình</th>
+              <th>Các câu</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="move-badge m1">Đòn 1</span></td>
+              <td><b>NO — <code>connected components</code></b> (khác số khối rời)</td>
+              <td>1 hình liền 1 khối, hình kia tách thành 2 vòng rời</td>
+              <td>Câu 9</td>
+            </tr>
+            <tr>
+              <td><span class="move-badge m2">Đòn 2</span></td>
+              <td><b>NO — <code>circuit(s) of length 3</code></b> (lệch tam giác)</td>
+              <td>Đếm số hình tam giác (3 chấm nối kín) xem 2 hình có lệch nhau không</td>
+              <td>Câu 171, 544</td>
+            </tr>
+            <tr>
+              <td><span class="move-badge m3">Đòn 3</span></td>
+              <td><b>NO — <code>cut edge</code></b> (có cạnh cắt)</td>
+              <td>Hình trái có 1 sợi dây cắt đi là gãy làm 2 mảnh, hình phải không có</td>
+              <td>Câu 155</td>
+            </tr>
+            <tr>
+              <td><span class="move-badge m4">Đòn 4</span></td>
+              <td><b>NO — <code>adjacent</code> / lệch bậc</b> (chấm bậc 2 kề sai chỗ)</td>
+              <td>Soi chấm bậc 2 (2 dây): bên trái kề nhau / kề bậc 4, bên phải thì không</td>
+              <td>Câu 188, 294, 460</td>
+            </tr>
+            <tr>
+              <td><span class="move-badge m5">Đòn 5</span></td>
+              <td><b>YES — <code>Yes / They are isomorphic</code></b></td>
+              <td>Không dính 4 đòn trên (mọi thứ khớp sạch) ⇒ <b>YES!</b></td>
+              <td>Câu 80, 282, 307, 310, 592</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Filter Bar -->
+    <section class="card" style="padding:11px 15px;">
+      <div class="filter-bar" id="filterBar">
+        <button class="btn btn-active" data-move="all" type="button">Tất cả (14)</button>
+        <button class="btn" data-move="1" type="button">Đòn 1: Khối rời (1)</button>
+        <button class="btn" data-move="2" type="button">Đòn 2: Tam giác (2)</button>
+        <button class="btn" data-move="3" type="button">Đòn 3: Cạnh cắt (1)</button>
+        <button class="btn" data-move="4" type="button">Đòn 4: Bậc / Kề (3)</button>
+        <button class="btn" data-move="5" type="button">Đòn 5: YES (5)</button>
+        <button class="btn" data-move="6" type="button">Bonus K₂,₃ / chọn hình (2)</button>
+        <span class="score-pill" id="scorePill">Đúng: 0 / 0</span>
+      </div>
+    </section>
+
+    <!-- Questions Container -->
+    <div id="quizWrap" style="display:flex;flex-direction:column;gap:14px;"></div>
+  </main>
+
+  <script src="questions.js"></script>
+  <script src="questions_de2.js"></script>
+  <script src="questions_de3.js"></script>
+  <script src="questions_de4.js"></script>
+  <script src="questions_de5.js"></script>
+  <script src="questions_de6.js"></script>
+  <script src="questions_de7.js"></script>
+  <script src="questions_de8.js"></script>
+  <script>
+    (function () {
+      const DECK_META = [
+        { id: 9,   move: "1", label: "Đòn 1 · Khối rời (connected components)", cls: "m1", tip: "Hình trái 1 khối liền, hình phải 2 hình vuông tách rời nhau (dây chéo không chấm) ⇒ NO (connected components)." },
+        { id: 171, move: "2", label: "Đòn 2 · Tam giác (circuit of length 3)",  cls: "m2", tip: "Hình trái có tam giác (3 chấm nối kín), hình phải không có tam giác nào ⇒ NO (circuit of length 3)." },
+        { id: 544, move: "2", label: "Đòn 2 · Tam giác (circuit of length 3)",  cls: "m2", tip: "Đếm số hình tam giác ở 2 hình bị lệch nhau ⇒ NO (same number of simple circuits of length 3)." },
+        { id: 155, move: "3", label: "Đòn 3 · Cạnh cắt (cut edge)",             cls: "m3", tip: "Hình trái có đúng 1 sợi dây đỏ nối 2 hình vuông (cắt là gãy đôi), hình phải không có ⇒ NO (cut edge)." },
+        { id: 188, move: "4", label: "Đòn 4 · Chấm bậc 2 kề nhau (adjacent)",   cls: "m4", tip: "Hình trái 2 đỉnh bậc 2 nằm KỀ NHAU, hình phải 2 đỉnh bậc 2 nằm ĐỐI DIỆN nhau ⇒ NO." },
+        { id: 294, move: "4", label: "Đòn 4 · Chấm bậc 2 kề bậc 4 (adjacent)",  cls: "m4", tip: "Hình trái mỗi đỉnh bậc 2 đều kề đỉnh bậc 4; hình phải có đỉnh bậc 2 chỉ kề hai đỉnh bậc 3 ⇒ NO (adjacent)." },
+        { id: 460, move: "4", label: "Đòn 4 · Lệch bậc 4 vs bậc 3",             cls: "m4", tip: "G1 có đỉnh bậc 4 còn G2 bậc tối đa là 3 ⇒ (i) sai; còn H1, H2 giống hệt nhau ⇒ chỉ (ii) đúng." },
+        { id: 80,  move: "5", label: "Đòn 5 · YES (Đẳng cấu)",                  cls: "m5", tip: "Kiểm sạch 4 đòn không khác gì ⇒ YES, they are isomorphic!" },
+        { id: 282, move: "5", label: "Đòn 5 · YES (Đẳng cấu)",                  cls: "m5", tip: "Kiểm sạch 4 đòn không khác gì ⇒ YES, they are isomorphic!" },
+        { id: 307, move: "5", label: "Đòn 5 · YES (Đẳng cấu)",                  cls: "m5", tip: "Kiểm sạch 4 đòn không khác gì ⇒ They are isomorphic!" },
+        { id: 310, move: "5", label: "Đòn 5 · YES (Đồ thị có hướng)",           cls: "m5", tip: "Đồ thị có hướng khớp sạch bậc vào/ra và chiều mũi tên ⇒ Yes!" },
+        { id: 592, move: "5", label: "Đòn 5 · YES (Đẳng cấu)",                  cls: "m5", tip: "Cả 2 hình đều khớp sạch cấu trúc 7 đỉnh ⇒ Yes!" },
+        { id: 97,  move: "6", label: "Bonus · Nhận diện K₂,₃",                  cls: "m6", tip: "K₂,₃ có 5 đỉnh (2 đỉnh bậc 3 + 3 đỉnh bậc 2), 6 cạnh, KHÔNG có tam giác ⇒ chỉ hình X thỏa!" },
+        { id: 690, move: "6", label: "Bonus · Chọn hình đẳng cấu",              cls: "m6", tip: "Soi số đỉnh, bậc đỉnh và tam giác của hình đề với 3 hình lựa chọn." }
+      ];
+
+      const allRaw = [
+        ...(window.QUESTIONS || []),
+        ...(window.DE2_QUESTIONS || []),
+        ...(window.DE3_QUESTIONS || []),
+        ...(window.DE4_QUESTIONS || []),
+        ...(window.DE5_QUESTIONS || []),
+        ...(window.DE6_QUESTIONS || []),
+        ...(window.DE7_QUESTIONS || []),
+        ...(window.DE8_QUESTIONS || [])
+      ];
+      const byId = new Map(allRaw.map((q) => [q.id, q]));
+
+      let deck = DECK_META.map((m) => ({ meta: m, q: byId.get(m.id) })).filter((x) => x.q);
+      let activeMove = "all";
+      let testMode = false;
+      let userAns = {};
+
+      const quizWrap = document.getElementById("quizWrap");
+      const scorePill = document.getElementById("scorePill");
+      const toggleTestModeBtn = document.getElementById("toggleTestModeBtn");
+      const toggleTableBtn = document.getElementById("toggleTableBtn");
+      const playbookWrap = document.getElementById("playbookWrap");
+
+      function renderMath(el) {
+        if (typeof window.renderMathInElement === "function") {
+          window.renderMathInElement(el, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "\\[", right: "\\]", display: true },
+              { left: "\\(", right: "\\)", display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      }
+
+      function updateScore() {
+        let answered = 0, correct = 0;
+        deck.forEach(({ q }) => {
+          if (userAns[q.id]) {
+            answered++;
+            if (userAns[q.id] === q.answer) correct++;
+          }
+        });
+        scorePill.textContent = `Đúng: ${correct} / ${answered}`;
+      }
+
+      function render() {
+        let list = deck.filter((item) => activeMove === "all" || item.meta.move === activeMove);
+        quizWrap.innerHTML = list
+          .map(({ meta, q }, idx) => {
+            const picked = userAns[q.id];
+            const optsHtml = Object.entries(q.options || {})
+              .map(([k, v]) => {
+                let cls = "opt-btn";
+                if (picked) {
+                  if (k === q.answer) cls += " correct";
+                  else if (k === picked && picked !== q.answer) cls += " wrong";
+                }
+                return `<button type="button" class="${cls}" data-qid="${q.id}" data-opt="${k}">
+                  <span class="opt-key">${k}</span>
+                  <span>${v}</span>
+                </button>`;
+              })
+              .join("");
+
+            const showSol = !!picked;
+            const hideBadge = testMode && !picked;
+
+            return `
+              <article class="q-card" id="iso-q-${q.id}">
+                <div class="q-head">
+                  <div class="q-title">
+                    <span>#${idx + 1} · Câu ${q.id}</span>
+                    <span class="move-badge ${meta.cls}${hideBadge ? " hidden-tag" : ""}">${meta.label}</span>
+                  </div>
+                  <a class="btn" href="index.html#q${q.id}" target="_blank" style="font-size:12px;">🔗 Mở ở web chính</a>
+                </div>
+                <div class="q-body">${q.q}</div>
+                <div class="opts">${optsHtml}</div>
+                <div class="q-actions">
+                  <button type="button" class="btn btn-warn" data-toggle-sol="${q.id}">${showSol ? "🙈 Ẩn cách soi" : "💡 Xem cách soi & Đáp án"}</button>
+                </div>
+                <div class="sol-box${showSol ? " open" : ""}" id="sol-${q.id}">
+                  <div style="margin-bottom:6px;">
+                    <span class="move-badge ${meta.cls}">${meta.label}</span>
+                    <strong style="margin-left:6px;">Đáp án đúng: ${q.answer}</strong>
+                  </div>
+                  <div style="margin-bottom:6px;"><b>🎯 Mẹo soi nhanh:</b> ${meta.tip}</div>
+                  ${q.cheat ? `<div style="margin-bottom:6px;"><b>⚡ Cheat Lỏ:</b> ${q.cheat}</div>` : ""}
+                  ${q.stepsHtml ? `<div>${q.stepsHtml}</div>` : ""}
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+
+        updateScore();
+        renderMath(quizWrap);
+      }
+
+      quizWrap.addEventListener("click", (e) => {
+        const optBtn = e.target.closest("button[data-qid]");
+        if (optBtn) {
+          const qid = parseInt(optBtn.dataset.qid, 10);
+          const opt = optBtn.dataset.opt;
+          userAns[qid] = opt;
+          render();
+          return;
+        }
+        const solBtn = e.target.closest("button[data-toggle-sol]");
+        if (solBtn) {
+          const qid = solBtn.dataset.toggleSol;
+          const box = document.getElementById("sol-" + qid);
+          if (box) {
+            const open = box.classList.toggle("open");
+            solBtn.textContent = open ? "🙈 Ẩn cách soi" : "💡 Xem cách soi & Đáp án";
+          }
+        }
+      });
+
+      document.getElementById("filterBar").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-move]");
+        if (!btn) return;
+        document.querySelectorAll("#filterBar button[data-move]").forEach((b) => b.classList.remove("btn-active"));
+        btn.classList.add("btn-active");
+        activeMove = btn.dataset.move;
+        render();
+      });
+
+      toggleTestModeBtn.addEventListener("click", () => {
+        testMode = !testMode;
+        toggleTestModeBtn.classList.toggle("btn-active", testMode);
+        toggleTestModeBtn.textContent = testMode ? "🎯 Đang tự test (Đã ẩn Đòn)" : "🎲 Chế độ tự test (Ẩn Đòn)";
+        if (testMode) {
+          // Shuffle deck for realistic test
+          for (let i = deck.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [deck[i], deck[j]] = [deck[j], deck[i]];
+          }
+          userAns = {};
+        } else {
+          deck = DECK_META.map((m) => ({ meta: m, q: byId.get(m.id) })).filter((x) => x.q);
+        }
+        render();
+      });
+
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        userAns = {};
+        render();
+      });
+
+      toggleTableBtn.addEventListener("click", () => {
+        const hidden = playbookWrap.style.display === "none";
+        playbookWrap.style.display = hidden ? "" : "none";
+        toggleTableBtn.textContent = hidden ? "🙈 Ẩn bảng" : "📌 Hiện bảng 5 đòn";
+      });
+
+      const themeBtn = document.getElementById("themeBtn");
+      function applyTheme(dark) {
+        document.body.classList.toggle("dark", dark);
+        themeBtn.textContent = dark ? "☀️ Sáng" : "🌙 Tối";
+      }
+      applyTheme(localStorage.getItem("discrete_math_theme_v1") === "dark");
+      themeBtn.addEventListener("click", () => {
+        const next = !document.body.classList.contains("dark");
+        localStorage.setItem("discrete_math_theme_v1", next ? "dark" : "light");
+        applyTheme(next);
+      });
+
+      render();
+      window.addEventListener("load", () => renderMath(quizWrap));
+    })();
+  </script>
+</body>
+</html>
