@@ -257,51 +257,51 @@
     <!-- 5-Move Playbook -->
     <section class="card">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-        <strong>📌 Bảng 5 Đòn Soi Hình Isomorphic (Tinh lọc từ toàn bộ 800 câu)</strong>
+        <strong>📌 THẦN CHÚ ISOMORPHIC: <span style="color:var(--accent);">KHỐI – TAM – CẮT – KỀ → Không dính thì YES!</span></strong>
         <button class="btn" id="toggleTableBtn" type="button">🙈 Ẩn bảng</button>
       </div>
       <div id="playbookWrap">
         <p style="margin:6px 0 4px;font-size:13px;color:var(--muted);">
-          Nhớ: <b>dây cắt nhau KHÔNG có chấm tròn = KHÔNG nối nhau!</b> · Đọc đáp án trước để soi đúng đòn, sai hết 4 đòn đầu ⇒ chốt <b>Đòn 5 (YES)</b>.
+          <b>Chỉ kiểm đúng 4 đòn dưới đây (ngoài 4 đòn này khỏi kiểm!).</b> Nhớ: dây cắt nhau <b>không có chấm tròn = không dính nhau</b>.
         </p>
         <table class="cheat-table">
           <thead>
             <tr>
               <th>Đòn</th>
-              <th>Đáp án thật trong 800 câu</th>
+              <th>Thần chú &amp; Từ khóa</th>
               <th>Cách soi 5 giây trên hình</th>
               <th>Các câu</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><span class="move-badge m1">Đòn 1</span></td>
-              <td><b>NO — <code>connected components</code></b> (khác số khối rời)</td>
-              <td>1 hình liền 1 khối, hình kia tách thành 2 vòng rời</td>
+              <td><span class="move-badge m1">Đòn 1 · KHỐI</span></td>
+              <td><b>NO — <code>connected components</code></b></td>
+              <td>1 hình liền 1 khối, hình kia tách làm <b>2 mảnh rời</b></td>
               <td>Câu 9</td>
             </tr>
             <tr>
-              <td><span class="move-badge m2">Đòn 2</span></td>
-              <td><b>NO — <code>circuit(s) of length 3</code></b> (lệch tam giác)</td>
-              <td>Đếm số hình tam giác (3 chấm nối kín) xem 2 hình có lệch nhau không</td>
+              <td><span class="move-badge m2">Đòn 2 · TAM</span></td>
+              <td><b>NO — <code>circuit(s) of length 3</code></b></td>
+              <td>Đếm <b>tam giác</b> (3 chấm nối kín) ở 2 hình bị lệch nhau</td>
               <td>Câu 171, 544</td>
             </tr>
             <tr>
-              <td><span class="move-badge m3">Đòn 3</span></td>
-              <td><b>NO — <code>cut edge</code></b> (có cạnh cắt)</td>
-              <td>Hình trái có 1 sợi dây cắt đi là gãy làm 2 mảnh, hình phải không có</td>
+              <td><span class="move-badge m3">Đòn 3 · CẮT</span></td>
+              <td><b>NO — <code>cut edge</code></b></td>
+              <td>1 hình có sợi dây cắt đi là <b>gãy làm 2 mảnh</b>, hình kia không có</td>
               <td>Câu 155</td>
             </tr>
             <tr>
-              <td><span class="move-badge m4">Đòn 4</span></td>
-              <td><b>NO — <code>adjacent</code> / lệch bậc</b> (chấm bậc 2 kề sai chỗ)</td>
-              <td>Soi chấm bậc 2 (2 dây): bên trái kề nhau / kề bậc 4, bên phải thì không</td>
+              <td><span class="move-badge m4">Đòn 4 · KỀ</span></td>
+              <td><b>NO — <code>adjacent</code> / lệch bậc</b></td>
+              <td>Soi chấm <b>bậc 2</b> (2 dây) kề sai hàng xóm (hoặc lệch bậc 4 vs 3)</td>
               <td>Câu 188, 294, 460</td>
             </tr>
             <tr>
-              <td><span class="move-badge m5">Đòn 5</span></td>
+              <td><span class="move-badge m5">Đòn 5 · YES</span></td>
               <td><b>YES — <code>Yes / They are isomorphic</code></b></td>
-              <td>Không dính 4 đòn trên (mọi thứ khớp sạch) ⇒ <b>YES!</b></td>
+              <td>Kiểm 4 đòn <b>KHỐI – TAM – CẮT – KỀ</b> không dính cái nào ⇒ <b>CHỐT YES!</b></td>
               <td>Câu 80, 282, 307, 310, 592</td>
             </tr>
           </tbody>
@@ -338,20 +338,20 @@
   <script>
     (function () {
       const DECK_META = [
-        { id: 9,   move: "1", label: "Đòn 1 · Khối rời (connected components)", cls: "m1", tip: "Hình trái 1 khối liền, hình phải 2 hình vuông tách rời nhau (dây chéo không chấm) ⇒ NO (connected components)." },
-        { id: 171, move: "2", label: "Đòn 2 · Tam giác (circuit of length 3)",  cls: "m2", tip: "Hình trái có tam giác (3 chấm nối kín), hình phải không có tam giác nào ⇒ NO (circuit of length 3)." },
-        { id: 544, move: "2", label: "Đòn 2 · Tam giác (circuit of length 3)",  cls: "m2", tip: "Đếm số hình tam giác ở 2 hình bị lệch nhau ⇒ NO (same number of simple circuits of length 3)." },
-        { id: 155, move: "3", label: "Đòn 3 · Cạnh cắt (cut edge)",             cls: "m3", tip: "Hình trái có đúng 1 sợi dây đỏ nối 2 hình vuông (cắt là gãy đôi), hình phải không có ⇒ NO (cut edge)." },
-        { id: 188, move: "4", label: "Đòn 4 · Chấm bậc 2 kề nhau (adjacent)",   cls: "m4", tip: "Hình trái 2 đỉnh bậc 2 nằm KỀ NHAU, hình phải 2 đỉnh bậc 2 nằm ĐỐI DIỆN nhau ⇒ NO." },
-        { id: 294, move: "4", label: "Đòn 4 · Chấm bậc 2 kề bậc 4 (adjacent)",  cls: "m4", tip: "Hình trái mỗi đỉnh bậc 2 đều kề đỉnh bậc 4; hình phải có đỉnh bậc 2 chỉ kề hai đỉnh bậc 3 ⇒ NO (adjacent)." },
-        { id: 460, move: "4", label: "Đòn 4 · Lệch bậc 4 vs bậc 3",             cls: "m4", tip: "G1 có đỉnh bậc 4 còn G2 bậc tối đa là 3 ⇒ (i) sai; còn H1, H2 giống hệt nhau ⇒ chỉ (ii) đúng." },
-        { id: 80,  move: "5", label: "Đòn 5 · YES (Đẳng cấu)",                  cls: "m5", tip: "Kiểm sạch 4 đòn không khác gì ⇒ YES, they are isomorphic!" },
-        { id: 282, move: "5", label: "Đòn 5 · YES (Đẳng cấu)",                  cls: "m5", tip: "Kiểm sạch 4 đòn không khác gì ⇒ YES, they are isomorphic!" },
-        { id: 307, move: "5", label: "Đòn 5 · YES (Đẳng cấu)",                  cls: "m5", tip: "Kiểm sạch 4 đòn không khác gì ⇒ They are isomorphic!" },
-        { id: 310, move: "5", label: "Đòn 5 · YES (Đồ thị có hướng)",           cls: "m5", tip: "Đồ thị có hướng khớp sạch bậc vào/ra và chiều mũi tên ⇒ Yes!" },
-        { id: 592, move: "5", label: "Đòn 5 · YES (Đẳng cấu)",                  cls: "m5", tip: "Cả 2 hình đều khớp sạch cấu trúc 7 đỉnh ⇒ Yes!" },
-        { id: 97,  move: "6", label: "Bonus · Nhận diện K₂,₃",                  cls: "m6", tip: "K₂,₃ có 5 đỉnh (2 đỉnh bậc 3 + 3 đỉnh bậc 2), 6 cạnh, KHÔNG có tam giác ⇒ chỉ hình X thỏa!" },
-        { id: 690, move: "6", label: "Bonus · Chọn hình đẳng cấu",              cls: "m6", tip: "Soi số đỉnh, bậc đỉnh và tam giác của hình đề với 3 hình lựa chọn." }
+        { id: 9,   move: "1", label: "Đòn 1 · KHỐI (connected components)", cls: "m1", tip: "Dính Đòn 1 (KHỐI): Hình trái liền 1 khối, hình phải tách thành 2 vòng rời nhau ⇒ NO (connected components)." },
+        { id: 171, move: "2", label: "Đòn 2 · TAM (circuit of length 3)",   cls: "m2", tip: "Dính Đòn 2 (TAM): Hình trái có tam giác (3 chấm nối kín), hình phải KHÔNG có tam giác nào ⇒ NO (circuit of length 3)." },
+        { id: 544, move: "2", label: "Đòn 2 · TAM (circuit of length 3)",   cls: "m2", tip: "Dính Đòn 2 (TAM): Đếm số tam giác (3 chấm nối kín) ở 2 hình bị lệch nhau ⇒ NO (same number of simple circuits of length 3)." },
+        { id: 155, move: "3", label: "Đòn 3 · CẮT (cut edge)",              cls: "m3", tip: "Dính Đòn 3 (CẮT): Hình trái có 1 dây đỏ nối 2 hình vuông (cắt là gãy đôi), hình phải không có ⇒ NO (cut edge)." },
+        { id: 188, move: "4", label: "Đòn 4 · KỀ (adjacent)",               cls: "m4", tip: "Dính Đòn 4 (KỀ): Hình trái 2 chấm bậc 2 nằm KỀ NHAU, hình phải 2 chấm bậc 2 nằm ĐỐI DIỆN ⇒ NO." },
+        { id: 294, move: "4", label: "Đòn 4 · KỀ (adjacent)",               cls: "m4", tip: "Dính Đòn 4 (KỀ): Hình trái mỗi chấm bậc 2 đều kề chấm bậc 4; hình phải có chấm bậc 2 chỉ kề bậc 3 ⇒ NO (adjacent)." },
+        { id: 460, move: "4", label: "Đòn 4 · KỀ / Lệch bậc",               cls: "m4", tip: "Dính Đòn 4 (Lệch bậc): G1 có chấm bậc 4, G2 bậc tối đa là 3 ⇒ (i) sai; H1 & H2 không dính đòn nào ⇒ (ii) đúng." },
+        { id: 80,  move: "5", label: "Đòn 5 · YES (Đẳng cấu)",              cls: "m5", tip: "Soi đủ 4 đòn KHỐI – TAM – CẮT – KỀ: không dính cái nào ⇒ CHỐT YES!" },
+        { id: 282, move: "5", label: "Đòn 5 · YES (Đẳng cấu)",              cls: "m5", tip: "Soi đủ 4 đòn KHỐI – TAM – CẮT – KỀ: không dính cái nào ⇒ CHỐT YES!" },
+        { id: 307, move: "5", label: "Đòn 5 · YES (Đẳng cấu)",              cls: "m5", tip: "Soi đủ 4 đòn KHỐI – TAM – CẮT – KỀ: không dính cái nào ⇒ CHỐT YES!" },
+        { id: 310, move: "5", label: "Đòn 5 · YES (Có hướng)",              cls: "m5", tip: "Soi đủ 4 đòn + chiều mũi tên đều khớp sạch ⇒ CHỐT YES!" },
+        { id: 592, move: "5", label: "Đòn 5 · YES (Đẳng cấu)",              cls: "m5", tip: "Soi đủ 4 đòn KHỐI – TAM – CẮT – KỀ: không dính cái nào ⇒ CHỐT YES!" },
+        { id: 97,  move: "6", label: "Bonus · Nhận diện K₂,₃",              cls: "m6", tip: "K₂,₃ có 5 chấm (2 bậc 3 + 3 bậc 2), 6 cạnh, KHÔNG tam giác ⇒ chỉ hình X thỏa!" },
+        { id: 690, move: "6", label: "Bonus · Chọn hình đẳng cấu",          cls: "m6", tip: "Dùng 4 đòn KHỐI – TAM – CẮT – KỀ loại hình sai để chọn đúng hình khớp với đề." }
       ];
 
       const allRaw = [
