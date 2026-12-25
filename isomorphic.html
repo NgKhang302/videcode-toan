@@ -284,7 +284,7 @@
               <td><span class="move-badge m2">Đòn 2 · TAM</span></td>
               <td><b>NO — <code>circuit(s) of length 3</code></b></td>
               <td>Đếm <b>tam giác</b> (3 chấm nối kín) ở 2 hình bị lệch nhau</td>
-              <td>Câu 171, 544</td>
+              <td>Câu 171, 188, 544</td>
             </tr>
             <tr>
               <td><span class="move-badge m3">Đòn 3 · CẮT</span></td>
@@ -296,7 +296,7 @@
               <td><span class="move-badge m4">Đòn 4 · KỀ</span></td>
               <td><b>NO — <code>adjacent</code> / lệch bậc</b></td>
               <td>Soi chấm <b>bậc 2</b> (2 dây) kề sai hàng xóm (hoặc lệch bậc 4 vs 3)</td>
-              <td>Câu 188, 294, 460</td>
+              <td>Câu 294, 460</td>
             </tr>
             <tr>
               <td><span class="move-badge m5">Đòn 5 · YES</span></td>
@@ -314,9 +314,9 @@
       <div class="filter-bar" id="filterBar">
         <button class="btn btn-active" data-move="all" type="button">Tất cả (14)</button>
         <button class="btn" data-move="1" type="button">Đòn 1: Khối rời (1)</button>
-        <button class="btn" data-move="2" type="button">Đòn 2: Tam giác (2)</button>
+        <button class="btn" data-move="2" type="button">Đòn 2: Tam giác (3)</button>
         <button class="btn" data-move="3" type="button">Đòn 3: Cạnh cắt (1)</button>
-        <button class="btn" data-move="4" type="button">Đòn 4: Bậc / Kề (3)</button>
+        <button class="btn" data-move="4" type="button">Đòn 4: Bậc / Kề (2)</button>
         <button class="btn" data-move="5" type="button">Đòn 5: YES (5)</button>
         <button class="btn" data-move="6" type="button">Bonus K₂,₃ / chọn hình (2)</button>
         <span class="score-pill" id="scorePill">Đúng: 0 / 0</span>
@@ -342,7 +342,7 @@
         { id: 171, move: "2", label: "Đòn 2 · TAM (circuit of length 3)",   cls: "m2", tip: "Dính Đòn 2 (TAM): Hình trái có tam giác (3 chấm nối kín), hình phải KHÔNG có tam giác nào ⇒ NO (circuit of length 3)." },
         { id: 544, move: "2", label: "Đòn 2 · TAM (circuit of length 3)",   cls: "m2", tip: "Dính Đòn 2 (TAM): Đếm số tam giác (3 chấm nối kín) ở 2 hình bị lệch nhau ⇒ NO (same number of simple circuits of length 3)." },
         { id: 155, move: "3", label: "Đòn 3 · CẮT (cut edge)",              cls: "m3", tip: "Dính Đòn 3 (CẮT): Hình trái có 1 dây đỏ nối 2 hình vuông (cắt là gãy đôi), hình phải không có ⇒ NO (cut edge)." },
-        { id: 188, move: "4", label: "Đòn 4 · KỀ (adjacent)",               cls: "m4", tip: "Dính Đòn 4 (KỀ): Hình trái 2 chấm bậc 2 nằm KỀ NHAU, hình phải 2 chấm bậc 2 nằm ĐỐI DIỆN ⇒ NO." },
+        { id: 188, move: "2", label: "Đòn 2 · TAM (3 vs 2) + Đòn 4 · KỀ",   cls: "m2", tip: "Dính ngay Đòn 2 (TAM): Hình trái có 3 tam giác (1,2,3), hình phải chỉ có 2 tam giác (1,2) ⇒ NO! (Đồng thời 2 chấm bậc 2 cũng lệch: kề nhau vs đối diện)." },
         { id: 294, move: "4", label: "Đòn 4 · KỀ (adjacent)",               cls: "m4", tip: "Dính Đòn 4 (KỀ): Hình trái mỗi chấm bậc 2 đều kề chấm bậc 4; hình phải có chấm bậc 2 chỉ kề bậc 3 ⇒ NO (adjacent)." },
         { id: 460, move: "4", label: "Đòn 4 · KỀ / Lệch bậc",               cls: "m4", tip: "Dính Đòn 4 (Lệch bậc): G1 có chấm bậc 4, G2 bậc tối đa là 3 ⇒ (i) sai; H1 & H2 không dính đòn nào ⇒ (ii) đúng." },
         { id: 80,  move: "5", label: "Đòn 5 · YES (Đẳng cấu)",              cls: "m5", tip: "Soi đủ 4 đòn KHỐI – TAM – CẮT – KỀ: không dính cái nào ⇒ CHỐT YES!" },
@@ -490,18 +490,28 @@
           return wrap(s0 + s1);
         }
 
-        // Đòn 4: Câu 188 (2 chấm bậc 2 kề nhau vs đối diện)
+        // Đòn 2 (TAM) + Đòn 4 (KỀ): Câu 188 (3 tam giác vs 2 tam giác + 2 chấm bậc 2 kề nhau vs đối diện)
         if (q.id === 188 && svgs.length >= 2) {
           const s0 = addToSvg(svgs[0], `
-            <line x1="120" y1="22" x2="153" y2="75" stroke="#9333ea" stroke-width="4"/>
+            <polygon points="87,75 22,75 55,22" fill="rgba(220,38,38,0.18)" stroke="#dc2626" stroke-width="2"/>
+            <polygon points="87,75 22,75 55,128" fill="rgba(220,38,38,0.18)" stroke="#dc2626" stroke-width="2"/>
+            <polygon points="87,75 55,128 120,128" fill="rgba(220,38,38,0.18)" stroke="#dc2626" stroke-width="2"/>
+            <text x="54" y="57" text-anchor="middle" font-size="10" font-weight="800" fill="#b91c1c">1</text>
+            <text x="54" y="96" text-anchor="middle" font-size="10" font-weight="800" fill="#b91c1c">2</text>
+            <text x="87" y="114" text-anchor="middle" font-size="10" font-weight="800" fill="#b91c1c">3</text>
+            <line x1="120" y1="22" x2="153" y2="75" stroke="#9333ea" stroke-width="3.5"/>
             ${dot(120, 22, "2", "#9333ea", "#6b21a8")}
             ${dot(153, 75, "2", "#9333ea", "#6b21a8")}
-            <text x="87" y="145" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7e22ce">2 chấm bậc 2 KỀ NHAU</text>
+            <text x="87" y="145" text-anchor="middle" font-size="10" font-weight="800" fill="#dc2626">3 tam giác · 2 bậc 2 KỀ</text>
           `);
           const s1 = addToSvg(svgs[1], `
-            ${dot(120, 22, "2", "#dc2626", "#991b1b")}
-            ${dot(55, 128, "2", "#dc2626", "#991b1b")}
-            <text x="87" y="145" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">2 chấm bậc 2 ĐỐI DIỆN</text>
+            <polygon points="87,75 22,75 55,22" fill="rgba(37,99,235,0.18)" stroke="#2563eb" stroke-width="2"/>
+            <polygon points="87,75 153,75 120,128" fill="rgba(37,99,235,0.18)" stroke="#2563eb" stroke-width="2"/>
+            <text x="54" y="57" text-anchor="middle" font-size="10" font-weight="800" fill="#1d4ed8">1</text>
+            <text x="120" y="96" text-anchor="middle" font-size="10" font-weight="800" fill="#1d4ed8">2</text>
+            ${dot(120, 22, "2", "#9333ea", "#6b21a8")}
+            ${dot(55, 128, "2", "#9333ea", "#6b21a8")}
+            <text x="87" y="145" text-anchor="middle" font-size="10" font-weight="800" fill="#2563eb">2 tam giác · 2 bậc 2 ĐỐI</text>
           `);
           return wrap(s0 + s1);
         }
