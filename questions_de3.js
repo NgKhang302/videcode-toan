@@ -257,7 +257,7 @@ window.DE3_QUESTIONS = [
     "codeNote": "Dạng mới — Tìm phần tử thứ n của dãy khối tăng dần",
     "chapterTitle": "Chương 2 - Tập hợp &amp; Hàm (<em>Sequences</em>)",
     "topic": "Tìm phần tử \\(a_{100}\\) và \\(a_{201}\\) của dãy số nhị phân theo quy luật độ dài khối.",
-    "cheat": "Dãy gồm: 1 số <code>1</code>, 2 số <code>0</code>, 3 số <code>1</code>, 4 số <code>0</code>... Khối thứ \\(k\\) kết thúc ở vị trí \\(S_k = \\frac{k(k+1)}{2}\\). Với 100: \\(S_{13}=91 &lt; 100 \\le S_{14}=105\\) (khối <strong>14 chẵn</strong> \\(\\to\\) số <strong><code>0</code></strong>). Với 201: \\(S_{19}=190 &lt; 201 \\le S_{20}=210\\) (khối <strong>20 chẵn</strong> \\(\\to\\) số <strong><code>0</code></strong>) \\(\\implies\\) <strong><code>0 and 0</code></strong> \\(\\implies\\) <strong>Chọn A</strong>!",
+    "cheat": "<strong>Casio <kbd class=\"casio-key\">SHIFT SOLVE</kbd> 5 giây:</strong> Nhóm <strong>lẻ → <code>1</code></strong>, nhóm <strong>chẵn → <code>0</code></strong>.<br>• Nhập <code>X(X+1) ÷ 2 = 100</code> → <code>SHIFT SOLVE</code> ra <code>13.65</code> → làm tròn lên = nhóm <strong>14 (chẵn → <code>0</code>)</strong>.<br>• Sửa thành <code>= 201</code> → <code>SHIFT SOLVE</code> ra <code>19.55</code> → làm tròn lên = nhóm <strong>20 (chẵn → <code>0</code>)</strong>.<br>⇒ <strong><code>0 and 0</code></strong> ⇒ <strong>Chọn A</strong>!",
     "q": "<p>Let \\(a_1, a_2, \\dots\\) be the <span class='kw' data-k='1'>sequence</span> <code>1, 0, 0, 1, 1, 1, 0, 0, 0, 0, ...</code>. Find \\(a_{100}\\) and \\(a_{201}\\).</p>",
     "viQ": "<p>Cho <span class='kw' data-k='1'>dãy số</span> \\(a_1, a_2, \\dots\\) là <code>1, 0, 0, 1, 1, 1, 0, 0, 0, 0, ...</code>. Tìm \\(a_{100}\\) và \\(a_{201}\\).</p>",
     "options": {
