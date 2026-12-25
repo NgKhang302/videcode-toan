@@ -574,7 +574,7 @@ window.DE3_QUESTIONS = [
     "codeNote": "Cùng khuôn với Câu 26, 40, 128, 151, 193",
     "chapterTitle": "Chương 3 - Thuật toán &amp; Độ phức tạp (<em>Algorithms</em>)",
     "topic": "So sánh tốc độ tăng Big-O giữa \\(x^2 \\log x\\) và \\(x \\log(x^4)\\).",
-    "cheat": "Rút gọn <code>g(x) = x log(x⁴) = 4x log x</code> (chỉ bậc 1 nhân log!), còn <code>f(x) = x² log x</code> (bậc 2 nhân log!). Bậc 1 nhỏ hơn bậc 2 nên <strong><code>g(x) = O(f(x))</code></strong> đúng \\(\\implies\\) <strong>(ii)</strong> \\(\\implies\\) <strong>Chọn B</strong>!",
+    "cheat": "<strong>Casio fx-580VN X (<kbd class=\"casio-key\">MENU 1</kbd>) bấm y hệt đề bằng <kbd class=\"casio-key\">CALC</kbd> <code>1000</code>:</strong><br>• <code>X² log(X)</code> → <strong><code>3,000,000</code></strong> (TO) · <code>X log(X^4)</code> → <strong><code>12,000</code></strong> (NHỎ)<br>• Nhớ: <strong><code>Nhỏ = O(To)</code></strong> ⇒ <strong><code>g(x) = O(f(x))</code></strong> đúng (<strong>(ii)</strong>) ⇒ <strong>Chọn B</strong>!",
     "q": "<p>Let \\(f(x) = x^2 \\log(x)\\) and \\(g(x) = x \\log(x^4)\\). Choose the <span class='kw' data-k='1'>correct statements</span>:</p><p>(i) \\(f(x) = O(g(x))\\)<br>(ii) \\(g(x) = O(f(x))\\)</p>",
     "viQ": "<p>Cho \\(f(x) = x^2 \\log(x)\\) và \\(g(x) = x \\log(x^4)\\). Chọn các <span class='kw' data-k='1'>phát biểu đúng</span>:</p><p>(i) \\(f(x) = O(g(x))\\)<br>(ii) \\(g(x) = O(f(x))\\)</p>",
     "options": {
