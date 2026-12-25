@@ -524,7 +524,7 @@ window.DE3_QUESTIONS = [
     "codeNote": "Dạng mới — Đếm xâu nhị phân chứa hai số 1 liên tiếp",
     "chapterTitle": "Chương 8 - Hệ thức truy hồi (<em>Recurrence Relations</em>)",
     "topic": "Đếm xâu nhị phân độ dài 5 chứa ít nhất hai bit 1 đứng cạnh nhau.",
-    "cheat": "Dùng phần bù: Tổng xâu = \\(2^5 = 32\\). Số xâu <em>không</em> có hai số 1 cạnh nhau tuân theo dãy Fibonacci: <code>b_1=2, b_2=3, b_3=5, b_4=8, b_5=13</code>. Lấy \\(32 - 13 = \\mathbf{19}\\)! <strong>Cheat Lỏ:</strong> <em>\"Độ dài 5 chứa <code>11</code> = <code>2^5 - Fib(n+2) = 32 - 13 = 19</code>!\"</em>",
+    "cheat": "<strong>Cách trượt cặp <code>11</code> trực tiếp qua 5 ô (trước <code>11</code> bắt buộc là <code>0</code>):</strong><br>• <code>11 _ _ _</code> = 2³ = <strong>8</strong> · <code>011 _ _</code> = 2² = <strong>4</strong> · <code>_ 011 _</code> = 2² = <strong>4</strong> · <code>_ _ 011</code> (2 ô đầu bỏ 11) = <strong>3</strong><br>⇒ Cộng lại: <code>8 + 4 + 4 + 3 = </code><strong><code>19</code></strong>! <em>(Hoặc dãy <code>2, 3, 5, 8, 13</code> → <code>2⁵ - 13 = 19</code>)</em> ⇒ <strong>Chọn B</strong>!",
     "q": "<p>How many <span class='kw' data-k='1'>binary strings</span> of <span class='kw' data-k='2'>length 5</span> that <span class='kw' data-k='3'>contain two consecutive 1s</span>?</p>",
     "viQ": "<p>Có bao nhiêu <span class='kw' data-k='1'>xâu nhị phân</span> có <span class='kw' data-k='2'>độ dài 5</span> <span class='kw' data-k='3'>chứa hai số 1 liên tiếp</span>?</p>",
     "options": {
