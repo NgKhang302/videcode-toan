@@ -401,36 +401,63 @@
         scorePill.textContent = `Đúng: ${correct} / ${answered}`;
       }
 
-      // Inject crisp color-coded annotations DIRECTLY on top of each question's original SVGs
+      // Inject crisp color-coded annotations DIRECTLY on top of EVERY question's original SVGs
       function buildOverlayHtml(q, meta) {
         const svgs = (q.q || "").match(/<svg[\s\S]*?<\/svg>/gi) || [];
         const addToSvg = (svgStr, extra) => svgStr ? svgStr.replace(/<\/svg>/i, extra + "</svg>") : "";
+        const wrap = (inner) => `<div class="svg-wrap" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0;">${inner}</div>`;
+        const dot = (x, y, txt, bg, bd, fg = "#fff") =>
+          `<circle cx="${x}" cy="${y}" r="8.5" fill="${bg}" stroke="${bd}" stroke-width="1.8"/><text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="9.5" font-weight="800" fill="${fg}">${txt}</text>`;
 
+        // Đòn 1: Câu 9 (1 khối liền vs 2 khối rời)
+        if (q.id === 9) {
+          return wrap(`
+            <svg width="170" height="100" viewBox="0 0 170 100" style="background:#fff;border:1px solid #cbd5e1;border-radius:8px;">
+              <rect x="20" y="14" width="130" height="52" rx="10" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="2.2"/>
+              <text x="85" y="44" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">1 KHỐI LIỀN</text>
+              <text x="85" y="86" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">Hình trái (1 component)</text>
+            </svg>
+            <svg width="170" height="100" viewBox="0 0 170 100" style="background:#fff;border:1px solid #cbd5e1;border-radius:8px;">
+              <rect x="14" y="14" width="60" height="52" rx="8" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="2.2"/>
+              <rect x="96" y="14" width="60" height="52" rx="8" fill="rgba(220,38,38,0.14)" stroke="#dc2626" stroke-width="2.2"/>
+              <text x="44" y="44" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8">Khối 1</text>
+              <text x="126" y="44" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">Khối 2</text>
+              <text x="85" y="86" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">Tách 2 khối rời ⇒ NO!</text>
+            </svg>
+          `);
+        }
+
+        // Đòn 2: Câu 171 (2 tam giác vs 0 tam giác)
         if (q.id === 171 && svgs.length >= 2) {
           const s0 = addToSvg(svgs[0], `
             <polygon points="20,70 68,20 68,120" fill="rgba(220,38,38,0.22)" stroke="#dc2626" stroke-width="2.8"/>
             <polygon points="180,70 132,20 132,120" fill="rgba(220,38,38,0.22)" stroke="#dc2626" stroke-width="2.8"/>
-            <text x="100" y="14" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">CÓ 2 TAM GIÁC ĐỎ</text>
+            <text x="100" y="13" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">CÓ 2 TAM GIÁC ĐỎ</text>
           `);
           const s1 = addToSvg(svgs[1], `
-            <text x="100" y="14" text-anchor="middle" font-size="11" font-weight="800" fill="#2563eb">0 TAM GIÁC (chỉ có tứ giác)</text>
+            <text x="100" y="13" text-anchor="middle" font-size="11" font-weight="800" fill="#2563eb">0 TAM GIÁC (chỉ có vòng 4)</text>
           `);
-          return `<div class="svg-wrap" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:8px 0;">${s0}${s1}</div>`;
+          return wrap(s0 + s1);
         }
 
+        // Đòn 2: Câu 544 (8 tam giác vs 4 tam giác)
         if (q.id === 544 && svgs.length >= 2) {
           const s0 = addToSvg(svgs[0], `
-            <polygon points="48,14 88,14 118,44" fill="rgba(220,38,38,0.24)" stroke="#dc2626" stroke-width="2.4"/>
-            <polygon points="88,14 118,44 118,84" fill="rgba(220,38,38,0.16)" stroke="#dc2626" stroke-width="2"/>
-            <text x="68" y="131" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">CÓ 8 TAM GIÁC</text>
+            <polygon points="48,14 88,14 118,44" fill="rgba(220,38,38,0.22)" stroke="#dc2626" stroke-width="2"/>
+            <polygon points="88,14 118,44 118,84" fill="rgba(220,38,38,0.16)" stroke="#dc2626" stroke-width="1.8"/>
+            <polygon points="48,114 88,114 18,84" fill="rgba(220,38,38,0.22)" stroke="#dc2626" stroke-width="2"/>
+            <polygon points="18,44 18,84 48,14" fill="rgba(220,38,38,0.16)" stroke="#dc2626" stroke-width="1.8"/>
+            <text x="68" y="131" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">8 TAM GIÁC QUANH VIỀN</text>
           `);
           const s1 = addToSvg(svgs[1], `
-            <polygon points="48,14 88,14 18,44" fill="rgba(37,99,235,0.22)" stroke="#2563eb" stroke-width="2.2"/>
-            <text x="68" y="131" text-anchor="middle" font-size="10.5" font-weight="800" fill="#2563eb">CHỈ CÓ 4 TAM GIÁC (LỆCH!)</text>
+            <polygon points="48,14 88,14 18,44" fill="rgba(37,99,235,0.24)" stroke="#2563eb" stroke-width="2"/>
+            <polygon points="48,114 88,114 18,84" fill="rgba(37,99,235,0.24)" stroke="#2563eb" stroke-width="2"/>
+            <text x="68" y="131" text-anchor="middle" font-size="10.5" font-weight="800" fill="#2563eb">CHỈ 4 TAM GIÁC (LỆCH!)</text>
           `);
-          return `<div class="svg-wrap" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:8px 0;">${s0}${s1}</div>`;
+          return wrap(s0 + s1);
         }
 
+        // Đòn 3: Câu 155 (Cut edge đỏ)
         if (q.id === 155 && svgs.length >= 2) {
           const s0 = addToSvg(svgs[0], `
             <ellipse cx="30" cy="87" rx="14" ry="34" fill="rgba(220,38,38,0.16)" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="4,3"/>
@@ -440,84 +467,169 @@
           const s1 = addToSvg(svgs[1], `
             <text x="100" y="165" text-anchor="middle" font-size="10.5" font-weight="800" fill="#2563eb">KHÔNG CÓ CẠNH CẮT</text>
           `);
-          return `<div class="svg-wrap" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:8px 0;">${s0}${s1}</div>`;
+          return wrap(s0 + s1);
         }
 
+        // Đòn 4: Câu 188 (2 chấm bậc 2 kề nhau vs đối diện)
         if (q.id === 188 && svgs.length >= 2) {
           const s0 = addToSvg(svgs[0], `
             <line x1="120" y1="22" x2="153" y2="75" stroke="#9333ea" stroke-width="4"/>
-            <circle cx="120" cy="22" r="9" fill="rgba(147,51,234,0.2)" stroke="#9333ea" stroke-width="2.4"/>
-            <circle cx="153" cy="75" r="9" fill="rgba(147,51,234,0.2)" stroke="#9333ea" stroke-width="2.4"/>
+            ${dot(120, 22, "2", "#9333ea", "#6b21a8")}
+            ${dot(153, 75, "2", "#9333ea", "#6b21a8")}
             <text x="87" y="145" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7e22ce">2 chấm bậc 2 KỀ NHAU</text>
           `);
           const s1 = addToSvg(svgs[1], `
-            <circle cx="120" cy="22" r="9" fill="rgba(220,38,38,0.2)" stroke="#dc2626" stroke-width="2.4"/>
-            <circle cx="55" cy="128" r="9" fill="rgba(220,38,38,0.2)" stroke="#dc2626" stroke-width="2.4"/>
+            ${dot(120, 22, "2", "#dc2626", "#991b1b")}
+            ${dot(55, 128, "2", "#dc2626", "#991b1b")}
             <text x="87" y="145" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">2 chấm bậc 2 ĐỐI DIỆN</text>
           `);
-          return `<div class="svg-wrap" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:8px 0;">${s0}${s1}</div>`;
+          return wrap(s0 + s1);
         }
 
+        // Đòn 4: Câu 294 (chấm bậc 2 kề bậc 4 vs không kề bậc 4)
         if (q.id === 294 && svgs.length >= 2) {
           const s0 = addToSvg(svgs[0], `
             <line x1="18" y1="70" x2="62" y2="20" stroke="#9333ea" stroke-width="3.5"/>
             <line x1="172" y1="70" x2="128" y2="120" stroke="#9333ea" stroke-width="3.5"/>
-            <circle cx="18" cy="70" r="8" fill="rgba(147,51,234,0.22)" stroke="#9333ea" stroke-width="2.2"/>
-            <circle cx="172" cy="70" r="8" fill="rgba(147,51,234,0.22)" stroke="#9333ea" stroke-width="2.2"/>
-            <text x="95" y="135" text-anchor="middle" font-size="10" font-weight="800" fill="#7e22ce">Cả 2 chấm bậc 2 ĐỀU nối bậc 4 (đỏ)</text>
+            ${dot(18, 70, "2", "#9333ea", "#6b21a8")}
+            ${dot(172, 70, "2", "#9333ea", "#6b21a8")}
+            ${dot(62, 20, "4", "#dc2626", "#991b1b")}
+            ${dot(128, 120, "4", "#dc2626", "#991b1b")}
+            <text x="95" y="135" text-anchor="middle" font-size="10" font-weight="800" fill="#7e22ce">Cả 2 chấm bậc 2 đều nối bậc 4</text>
           `);
           const s1 = addToSvg(svgs[1], `
-            <circle cx="18" cy="70" r="9" fill="rgba(220,38,38,0.22)" stroke="#dc2626" stroke-width="2.4"/>
-            <text x="95" y="135" text-anchor="middle" font-size="10" font-weight="800" fill="#dc2626">Chấm bậc 2 trái KHÔNG nối bậc 4!</text>
+            ${dot(18, 70, "2", "#dc2626", "#991b1b")}
+            ${dot(128, 20, "4", "#2563eb", "#1d4ed8")}
+            ${dot(128, 120, "4", "#2563eb", "#1d4ed8")}
+            <text x="95" y="135" text-anchor="middle" font-size="10" font-weight="800" fill="#dc2626">Bậc 2 bên trái KHÔNG nối bậc 4!</text>
           `);
-          return `<div class="svg-wrap" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:8px 0;">${s0}${s1}</div>`;
+          return wrap(s0 + s1);
         }
 
-        if (q.id === 460 && svgs.length >= 2) {
+        // Đòn 4: Câu 460 (ĐỦ CẢ 4 HÌNH G1, G2, H1, H2)
+        if (q.id === 460 && svgs.length >= 4) {
           const s0 = addToSvg(svgs[0], `
-            <circle cx="22" cy="58" r="10" fill="rgba(220,38,38,0.22)" stroke="#dc2626" stroke-width="2.4"/>
-            <text x="72" y="14" text-anchor="middle" font-size="10" font-weight="800" fill="#dc2626">G1 có đỉnh BẬC 4</text>
+            ${dot(22, 58, "4", "#dc2626", "#991b1b")}
+            <text x="72" y="12" text-anchor="middle" font-size="9.5" font-weight="800" fill="#dc2626">Có bậc 4</text>
           `);
           const s1 = addToSvg(svgs[1], `
-            <text x="72" y="14" text-anchor="middle" font-size="10" font-weight="800" fill="#2563eb">G2 max BẬC 3 ⇒ (i) SAI</text>
+            <text x="72" y="12" text-anchor="middle" font-size="9.5" font-weight="800" fill="#dc2626">Max bậc 3 ⇒ (i) SAI</text>
           `);
-          return `<div class="svg-wrap" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:8px 0;">${s0}${s1}</div>`;
+          const s2 = addToSvg(svgs[2], `
+            ${dot(24, 106, "3", "#059669", "#047857")}
+            ${dot(120, 16, "3", "#059669", "#047857")}
+            <text x="72" y="12" text-anchor="middle" font-size="9.5" font-weight="800" fill="#047857">2 đỉnh bậc 3 ✅</text>
+          `);
+          const s3 = addToSvg(svgs[3], `
+            ${dot(24, 106, "3", "#059669", "#047857")}
+            ${dot(120, 16, "3", "#059669", "#047857")}
+            <text x="72" y="12" text-anchor="middle" font-size="9.5" font-weight="800" fill="#047857">Khớp H1 ⇒ (ii) ĐÚNG</text>
+          `);
+          return wrap(s0 + s1 + s2 + s3);
         }
 
-        if (q.id === 9) {
-          return `<div class="svg-wrap" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:8px 0;">
-            <svg width="160" height="90" viewBox="0 0 160 90" style="background:#fff;border:1px solid #cbd5e1;border-radius:8px;">
-              <rect x="24" y="14" width="112" height="46" rx="10" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="2.2"/>
-              <text x="80" y="42" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">1 KHỐI LIỀN</text>
-              <text x="80" y="78" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">Hình trái</text>
-            </svg>
-            <svg width="160" height="90" viewBox="0 0 160 90" style="background:#fff;border:1px solid #cbd5e1;border-radius:8px;">
-              <rect x="14" y="14" width="56" height="46" rx="8" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="2.2"/>
-              <rect x="90" y="14" width="56" height="46" rx="8" fill="rgba(220,38,38,0.14)" stroke="#dc2626" stroke-width="2.2"/>
-              <text x="42" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8">Khối 1</text>
-              <text x="118" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">Khối 2</text>
-              <text x="80" y="78" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">Tách 2 khối rời ⇒ NO!</text>
-            </svg>
-          </div>`;
+        // Đòn 5 (YES): Câu 80 (Đánh số khớp 5 đỉnh của bánh xe W4)
+        if (q.id === 80 && svgs.length >= 1) {
+          const s0 = addToSvg(svgs[0], `
+            ${dot(30, 108, "O", "#dc2626", "#991b1b")}
+            ${dot(30, 22, "1", "#2563eb", "#1d4ed8")}
+            ${dot(130, 22, "2", "#2563eb", "#1d4ed8")}
+            ${dot(130, 108, "3", "#2563eb", "#1d4ed8")}
+            ${dot(80, 155, "4", "#2563eb", "#1d4ed8")}
+            ${dot(275, 85, "O", "#dc2626", "#991b1b")}
+            ${dot(220, 30, "1", "#2563eb", "#1d4ed8")}
+            ${dot(330, 30, "2", "#2563eb", "#1d4ed8")}
+            ${dot(330, 140, "3", "#2563eb", "#1d4ed8")}
+            ${dot(220, 140, "4", "#2563eb", "#1d4ed8")}
+            <text x="182" y="170" text-anchor="middle" font-size="11" font-weight="800" fill="#047857">Cả 2 đều là bánh xe W₄ (tâm O bậc 4 + vòng 1-2-3-4) ⇒ YES ✅</text>
+          `);
+          return wrap(s0);
         }
 
+        // Đòn 5 (YES): Câu 282 (Đánh số khớp 5 đỉnh: 1 đỉnh bậc 2 tím + 4 đỉnh bậc 3 xanh)
+        if (q.id === 282 && svgs.length >= 2) {
+          const s0 = addToSvg(svgs[0], `
+            ${dot(132, 20, "1", "#9333ea", "#6b21a8")}
+            ${dot(28, 20, "2", "#2563eb", "#1d4ed8")}
+            ${dot(132, 108, "3", "#2563eb", "#1d4ed8")}
+            ${dot(28, 108, "4", "#059669", "#047857")}
+            ${dot(80, 155, "5", "#059669", "#047857")}
+            <text x="80" y="171" text-anchor="middle" font-size="10" font-weight="800" fill="#047857">Đỉnh 1 (bậc 2) + 2,3,4,5 (bậc 3)</text>
+          `);
+          const s1 = addToSvg(svgs[1], `
+            ${dot(68, 88, "1", "#9333ea", "#6b21a8")}
+            ${dot(28, 25, "2", "#2563eb", "#1d4ed8")}
+            ${dot(132, 145, "3", "#2563eb", "#1d4ed8")}
+            ${dot(28, 145, "4", "#059669", "#047857")}
+            ${dot(132, 25, "5", "#059669", "#047857")}
+            <text x="80" y="171" text-anchor="middle" font-size="10" font-weight="800" fill="#047857">Khớp từng dây 1..5 ⇒ YES ✅</text>
+          `);
+          return wrap(s0 + s1);
+        }
+
+        // Đòn 5 (YES): Câu 307 (2 tam giác Xanh & Cam nối nhau bởi 3 cạnh)
+        if (q.id === 307 && svgs.length >= 2) {
+          const s0 = addToSvg(svgs[0], `
+            <polygon points="20,18 20,98 72,58" fill="rgba(37,99,235,0.2)" stroke="#2563eb" stroke-width="2.6"/>
+            <polygon points="190,18 190,98 138,58" fill="rgba(245,158,11,0.22)" stroke="#d97706" stroke-width="2.6"/>
+            <text x="105" y="110" text-anchor="middle" font-size="10" font-weight="800" fill="#047857">Tam giác Xanh + Cam nối 3 dây</text>
+          `);
+          const s1 = addToSvg(svgs[1], `
+            <polygon points="75,14 20,90 130,90" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="2.6"/>
+            <polygon points="75,44 50,78 100,78" fill="rgba(245,158,11,0.25)" stroke="#d97706" stroke-width="2.6"/>
+            <text x="75" y="102" text-anchor="middle" font-size="9.5" font-weight="800" fill="#047857">Y hệt lăng trụ ⇒ YES ✅</text>
+          `);
+          return wrap(s0 + s1);
+        }
+
+        // Đòn 5 (YES): Câu 310 (Đồ thị có hướng — giữ 2 hình gốc + dán nhãn khớp)
+        if (q.id === 310 && svgs.length >= 2) {
+          const s0 = addToSvg(svgs[0], `<text x="100" y="140" text-anchor="middle" font-size="10.5" font-weight="800" fill="#047857">Hình 1: Khớp bậc (vào, ra) ✅</text>`);
+          const s1 = addToSvg(svgs[1], `<text x="100" y="140" text-anchor="middle" font-size="10.5" font-weight="800" fill="#047857">Hình 2: Cùng chiều mũi tên ⇒ YES ✅</text>`);
+          return wrap(s0 + s1);
+        }
+
+        // Đòn 5 (YES): Câu 592 (Giữ 2 hình gốc có sẵn nhãn A..G và 1..7 + nhãn khớp)
+        if (q.id === 592 && svgs.length >= 2) {
+          const s0 = addToSvg(svgs[0], `<text x="82" y="140" text-anchor="middle" font-size="10" font-weight="800" fill="#047857">7 đỉnh khớp bậc &amp; tam giác ✅</text>`);
+          const s1 = addToSvg(svgs[1], `<text x="75" y="140" text-anchor="middle" font-size="10" font-weight="800" fill="#047857">Đẳng cấu ⇒ YES ✅</text>`);
+          return wrap(s0 + s1);
+        }
+
+        // Bonus: Câu 97 (K2,3)
         if (q.id === 97 && svgs.length >= 1) {
           const s0 = addToSvg(svgs[0], `
-            <circle cx="28" cy="85" r="9" fill="rgba(220,38,38,0.22)" stroke="#dc2626" stroke-width="2.4"/>
-            <circle cx="152" cy="85" r="9" fill="rgba(220,38,38,0.22)" stroke="#dc2626" stroke-width="2.4"/>
-            <circle cx="90" cy="22" r="8" fill="rgba(37,99,235,0.2)" stroke="#2563eb" stroke-width="2"/>
-            <circle cx="90" cy="85" r="8" fill="rgba(37,99,235,0.2)" stroke="#2563eb" stroke-width="2"/>
-            <circle cx="90" cy="148" r="8" fill="rgba(37,99,235,0.2)" stroke="#2563eb" stroke-width="2"/>
+            ${dot(28, 85, "3", "#dc2626", "#991b1b")}
+            ${dot(152, 85, "3", "#dc2626", "#991b1b")}
+            ${dot(90, 22, "2", "#2563eb", "#1d4ed8")}
+            ${dot(90, 85, "2", "#2563eb", "#1d4ed8")}
+            ${dot(90, 148, "2", "#2563eb", "#1d4ed8")}
             <text x="90" y="178" text-anchor="middle" font-size="10.5" font-weight="800" fill="#047857">X = 2 đỏ (bậc 3) + 3 xanh (bậc 2) = K₂,₃ ✅</text>
+            <text x="285" y="178" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">Y có tam giác ⇒ LOẠI ❌</text>
           `);
-          return `<div class="svg-wrap" style="margin:8px 0;">${s0}</div>`;
+          return wrap(s0);
         }
 
-        if (meta.move === "5") {
-          return `<div style="margin:8px 0;padding:8px 11px;border-radius:8px;background:var(--success-soft);color:var(--success);font-weight:700;font-size:13px;">
-            ✅ Đòn 1 (KHỐI): Giống &nbsp;·&nbsp; ✅ Đòn 2 (TAM): Giống &nbsp;·&nbsp; ✅ Đòn 3 (CẮT): Giống &nbsp;·&nbsp; ✅ Đòn 4 (KỀ): Giống &nbsp;⇒&nbsp; CHỐT YES!
-          </div>`;
+        // Bonus: Câu 690 (ĐỦ CẢ 4 HÌNH Đề, 1, 2, 3)
+        if (q.id === 690 && svgs.length >= 4) {
+          const s0 = addToSvg(svgs[0], `
+            ${dot(90, 15, "2", "#9333ea", "#6b21a8")}
+            <text x="55" y="12" text-anchor="middle" font-size="9" font-weight="800" fill="#7e22ce">7 cạnh · 1 bậc 2</text>
+          `);
+          const s1 = addToSvg(svgs[1], `
+            <text x="65" y="12" text-anchor="middle" font-size="9" font-weight="800" fill="#dc2626">Chỉ 6 cạnh ❌</text>
+          `);
+          const s2 = addToSvg(svgs[2], `
+            ${dot(20, 15, "4", "#dc2626", "#991b1b")}
+            <text x="55" y="12" text-anchor="middle" font-size="9" font-weight="800" fill="#dc2626">Có bậc 4 ❌</text>
+          `);
+          const s3 = addToSvg(svgs[3], `
+            ${dot(85, 85, "2", "#059669", "#047857")}
+            <text x="55" y="12" text-anchor="middle" font-size="9" font-weight="800" fill="#047857">7 cạnh · 1 bậc 2 ✅</text>
+          `);
+          return wrap(s0 + s1 + s2 + s3);
         }
+
         return "";
       }
 
