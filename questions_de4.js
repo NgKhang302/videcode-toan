@@ -776,7 +776,7 @@ window.DE4_QUESTIONS = [
     "codeNote": "",
     "chapterTitle": "Chương 11 - Cây &amp; Biểu thức (<em>Trees</em>)",
     "topic": "Mã hóa Huffman và tính số bit trung bình trên mỗi ký tự.",
-    "cheat": "Tần suất của <code>\"geology\"</code> (7 ký tự): <code>g:2, o:2, e:1, l:1, y:1</code>.<br>• Gom 2 bé nhất: <code>e(1)+l(1)=2</code>, <code>y(1)+g(2)=3</code>, <code>o(2)+el(2)=4</code>, <code>yg(3)+oel(4)=7</code>.<br>• Độ dài mã: <code>g,o,y</code> dài 2 bit; <code>e,l</code> dài 3 bit.<br>• Tổng bit = \\(2(2) + 2(2) + 1(2) + 1(3) + 1(3) = 16\\).<br>Trung bình = \\(16 / 7 \\approx \\mathbf{2.29}\\) \\(\\implies\\) <strong>Chọn A</strong>!",
+    "cheat": "<strong>Mẹo không cần vẽ cây:</strong> Đếm tần suất chữ <code>\"geology\"</code> (7 chữ): <code>1, 1, 1, 2, 2</code>.<br>• Gom 2 số bé nhất cộng dần rồi nhét vô lại: <code>1+1=<strong>2</strong></code> → <code>1+2=<strong>3</strong></code> → <code>2+2=<strong>4</strong></code> → <code>3+4=<strong>7</strong></code>.<br>• Cộng sạch kết quả vừa gom rồi chia tổng số chữ (7): <code>(2 + 3 + 4 + 7) ÷ 7 = 16 ÷ 7 ≈ <strong>2.29</strong></code> ⇒ <strong>Chọn A</strong>!",
     "q": "<p>Use <span class='kw' data-k='1'>Huffman coding</span> to encode the message <code>\"geology\"</code>. What is the <span class='kw' data-k='2'>average number of bits</span> required to encode a character?</p><p>Round your answer to 2 decimal places.</p>",
     "viQ": "<p>Dùng <span class='kw' data-k='1'>mã hóa Huffman</span> để mã hóa thông điệp <code>\"geology\"</code>. <span class='kw' data-k='2'>Số bit trung bình</span> cần dùng cho mỗi ký tự là bao nhiêu? (Làm tròn 2 chữ số thập phân)</p>",
     "options": {
