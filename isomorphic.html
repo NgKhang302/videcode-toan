@@ -338,7 +338,7 @@
   <script>
     (function () {
       const DECK_META = [
-        { id: 9,   move: "1", label: "Đòn 1 · KHỐI (connected components)", cls: "m1", tip: "Dính Đòn 1 (KHỐI): Hình trái liền 1 khối, hình phải tách thành 2 vòng rời nhau ⇒ NO (connected components)." },
+        { id: 9,   move: "1", label: "Đòn 1 · KHỐI (connected components)", cls: "m1", tip: "Dính Đòn 1 (KHỐI): Hình 1 tách thành 2 hình vuông rời nhau (Đỏ + Xanh = 2 khối), Hình 2 là ngôi sao 8 cánh 1 nét liền (1 khối) ⇒ NO (connected components)." },
         { id: 171, move: "2", label: "Đòn 2 · TAM (circuit of length 3)",   cls: "m2", tip: "Dính Đòn 2 (TAM): Hình trái có tam giác (3 chấm nối kín), hình phải KHÔNG có tam giác nào ⇒ NO (circuit of length 3)." },
         { id: 544, move: "2", label: "Đòn 2 · TAM (circuit of length 3)",   cls: "m2", tip: "Dính Đòn 2 (TAM): Đếm số tam giác (3 chấm nối kín) ở 2 hình bị lệch nhau ⇒ NO (same number of simple circuits of length 3)." },
         { id: 155, move: "3", label: "Đòn 3 · CẮT (cut edge)",              cls: "m3", tip: "Dính Đòn 3 (CẮT): Hình trái có 1 dây đỏ nối 2 hình vuông (cắt là gãy đôi), hình phải không có ⇒ NO (cut edge)." },
@@ -409,22 +409,21 @@
         const dot = (x, y, txt, bg, bd, fg = "#fff") =>
           `<circle cx="${x}" cy="${y}" r="8.5" fill="${bg}" stroke="${bd}" stroke-width="1.8"/><text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="9.5" font-weight="800" fill="${fg}">${txt}</text>`;
 
-        // Đòn 1: Câu 9 (1 khối liền vs 2 khối rời)
+        // Đòn 1: Câu 9 (2 khối rời vs 1 khối liền)
         if (q.id === 9) {
           return wrap(`
-            <svg width="170" height="100" viewBox="0 0 170 100" style="background:#fff;border:1px solid #cbd5e1;border-radius:8px;">
-              <rect x="20" y="14" width="130" height="52" rx="10" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="2.2"/>
-              <text x="85" y="44" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">1 KHỐI LIỀN</text>
-              <text x="85" y="86" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">Hình trái (1 component)</text>
+            <svg width="165" height="164" viewBox="0 0 160 164" style="background:#fff;border:1px solid #cbd5e1;border-radius:8px;">
+              <polygon points="59.3,22.1 129.9,51.3 100.7,121.9 30.1,92.7" fill="rgba(220,38,38,0.08)" stroke="#dc2626" stroke-width="2.6"/>
+              <polygon points="100.7,22.1 129.9,92.7 59.3,121.9 30.1,51.3" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="2.6"/>
+              <circle cx="59.3" cy="22.1" r="3.6" fill="#dc2626"/><circle cx="100.7" cy="22.1" r="3.6" fill="#2563eb"/><circle cx="129.9" cy="51.3" r="3.6" fill="#dc2626"/><circle cx="129.9" cy="92.7" r="3.6" fill="#2563eb"/><circle cx="100.7" cy="121.9" r="3.6" fill="#dc2626"/><circle cx="59.3" cy="121.9" r="3.6" fill="#2563eb"/><circle cx="30.1" cy="92.7" r="3.6" fill="#dc2626"/><circle cx="30.1" cy="51.3" r="3.6" fill="#2563eb"/>
+              <text x="80" y="154" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">2 KHỐI RỜI (Đỏ + Xanh)</text>
             </svg>
-            <svg width="170" height="100" viewBox="0 0 170 100" style="background:#fff;border:1px solid #cbd5e1;border-radius:8px;">
-              <rect x="14" y="14" width="60" height="52" rx="8" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="2.2"/>
-              <rect x="96" y="14" width="60" height="52" rx="8" fill="rgba(220,38,38,0.14)" stroke="#dc2626" stroke-width="2.2"/>
-              <text x="44" y="44" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8">Khối 1</text>
-              <text x="126" y="44" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">Khối 2</text>
-              <text x="85" y="86" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">Tách 2 khối rời ⇒ NO!</text>
+            <svg width="165" height="164" viewBox="0 0 160 164" style="background:#fff;border:1px solid #cbd5e1;border-radius:8px;">
+              <polygon points="59.3,22.1 129.9,92.7 30.1,92.7 100.7,22.1 100.7,121.9 30.1,51.3 129.9,51.3 59.3,121.9" fill="rgba(5,150,105,0.08)" stroke="#059669" stroke-width="2.4"/>
+              <circle cx="59.3" cy="22.1" r="3.2" fill="#047857"/><circle cx="100.7" cy="22.1" r="3.2" fill="#047857"/><circle cx="129.9" cy="51.3" r="3.2" fill="#047857"/><circle cx="129.9" cy="92.7" r="3.2" fill="#047857"/><circle cx="100.7" cy="121.9" r="3.2" fill="#047857"/><circle cx="59.3" cy="121.9" r="3.2" fill="#047857"/><circle cx="30.1" cy="92.7" r="3.2" fill="#047857"/><circle cx="30.1" cy="51.3" r="3.2" fill="#047857"/>
+              <text x="80" y="154" text-anchor="middle" font-size="10.5" font-weight="800" fill="#047857">1 KHỐI LIỀN (1 nét)</text>
             </svg>
-          `);
+          `, "Dính Đòn 1 (KHỐI): Hình 1 gồm 2 hình vuông rời nhau (Đỏ + Xanh = 2 khối, chỗ cắt không có chấm nên không dính), Hình 2 là ngôi sao 8 cánh 1 nét liền (1 khối) ⇒ 2 ≠ 1 ⇒ NO (connected components).");
         }
 
         // Đòn 2: Câu 171 (ĐỦ 2 tam giác đánh số 1, 2 vs 0 tam giác)
