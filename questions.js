@@ -730,7 +730,7 @@ window.QUESTIONS = [
     "codeNote": "Dạng mới",
     "chapterTitle": "Chương 11 - Cây (<em>Trees</em>)",
     "topic": "Nhận diện bộ mã tiền tố (<em>Prefix code</em>).",
-    "cheat": "Soi thằng ngắn nhất ở từng đáp án xem có làm đầu của thằng khác không. <strong>Cheat Lỏ:</strong> <em>\"Soi thằng NGẮN NHẤT: nó mà làm đầu của thằng dài hơn là VỨT; không thằng nào đội đầu thằng nào thì CHỐT!\"</em>",
+    "cheat": "Chia làm 2 phe: <strong>Phe NGẮN</strong> (2 chữ số) vs <strong>2 chữ ĐẦU của Phe DÀI</strong> (3 chữ số). Phe NGẮN đụng Phe DÀI là LOẠI (tụi Phe DÀI tự giống đầu nhau kệ nó!):<br>— A: Ngắn <code>10, 11</code> đụng đầu <code>10(1), 11(0)</code> ❌<br>— B: Ngắn <code>10</code> đụng đầu <code>10(1), 10(0)</code> ❌<br>— C: Ngắn <code>11</code> đụng đầu <code>11(0)</code> ❌<br>— <strong>D:</strong> Ngắn <code>00</code> vs đầu dài <code>10, 10, 11</code> → Sạch trơn! ⇒ <strong>Chọn D</strong>!",
     "q": "Which of these codes is <span class='kw'>prefix code</span>?",
     "viQ": "Bộ mã nào sau đây là <span class='kw'>mã tiền tố</span>?",
     "options": {

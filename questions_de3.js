@@ -2299,7 +2299,7 @@ window.DE3_QUESTIONS = [
     "codeNote": "Dạng mới — Nhận diện mã tiền tố (Prefix Code)",
     "chapterTitle": "Chương 11 - Cây &amp; Biểu thức (<em>Trees &amp; Huffman Coding</em>)",
     "topic": "Kiểm tra bộ mã nào là mã tiền tố (<em>Prefix Code</em>).",
-    "cheat": "Mã tiền tố = <strong>Không có từ mã nào là phần đầu của từ mã khác</strong>!<br>— A, B: <code>10</code> là đầu của <code>101</code> (Loại)<br>— C: <code>11</code> là đầu của <code>110</code> (Loại)<br>— D: <code>11</code> là đầu của <code>111</code> (Loại)<br>— <strong>E:</strong> <code>101, 100, 01, 111</code> (không từ nào chứa đầu từ khác!) \\(\\implies\\) <strong>Chọn E</strong>!",
+    "cheat": "Chia làm 2 phe: <strong>Phe NGẮN</strong> (2 chữ số) vs <strong>2 chữ ĐẦU của Phe DÀI</strong> (3 chữ số). Phe NGẮN đụng Phe DÀI là LOẠI (tụi Phe DÀI tự giống đầu nhau kệ nó!):<br>— A: Ngắn <code>10, 11</code> đụng đầu <code>10(1), 11(0)</code> ❌<br>— B: Ngắn <code>10</code> đụng đầu <code>10(1), 10(0)</code> ❌<br>— C: Ngắn <code>11</code> đụng đầu <code>11(0)</code> ❌<br>— D: Ngắn <code>11</code> đụng đầu <code>11(1)</code> ❌<br>— <strong>E:</strong> Ngắn <code>01</code> vs đầu dài <code>10, 10, 11</code> → Sạch trơn! ⇒ <strong>Chọn E</strong>!",
     "q": "<p>Which of these <span class='kw' data-k='1'>codes</span> is <span class='kw' data-k='2'>prefix code</span>?</p>",
     "viQ": "<p>Bộ <span class='kw' data-k='1'>mã</span> nào sau đây là <span class='kw' data-k='2'>mã tiền tố (prefix code)</span>?</p>",
     "options": {
